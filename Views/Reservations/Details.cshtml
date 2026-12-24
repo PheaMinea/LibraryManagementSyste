@@ -1,0 +1,48 @@
+@model ReservationDetailsViewModel
+@{
+    ViewData["Title"] = T["RESERVATION_DETAILS"];
+    var reservation = Model.Reservation;
+}
+<div class="page-heading"><div><a asp-action="Index" class="back-link"><i class="bi bi-arrow-left"></i> @T["BACK_TO_RESERVATIONS"]</a><h1 class="mt-2">@T["RESERVATION_NUMBER", reservation.Id]</h1><p>@reservation.Book.Title · @reservation.Member.FullName</p></div><span class="status-pill @(reservation.Status == ReservationStatus.ReadyForPickup ? "status-success" : reservation.Status == ReservationStatus.Waiting ? "status-info" : "status-danger")">@T[reservation.Status.ToString().ToUpperInvariant()]</span></div>
+<section class="content-card">
+    <div class="detail-grid">
+        <div><span class="detail-label">@T["MEMBER"]</span><div><a asp-controller="Members" asp-action="Details" asp-route-id="@reservation.MemberId" class="table-primary-link">@reservation.Member.FullName (@reservation.Member.MemberNumber)</a></div></div>
+        <div><span class="detail-label">@T["BOOK"]</span><div><a asp-controller="Books" asp-action="Details" asp-route-id="@reservation.BookId" class="table-primary-link">@reservation.Book.Title</a></div></div>
+        <div><span class="detail-label">@T["REQUESTED"]</span><div>@reservation.ReservedAtUtc.ToLocalTime().ToString("g", System.Globalization.CultureInfo.CurrentUICulture)</div></div>
+        <div><span class="detail-label">@T["READY_COPY"]</span><div>@(reservation.BookCopy?.CopyCode ?? T["WAITING_FOR_COPY"].Value)</div></div>
+        <div><span class="detail-label">@T["NOTIFICATIONS"]</span><div>@(reservation.NotificationMessage ?? T["NO_PICKUP_NOTIFICATION"].Value)</div></div>
+    </div>
+
+    <h2 class="h6 mt-4 mb-3">@T["BOOK_INVENTORY"]</h2>
+    <div class="row g-3">
+        <div class="col-6 col-lg-3"><div class="border rounded-3 p-3 h-100"><div class="small text-secondary">@T["TOTAL_COPIES"]</div><div class="fs-4 fw-semibold">@Model.TotalCopies</div></div></div>
+        <div class="col-6 col-lg-3"><div class="border rounded-3 p-3 h-100"><div class="small text-secondary">@T["AVAILABLE_COPIES_LABEL"]</div><div class="fs-4 fw-semibold">@Model.AvailableCopies</div></div></div>
+        <div class="col-6 col-lg-3"><div class="border rounded-3 p-3 h-100"><div class="small text-secondary">@T["BORROWED_COPIES"]</div><div class="fs-4 fw-semibold">@Model.BorrowedCopies</div></div></div>
+        <div class="col-6 col-lg-3"><div class="border rounded-3 p-3 h-100"><div class="small text-secondary">@T["UNAVAILABLE_COPIES"]</div><div class="fs-4 fw-semibold">@Model.UnavailableCopies</div></div></div>
+    </div>
+    @if (Model.AvailableCopies == 0)
+    {
+        <div class="alert alert-warning mt-3 mb-0" role="status">
+            @if (Model.TotalCopies == 0)
+            {
+                <span>@T["BOOK_HAS_NO_PHYSICAL_COPIES"] <a asp-controller="Books" asp-action="Details" asp-route-id="@reservation.BookId">@T["BOOK_MANAGEMENT"]</a>.</span>
+            }
+            else
+            {
+                <span>@T["NO_COPY_AVAILABLE_FOR_APPROVAL", Model.BorrowedCopies, Model.UnavailableCopies]</span>
+            }
+        </div>
+    }
+
+    @if (reservation.Status == ReservationStatus.Waiting && User.IsInRole("Admin"))
+    {
+        <div class="form-actions">
+            <form asp-action="Approve" method="post"><input type="hidden" name="id" value="@reservation.Id" /><button class="btn btn-success" type="submit">@T["APPROVE_RESERVATION"]</button></form>
+            <form asp-action="Reject" method="post" onsubmit="return confirm('@T["REJECT_RESERVATION_CONFIRM"]');"><input type="hidden" name="id" value="@reservation.Id" /><button class="btn btn-danger" type="submit">@T["REJECT_RESERVATION"]</button></form>
+        </div>
+    }
+    @if (reservation.Status is ReservationStatus.Waiting or ReservationStatus.ReadyForPickup)
+    {
+        <form asp-action="Cancel" method="post" class="form-actions"><input type="hidden" name="id" value="@reservation.Id" /><input type="hidden" name="memberId" value="@reservation.MemberId" /><button class="btn btn-outline-danger" type="submit">@T["CANCEL_RESERVATION"]</button></form>
+    }
+</section>

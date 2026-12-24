@@ -1,0 +1,116 @@
+@model LoginViewModel
+@inject LibraryManagementSystem.Services.ISystemSettingsService SystemSettingsService
+@{
+    ViewData["Title"] = T["STAFF_SIGN_IN"];
+    Layout = null;
+    var librarySettings = await SystemSettingsService.GetLibrarySettingsAsync();
+    var libraryLogoPath = librarySettings.LibraryLogoPath;
+    var hasLibraryLogo = !string.IsNullOrWhiteSpace(libraryLogoPath)
+        && libraryLogoPath.StartsWith("/uploads/system-settings/", StringComparison.Ordinal)
+        && !libraryLogoPath.Contains("..", StringComparison.Ordinal);
+}
+
+<!DOCTYPE html>
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f2137" />
+    <script>(function(){try{var t=localStorage.getItem('lms-theme');if(t!=='dark'&&t!=='light'){t='light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-bs-theme',t);}catch(e){}})();</script>
+    <title>@ViewData["Title"] - @librarySettings.LibraryName</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/design-system.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/staff-login.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/khmer-font.css" asp-append-version="true" />
+</head>
+<body class="staff-login-body">
+<main class="staff-login-page">
+    <aside class="staff-login-brand-panel" aria-label="@librarySettings.LibraryName">
+        <div class="staff-login-brand">
+            <span class="staff-login-brand-mark">
+                @if (hasLibraryLogo)
+                {
+                    <img src="@libraryLogoPath" alt="" />
+                }
+                else
+                {
+                    <i class="bi bi-book-half" aria-hidden="true"></i>
+                }
+            </span>
+            <span>@librarySettings.LibraryName</span>
+        </div>
+
+        <div class="staff-login-brand-content">
+            <span class="staff-login-kicker"><span></span> @T["YOUR_KNOWLEDGE"]</span>
+            <h1>@T["WELCOME_BACK"]</h1>
+            <p>@T["SECURE_WORKSPACE"]</p>
+
+            <div class="staff-login-photo-card">
+                <img src="~/images/hero-library.jpg" asp-append-version="true" alt="@librarySettings.LibraryName" loading="eager" />
+                <div class="staff-login-photo-caption"><i class="bi bi-book-half" aria-hidden="true"></i><span>@T["PLACE_FOR_STORIES"]</span></div>
+            </div>
+        </div>
+
+        <div class="staff-login-brand-footer"><span></span> @T["SMART_LIBRARY_SYSTEM"]</div>
+    </aside>
+
+    <section class="staff-login-form-panel" aria-labelledby="staff-login-heading">
+        <a class="staff-login-home-link" asp-controller="Home" asp-action="Index"><i class="bi bi-arrow-left" aria-hidden="true"></i><span>@T["HOME"]</span></a>
+        <button type="button" class="theme-toggle-btn staff-login-theme-btn" data-theme-toggle aria-label="Switch to Dark Mode" aria-pressed="false" title="Current: Light Mode (Switch to Dark)"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i></button>
+        <div class="staff-login-form-wrap">
+            <div class="staff-login-security-icon"><i class="bi bi-shield-lock" aria-hidden="true"></i></div>
+            <span class="staff-login-access-label">@T["STAFF_ACCESS"]</span>
+            <h2 id="staff-login-heading">@T["SIGN_IN_WORKSPACE"]</h2>
+            <p class="staff-login-intro">@T["ENTER_CREDENTIALS"]</p>
+
+            <form asp-action="Login" method="post" class="staff-login-form">
+                <input asp-for="ReturnUrl" type="hidden" />
+                <div asp-validation-summary="ModelOnly" class="staff-login-validation-summary" role="alert"></div>
+
+                <div class="staff-login-field">
+                    <label asp-for="Email" class="form-label">@T["EMAIL_LABEL"]</label>
+                    <div class="staff-login-input-wrap">
+                        <i class="bi bi-envelope" aria-hidden="true"></i>
+                        <input asp-for="Email" class="form-control" autocomplete="username" autofocus />
+                    </div>
+                    <span asp-validation-for="Email" class="staff-login-field-error"></span>
+                </div>
+
+                <div class="staff-login-field">
+                    <label asp-for="Password" class="form-label">@T["PASSWORD"]</label>
+                    <div class="staff-login-input-wrap staff-login-password-wrap">
+                        <i class="bi bi-lock" aria-hidden="true"></i>
+                        <input asp-for="Password" id="loginPassword" class="form-control" autocomplete="current-password" />
+                        <button class="staff-login-password-toggle" type="button" data-password-toggle="loginPassword" aria-label="@T["SHOW_PASSWORD"]" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                    </div>
+                    <span asp-validation-for="Password" class="staff-login-field-error"></span>
+                </div>
+
+                <div class="staff-login-options">
+                    <div class="form-check">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label">@T["Remember me"]</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="staff-login-submit" data-loading-text="@T["SIGNING_IN"]">
+                    <span>@T["SIGN_IN"]</span><i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+            </form>
+
+            <div class="staff-login-provisioning"><i class="bi bi-info-circle" aria-hidden="true"></i><span>@T["ADMIN_PROVISIONING"]</span></div>
+        </div>
+        <div class="staff-login-panel-footer"><i class="bi bi-shield-check" aria-hidden="true"></i> @T["WORKSPACE_PROTECTED"]</div>
+    </section>
+</main>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/theme.js" asp-append-version="true"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+<partial name="_ValidationScriptsPartial" />
+</body>
+</html>

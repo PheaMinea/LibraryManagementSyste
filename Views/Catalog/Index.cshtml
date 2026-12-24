@@ -1,0 +1,122 @@
+@model PublicCatalogIndexViewModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = T["BROWSE_BOOKS"];
+}
+@section Styles { <link rel="stylesheet" href="~/css/catalog.css" asp-append-version="true" /> }
+
+<section class="public-catalog">
+    <div class="container home-container">
+        <header class="catalog-heading">
+            <span class="home-eyebrow"><span class="home-gold-rule" aria-hidden="true"></span> @T["CATALOG_COLLECTION"]</span>
+            <h1>@T["FIND_NEXT_READ"]</h1>
+            <p>@T["PUBLIC_CATALOG_INTRO"]</p>
+        </header>
+
+        <form asp-action="Index" method="get" class="catalog-search-card" role="search">
+            <div class="catalog-search-row">
+                <label class="visually-hidden" for="catalogSearch">@T["CATALOG_SEARCH_LABEL"]</label>
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input id="catalogSearch" name="search" value="@Model.Search" class="catalog-keyword-input" placeholder="@T["CATALOG_SEARCH_PLACEHOLDER"]" />
+                <label class="visually-hidden" for="catalogCategory">@T["FILTER_BY_CATEGORY"]</label>
+                <select id="catalogCategory" name="categoryId" class="form-select catalog-category-select">
+                    <option value="">@T["ALL_CATEGORIES"]</option>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <option value="@category.Id" selected="@(Model.CategoryId == category.Id)">@category.Name</option>
+                    }
+                </select>
+                <button type="submit" class="catalog-search-button">@T["SEARCH"]</button>
+            </div>
+        </form>
+
+        <!-- KhmerRead /search Category Pills Row -->
+        <div class="catalog-pills-row">
+            <span class="catalog-pills-label">@T["NAV_CATEGORIES"]:</span>
+            <a class="catalog-pill @(!Model.CategoryId.HasValue ? "is-active" : "")" asp-action="Index" asp-route-search="@Model.Search">@T["ALL_CATEGORIES"]</a>
+            @foreach (var category in Model.Categories)
+            {
+                <a class="catalog-pill @(Model.CategoryId == category.Id ? "is-active" : "")" asp-action="Index" asp-route-categoryId="@category.Id" asp-route-search="@Model.Search">@category.Name</a>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.Search) || Model.CategoryId.HasValue)
+            {
+                <a class="catalog-pill is-reset" asp-action="Index"><i class="bi bi-x-lg" aria-hidden="true"></i> @T["CLEAR_SEARCH"]</a>
+            }
+        </div>
+
+        <div class="catalog-results-heading">
+            <span>@Model.TotalItems @T[Model.TotalItems == 1 ? "SINGULAR_TITLE" : "PLURAL_TITLES"]</span>
+            @if (!string.IsNullOrWhiteSpace(Model.Search))
+            {
+                <span class="catalog-query-badge">@T["MATCHING_SEARCH", Model.Search]</span>
+            }
+        </div>
+
+        @if (Model.Books.Count > 0)
+        {
+            <div class="catalog-book-grid">
+                @foreach (var book in Model.Books)
+                {
+                    <article class="catalog-book-card">
+                        <div class="catalog-cover-wrap">
+                            <a class="catalog-cover" asp-action="Details" asp-route-id="@book.Id" aria-label="@T["VIEW_ITEM", book.Title]">
+                                @if (!string.IsNullOrWhiteSpace(book.CoverImagePath))
+                                {
+                                    <img src="@book.CoverImagePath" alt="@T["BOOK_COVER", book.Title]" loading="lazy" />
+                                }
+                                else
+                                {
+                                    <span class="catalog-cover-placeholder"><strong>@book.Title</strong><small>@book.CategoryName</small></span>
+                                }
+                            </a>
+                            <span class="catalog-cover-circle" aria-hidden="true">
+                                <i class="bi @(book.HasDigitalEdition ? "bi-file-earmark-pdf-fill" : "bi-book")"></i>
+                            </span>
+                            <span class="catalog-cover-pill">
+                                @T["COPIES_AVAILABLE_OF", book.AvailableCopies, book.TotalCopies]
+                            </span>
+                        </div>
+                        <div class="catalog-book-copy">
+                            <h2><a asp-action="Details" asp-route-id="@book.Id">@book.Title</a></h2>
+                            <p>@(string.IsNullOrWhiteSpace(book.AuthorNames) ? T["AUTHOR_DETAILS_NOT_LISTED"].Value : book.AuthorNames)</p>
+                            <div class="catalog-book-foot">
+                                <span class="catalog-category">@book.CategoryName</span>
+                                @if (book.HasDigitalEdition && User.IsInRole("Member"))
+                                {
+                                    <a class="catalog-read-link" asp-controller="DigitalLibrary" asp-action="Read" asp-route-id="@book.Id">@T["DIGITAL_READ_ONLINE"] →</a>
+                                }
+                                else if (book.HasDigitalEdition)
+                                {
+                                    <span class="catalog-digital-tag">PDF</span>
+                                }
+                            </div>
+                        </div>
+                    </article>
+                }
+            </div>
+            @if (Model.TotalPages > 1)
+            {
+                <nav class="catalog-pagination" aria-label="@T["CATALOG_PAGES"]">
+                    @if (Model.Page > 1)
+                    {
+                        <a asp-action="Index" asp-route-search="@Model.Search" asp-route-categoryId="@Model.CategoryId" asp-route-page="@(Model.Page - 1)"><i class="bi bi-chevron-left" aria-hidden="true"></i> @T["PREVIOUS"]</a>
+                    }
+                    <span>@T["PAGE_OF", Model.Page, Model.TotalPages]</span>
+                    @if (Model.Page < Model.TotalPages)
+                    {
+                        <a asp-action="Index" asp-route-search="@Model.Search" asp-route-categoryId="@Model.CategoryId" asp-route-page="@(Model.Page + 1)">@T["NEXT"] <i class="bi bi-chevron-right" aria-hidden="true"></i></a>
+                    }
+                </nav>
+            }
+        }
+        else
+        {
+            <div class="catalog-empty">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <h2>@T["NO_PUBLIC_TITLES"]</h2>
+                <p>@T["TRY_ANOTHER_SEARCH"]</p>
+                <a asp-action="Index" class="catalog-search-button text-decoration-none">@T["CLEAR_SEARCH"]</a>
+            </div>
+        }
+    </div>
+</section>

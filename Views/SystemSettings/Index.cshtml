@@ -1,0 +1,95 @@
+@model LibrarySettingsFormViewModel
+@{
+    ViewData["Title"] = T["SYSTEM_SETTINGS"];
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/admin-settings.css" asp-append-version="true" />
+}
+
+<div class="page-heading settings-heading">
+    <div><span class="eyebrow">@T["NAV_ADMINISTRATION"]</span><h1>@T["SYSTEM_SETTINGS"]</h1><p>@T["SETTINGS_INTRO"]</p></div>
+    <form asp-action="Reset" method="post" onsubmit="return confirm('@T["RESTORE_CONFIRM"]');">
+        <button type="submit" class="btn btn-outline-secondary"><i class="bi bi-arrow-counterclockwise me-2"></i>@T["RESET_DEFAULTS"]</button>
+    </form>
+</div>
+
+<nav class="settings-nav" aria-label="@T["SETTINGS_CATEGORIES"]">
+    <a href="#general"><i class="bi bi-building"></i><span>@T["GENERAL"]</span></a>
+    <a href="#borrowing"><i class="bi bi-book"></i><span>@T["BORROWING"]</span></a>
+    <a href="#notifications"><i class="bi bi-bell"></i><span>@T["NOTIFICATIONS"]</span></a>
+    <a href="#telegram"><i class="bi bi-telegram"></i><span>@T["TELEGRAM_SETTINGS"]</span></a>
+    <a href="#preferences"><i class="bi bi-sliders"></i><span>@T["PREFERENCES"]</span></a>
+    <a href="#security"><i class="bi bi-shield-lock"></i><span>@T["SECURITY"]</span></a>
+</nav>
+
+<form asp-action="Index" method="post" enctype="multipart/form-data" class="settings-form">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+    <section class="settings-card" id="general">
+        <div class="settings-card-heading"><span class="settings-card-icon"><i class="bi bi-building"></i></span><div><h2>@T["GENERAL_SETTINGS"]</h2><p>@T["PUBLIC_IDENTITY"]</p></div></div>
+        <div class="row g-3">
+            <div class="col-lg-7"><label asp-for="LibraryName" class="form-label">@T["LIBRARY_NAME"]</label><input asp-for="LibraryName" class="form-control" /><span asp-validation-for="LibraryName" class="text-danger"></span></div>
+            <div class="col-lg-5"><label asp-for="LogoFile" class="form-label">@T["LIBRARY_LOGO"]</label><input asp-for="LogoFile" type="file" class="form-control" accept="image/png,image/jpeg,image/webp" /><div class="form-text">@T["LOGO_FORMATS"]</div><span asp-validation-for="LogoFile" class="text-danger"></span>
+                @if (!string.IsNullOrWhiteSpace(Model.LibraryLogoPath))
+                {
+                    <div class="settings-logo-preview"><img src="@Model.LibraryLogoPath" alt="@T["CURRENT_LOGO_ALT"]" /><label class="form-check-label"><input asp-for="RemoveLibraryLogo" class="form-check-input me-2" />@T["REMOVE_LOGO"]</label></div>
+                }
+            </div>
+            <div class="col-12"><label asp-for="LibraryAddress" class="form-label">@T["LIBRARY_ADDRESS"]</label><textarea asp-for="LibraryAddress" class="form-control" rows="2"></textarea><span asp-validation-for="LibraryAddress" class="text-danger"></span></div>
+            <div class="col-md-4"><label asp-for="LibraryPhoneNumber" class="form-label">@T["CONTACT_PHONE"]</label><input asp-for="LibraryPhoneNumber" class="form-control" autocomplete="tel" /><span asp-validation-for="LibraryPhoneNumber" class="text-danger"></span></div>
+            <div class="col-md-4"><label asp-for="LibraryEmail" class="form-label">@T["CONTACT_EMAIL"]</label><input asp-for="LibraryEmail" class="form-control" type="email" autocomplete="email" /><span asp-validation-for="LibraryEmail" class="text-danger"></span></div>
+            <div class="col-md-4"><label asp-for="LibraryWebsite" class="form-label">@T["WEBSITE"]</label><input asp-for="LibraryWebsite" class="form-control" type="url" placeholder="https://example.org" /><span asp-validation-for="LibraryWebsite" class="text-danger"></span></div>
+            <div class="col-12"><label asp-for="LibraryOpeningHours" class="form-label">@T["OPENING_HOURS"]</label><input asp-for="LibraryOpeningHours" class="form-control" placeholder="Mon–Fri, 9:00 AM–6:00 PM" /><span asp-validation-for="LibraryOpeningHours" class="text-danger"></span></div>
+        </div>
+    </section>
+
+    <section class="settings-card" id="borrowing">
+        <div class="settings-card-heading"><span class="settings-card-icon"><i class="bi bi-book"></i></span><div><h2>@T["BORROWING_RULES"]</h2><p>@T["BORROWING_RULES_HELP"]</p></div></div>
+        <div class="row g-3">
+            <div class="col-sm-6 col-xl-3"><label asp-for="MaximumBooksPerMember" class="form-label">@T["MAX_BOOKS_PER_MEMBER"]</label><input asp-for="MaximumBooksPerMember" class="form-control" type="number" min="1" max="50" /><span asp-validation-for="MaximumBooksPerMember" class="text-danger"></span></div>
+            <div class="col-sm-6 col-xl-3"><label asp-for="BorrowingDurationDays" class="form-label">@T["BORROWING_DURATION"]</label><input asp-for="BorrowingDurationDays" class="form-control" type="number" min="1" max="365" /><span asp-validation-for="BorrowingDurationDays" class="text-danger"></span></div>
+            <div class="col-sm-6 col-xl-3"><label asp-for="FineRatePerDay" class="form-label">@T["FINE_PER_DAY"]</label><input asp-for="FineRatePerDay" class="form-control" type="number" min="0" max="10000" step="0.01" /><span asp-validation-for="FineRatePerDay" class="text-danger"></span></div>
+            <div class="col-sm-6 col-xl-3"><label asp-for="MaximumRenewalCount" class="form-label">@T["MAX_RENEWALS"]</label><input asp-for="MaximumRenewalCount" class="form-control" type="number" min="0" max="20" /><span asp-validation-for="MaximumRenewalCount" class="text-danger"></span></div>
+        </div>
+        <div class="settings-toggle-grid mt-4">
+            <label class="settings-toggle"><span><strong>@T["BOOK_RENEWALS"]</strong><small>@T["ALLOW_RENEWALS"]</small></span><input asp-for="BookRenewalEnabled" class="form-check-input" /></label>
+            <label class="settings-toggle"><span><strong>@T["BOOK_RESERVATIONS"]</strong><small>@T["ALLOW_RESERVATIONS"]</small></span><input asp-for="BookReservationEnabled" class="form-check-input" /></label>
+        </div>
+    </section>
+
+    <section class="settings-card" id="notifications">
+        <div class="settings-card-heading"><span class="settings-card-icon"><i class="bi bi-bell"></i></span><div><h2>@T["NOTIFICATION_SETTINGS"]</h2><p>@T["NOTIFICATION_PROVIDER_HELP"]</p></div></div>
+        <div class="settings-toggle-grid">
+            <label class="settings-toggle"><span><strong>@T["OVERDUE_NOTIFICATIONS"]</strong><small>@T["NOTIFY_OVERDUE"]</small></span><input asp-for="OverdueNotificationsEnabled" class="form-check-input" /></label>
+            <label class="settings-toggle"><span><strong>@T["BORROWING_REMINDERS"]</strong><small>@T["REMIND_BEFORE_DUE"]</small></span><input asp-for="BorrowingRemindersEnabled" class="form-check-input" /></label>
+        </div>
+        <div class="row g-3 mt-2"><div class="col-md-5 col-lg-4"><label asp-for="ReminderDaysBeforeDue" class="form-label">@T["REMINDER_DAYS"]</label><input asp-for="ReminderDaysBeforeDue" class="form-control" type="number" min="0" max="30" /><span asp-validation-for="ReminderDaysBeforeDue" class="text-danger"></span></div></div>
+    </section>
+
+    <section class="settings-card" id="preferences">
+        <div class="settings-card-heading"><span class="settings-card-icon"><i class="bi bi-sliders"></i></span><div><h2>@T["SYSTEM_PREFERENCES"]</h2><p>@T["PREFERENCES_HELP"]</p></div></div>
+        <div class="row g-3">
+            <div class="col-md-6"><label asp-for="DefaultLanguage" class="form-label">@T["LANGUAGE_LABEL"]</label><select asp-for="DefaultLanguage" class="form-select"><option value="en">@T["LANGUAGE_ENGLISH"]</option><option value="km">@T["LANGUAGE_KHMER"]</option></select><span asp-validation-for="DefaultLanguage" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="Currency" class="form-label">@T["CURRENCY_CODE"]</label><input asp-for="Currency" class="form-control" maxlength="3" placeholder="USD" /><div class="form-text">@T["CURRENCY_HELP"]</div><span asp-validation-for="Currency" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="DateFormat" class="form-label">@T["DATE_FORMAT"]</label><input asp-for="DateFormat" class="form-control" placeholder="yyyy-MM-dd" /><span asp-validation-for="DateFormat" class="text-danger"></span></div>
+            <div class="col-md-6"><label asp-for="TimeZone" class="form-label">@T["TIME_ZONE"]</label><input asp-for="TimeZone" class="form-control" placeholder="UTC" /><div class="form-text">@T["TIMEZONE_HELP"]</div><span asp-validation-for="TimeZone" class="text-danger"></span></div>
+        </div>
+    </section>
+
+    <section class="settings-card" id="security">
+        <div class="settings-card-heading"><span class="settings-card-icon"><i class="bi bi-shield-lock"></i></span><div><h2>@T["SECURITY_PROFILE"]</h2><p>@T["IDENTITY_HELP"]</p></div></div>
+        <div class="admin-profile">
+            <div class="admin-profile-avatar"><i class="bi bi-person-fill"></i></div>
+            <div class="admin-profile-details"><strong>@Model.AdminDisplayName</strong><span>@Model.AdminEmail</span><span class="admin-role"><i class="bi bi-shield-check me-1"></i>@T["ROLE_ADMIN"]</span></div>
+            <a asp-controller="Account" asp-action="ChangePassword" class="btn btn-outline-primary ms-md-auto"><i class="bi bi-key me-2"></i>@T["CHANGE_PASSWORD"]</a>
+        </div>
+        <p class="settings-security-note"><i class="bi bi-lock me-2"></i>@T["ADMIN_ONLY"]</p>
+    </section>
+
+    <div class="settings-save-bar"><span><i class="bi bi-cloud-check me-2"></i>@T["SAVED_PERMANENTLY"]</span><button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-2"></i>@T["SAVE_CHANGES"]</button></div>
+</form>
+
+<partial name="_TelegramSettings" model="Model.TelegramSettings" />
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

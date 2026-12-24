@@ -1,0 +1,22 @@
+@model PageViewModel<ReservationListItemViewModel>
+@{
+    ViewData["Title"] = T["RESERVATIONS_PAGE"];
+}
+<div class="page-heading"><div><span class="eyebrow">@T["BOOK_QUEUE"]</span><h1>@T["RESERVATIONS_PAGE"]</h1><p>@T["RESERVATIONS_INTRO"]</p></div><a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-2"></i>@T["NEW_RESERVATION"]</a></div>
+<section class="content-card">
+    <form method="get" class="filter-bar mb-4"><div class="search-field"><i class="bi bi-search"></i><input name="search" value="@Model.Search" class="form-control" placeholder="@T["SEARCH_MEMBER_BOOK"]" /></div><button class="btn btn-outline-primary" type="submit">@T["SEARCH"]</button><a asp-action="Index" class="btn btn-light">@T["RESET"]</a></form>
+    @if (Model.Items.Count == 0)
+    {
+        <div class="empty-inline"><i class="bi bi-bookmark-star"></i><span>@T["NO_RESERVATIONS"]</span></div>
+    }
+    else
+    {
+        <div class="table-responsive"><table class="table data-table align-middle"><thead><tr><th>@T["MEMBER"]</th><th>@T["BOOK"]</th><th>@T["REQUESTED"]</th><th>@T["STATUS"]</th><th></th></tr></thead><tbody>
+        @foreach (var reservation in Model.Items)
+        {
+            <tr><td><span class="fw-semibold">@reservation.MemberName</span><small class="d-block text-secondary">@reservation.MemberNumber</small></td><td>@reservation.BookTitle</td><td>@reservation.ReservedAtUtc.ToLocalTime().ToString("MMM d, yyyy")</td><td><span class="status-pill @(reservation.Status == ReservationStatus.ReadyForPickup ? "status-success" : reservation.Status == ReservationStatus.Waiting ? "status-info" : "status-danger")">@T[reservation.Status.ToString().ToUpperInvariant()]</span></td><td class="text-end"><a asp-action="Details" asp-route-id="@reservation.Id" class="btn btn-sm btn-light">@T["DETAILS"]</a></td></tr>
+        }
+        </tbody></table></div>
+        <div class="d-flex justify-content-between align-items-center mt-3"><span class="small text-secondary">@T["RESERVATION_COUNT", Model.TotalItems]</span>@await Html.PartialAsync("_Pagination", new PageLinkViewModel { Page = Model.Page, TotalPages = Model.TotalPages, Search = Model.Search, Controller = "Reservations" })</div>
+    }
+</section>

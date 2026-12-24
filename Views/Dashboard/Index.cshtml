@@ -1,0 +1,199 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = T["DASHBOARD"];
+    var canViewReports = User.IsInRole("Admin") || User.IsInRole("Librarian");
+    var finePaymentsController = canViewReports ? "Reports" : "Fines";
+    var finePaymentsAction = canViewReports ? "Payments" : "Index";
+    var localizedCopyStatuses = Model.CopyStatusDistribution
+        .Select(item => new { Label = T[item.Label].Value, item.Value });
+}
+<div class="page-heading">
+    <div><span class="eyebrow">@T["NAV_OVERVIEW"]</span><h1>@T["GOOD_DAY", User.Identity?.Name ?? string.Empty]</h1><p>@T["DASHBOARD_SUMMARY"]</p></div>
+    <a asp-controller="Books" asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>@T["ADD_BOOK"]</a>
+</div>
+
+<nav class="quick-actions-bar" aria-label="@T["NAV_OVERVIEW"]">
+    <a asp-controller="Borrowings" asp-action="Create" class="quick-action-chip"><i class="bi bi-arrow-left-right" aria-hidden="true"></i><span>@T["NEW_CHECKOUT"]</span></a>
+    <a asp-controller="Reservations" asp-action="Index" class="quick-action-chip"><i class="bi bi-bookmark-star" aria-hidden="true"></i><span>@T["NAV_RESERVATIONS"]</span></a>
+    <a asp-controller="Members" asp-action="Index" class="quick-action-chip"><i class="bi bi-person-vcard" aria-hidden="true"></i><span>@T["NAV_MEMBERS"]</span></a>
+    <a asp-controller="Fines" asp-action="Index" class="quick-action-chip"><i class="bi bi-receipt" aria-hidden="true"></i><span>@T["NAV_FINES"]</span></a>
+    @if (canViewReports)
+    {
+        <a asp-controller="Reports" asp-action="Index" class="quick-action-chip"><i class="bi bi-bar-chart" aria-hidden="true"></i><span>@T["NAV_REPORTS"]</span></a>
+    }
+</nav>
+
+<div class="row g-3 metric-grid">
+    <div class="col-6 col-xl-3"><a class="metric-card metric-card-link" asp-controller="Books" asp-action="Index"><span class="metric-icon navy"><i class="bi bi-book"></i></span><span class="metric-label">@T["TOTAL_TITLES"]</span><strong>@Model.TotalTitles</strong><small>@T["CATALOG_RECORDS"]</small></a></div>
+    <div class="col-6 col-xl-3"><a class="metric-card metric-card-link" asp-controller="Books" asp-action="Index"><span class="metric-icon blue"><i class="bi bi-collection"></i></span><span class="metric-label">@T["BOOK_COPIES"]</span><strong>@Model.TotalCopies</strong><small>@T["CURRENTLY_AVAILABLE", Model.AvailableCopies]</small></a></div>
+    <div class="col-6 col-xl-3"><a class="metric-card metric-card-link" asp-controller="Members" asp-action="Index"><span class="metric-icon green"><i class="bi bi-people"></i></span><span class="metric-label">@T["MEMBERS"]</span><strong>@Model.TotalMembers</strong><small>@T["ACTIVE_COUNT", Model.ActiveMembers]</small></a></div>
+    <div class="col-6 col-xl-3"><a class="metric-card metric-card-link" asp-controller="Borrowings" asp-action="Index"><span class="metric-icon amber"><i class="bi bi-arrow-left-right"></i></span><span class="metric-label">@T["CURRENTLY_BORROWED"]</span><strong>@Model.BorrowedCopies</strong><small>@T["COPIES_ON_LOAN"]</small></a></div>
+    <div class="col-6 col-xl-3"><a class="metric-card metric-card-link" asp-controller="Borrowings" asp-action="Index"><span class="metric-icon red"><i class="bi bi-clock-history"></i></span><span class="metric-label">@T["OVERDUE_BOOKS"]</span><strong>@Model.OverdueBooks</strong><small>@T["UNRETURNED_PAST_DUE"]</small></a></div>
+    <div class="col-6 col-xl-3"><a class="metric-card metric-card-link" asp-controller="Reservations" asp-action="Index"><span class="metric-icon sky"><i class="bi bi-bookmark-star"></i></span><span class="metric-label">@T["PENDING_RESERVATIONS"]</span><strong>@Model.PendingReservations</strong><small>@T["WAITING_IN_QUEUE"]</small></a></div>
+    <div class="col-6 col-xl-3"><a class="metric-card metric-card-link" asp-controller="Fines" asp-action="Index" asp-route-unpaid="true"><span class="metric-icon purple"><i class="bi bi-currency-dollar"></i></span><span class="metric-label">@T["UNPAID_FINES"]</span><strong>@Model.OutstandingFines.ToString("C")</strong><small>@T["OUTSTANDING_BALANCE"]</small></a></div>
+    <div class="col-6 col-xl-3"><a class="metric-card metric-card-link" asp-controller="@finePaymentsController" asp-action="@finePaymentsAction"><span class="metric-icon teal"><i class="bi bi-receipt"></i></span><span class="metric-label">@T["FINE_PAYMENTS"]</span><strong>@Model.TotalFinePayments</strong><small>@T["COLLECTED_AMOUNT", Model.FinePaymentAmount.ToString("C")]</small></a></div>
+</div>
+
+<div class="row g-3 mt-1">
+    <div class="col-xl-8">
+        <section class="content-card chart-card h-100">
+            <div class="content-card-heading"><div><h2>@T["MONTHLY_BORROWING_STATS"]</h2><p>@T["BORROWINGS_LAST_12_MONTHS"]</p></div><span class="chart-period"><i class="bi bi-calendar3 me-1"></i>@T["TWELVE_MONTHS"]</span></div>
+            <div class="chart-wrap"><canvas id="monthlyBorrowingsChart" class="dashboard-chart" role="img" aria-label="@T["BORROWINGS_BY_MONTH"]"></canvas><div id="monthlyBorrowingsFallback" class="chart-data-fallback" hidden><p class="small text-secondary" role="status">@T["CHART_UNAVAILABLE"]</p><div class="table-responsive"><table class="table data-table align-middle mb-0"><caption class="visually-hidden">@T["BORROWINGS_BY_MONTH"]</caption><thead><tr><th>@T["DATE"]</th><th>@T["CHART_VALUE"]</th></tr></thead><tbody>@foreach (var item in Model.MonthlyBorrowings){<tr><td>@item.Label</td><td>@item.Value</td></tr>}</tbody></table></div></div></div>
+        </section>
+    </div>
+    <div class="col-xl-4">
+        <section class="content-card chart-card h-100">
+            <div class="content-card-heading"><div><h2>@T["BOOK_CATEGORIES"]</h2><p>@T["TITLES_BY_CATEGORY"]</p></div></div>
+            @if (Model.CategoryDistribution.Count == 0)
+            {
+                <div class="empty-inline"><i class="bi bi-pie-chart"></i><span>@T["NO_CATEGORIES"]</span></div>
+            }
+            else
+            {
+                <div class="chart-wrap chart-wrap-doughnut"><canvas id="categoryDistributionChart" class="dashboard-chart" role="img" aria-label="@T["BOOKS_BY_CATEGORY"]"></canvas><div id="categoryDistributionFallback" class="chart-data-fallback" hidden><p class="small text-secondary" role="status">@T["CHART_UNAVAILABLE"]</p><div class="table-responsive"><table class="table data-table align-middle mb-0"><caption class="visually-hidden">@T["BOOKS_BY_CATEGORY"]</caption><thead><tr><th>@T["CATEGORY_NAME"]</th><th>@T["TITLES"]</th></tr></thead><tbody>@foreach (var item in Model.CategoryDistribution){<tr><td>@item.Label</td><td>@item.Value</td></tr>}</tbody></table></div></div></div>
+            }
+        </section>
+    </div>
+    <div class="col-xl-5">
+        <section class="content-card chart-card h-100">
+            <div class="content-card-heading"><div><h2>@T["COPY_STATUS_OVERVIEW"]</h2><p>@T["COPY_AVAILABILITY"]</p></div><a asp-controller="Books" asp-action="Index" class="text-link">@T["CATALOG"] <i class="bi bi-arrow-right"></i></a></div>
+            <div class="chart-wrap chart-wrap-status"><canvas id="copyStatusChart" class="dashboard-chart" role="img" aria-label="@T["BOOK_COPIES_BY_STATUS"]"></canvas><div id="copyStatusFallback" class="chart-data-fallback" hidden><p class="small text-secondary" role="status">@T["CHART_UNAVAILABLE"]</p><div class="table-responsive"><table class="table data-table align-middle mb-0"><caption class="visually-hidden">@T["BOOK_COPIES_BY_STATUS"]</caption><thead><tr><th>@T["STATUS"]</th><th>@T["COPIES"]</th></tr></thead><tbody>@foreach (var item in localizedCopyStatuses){<tr><td>@item.Label</td><td>@item.Value</td></tr>}</tbody></table></div></div></div>
+        </section>
+    </div>
+    <div class="col-xl-7">
+        <section class="content-card h-100">
+            <div class="content-card-heading"><div><h2>@T["RECENT_CIRCULATION"]</h2><p>@T["LATEST_CHECKOUTS"]</p></div><a asp-controller="Borrowings" asp-action="Index" class="text-link">@T["ALL_BORROWINGS"] <i class="bi bi-arrow-right"></i></a></div>
+            @if (Model.RecentBorrowings.Count == 0)
+            {
+                <div class="empty-inline"><i class="bi bi-inbox"></i><span>@T["NO_BORROWING_ACTIVITY"]</span></div>
+            }
+            else
+            {
+                <div class="table-responsive"><table class="table data-table align-middle mb-0"><thead><tr><th>@T["MEMBER"]</th><th>@T["BOOK"]</th><th>@T["BORROWED"]</th><th>@T["DUE"]</th><th>@T["STATUS"]</th></tr></thead><tbody>
+                    @foreach (var borrowing in Model.RecentBorrowings)
+                    {
+                        <tr><td class="fw-semibold">@borrowing.MemberName</td><td>@borrowing.BookTitle</td><td>@borrowing.BorrowedAtUtc.ToLocalTime().ToString("MMM d, yyyy")</td><td>@borrowing.DueAtUtc.ToLocalTime().ToString("MMM d, yyyy")</td><td><span class="status-pill @(borrowing.Status == "Overdue" ? "status-danger" : borrowing.Status == "Returned" ? "status-success" : "status-info")">@T[borrowing.Status.ToUpperInvariant()]</span></td></tr>
+                    }
+                </tbody></table></div>
+            }
+        </section>
+    </div>
+</div>
+
+<script type="application/json" id="dashboard-chart-data">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(new { monthly = Model.MonthlyBorrowings, categories = Model.CategoryDistribution, statuses = localizedCopyStatuses }))</script>
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script>
+        (() => {
+            const dataElement = document.getElementById('dashboard-chart-data');
+            const showChartFallbacks = () => {
+                document.querySelectorAll('.dashboard-chart').forEach(canvas => canvas.hidden = true);
+                document.querySelectorAll('.chart-data-fallback').forEach(fallback => fallback.hidden = false);
+            };
+            if (!dataElement || !window.Chart) {
+                showChartFallbacks();
+                return;
+            }
+            const data = JSON.parse(dataElement.textContent);
+            const palette = ['#2563EB', '#0EA5E9', '#16A34A', '#F59E0B', '#8B5CF6', '#EC4899', '#0F766E', '#64748B'];
+            const getChartColors = () => {
+                const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+                return {
+                    tick: isDark ? '#94A3B8' : '#64748B',
+                    label: isDark ? '#CBD5E1' : '#334155',
+                    grid: isDark ? '#1E293B' : '#EEF2F6',
+                    border: isDark ? '#172033' : '#FFFFFF'
+                };
+            };
+            const tooltipStyle = {
+                backgroundColor: '#0F172A',
+                titleColor: '#F8FAFC',
+                bodyColor: '#E2E8F0',
+                padding: 11,
+                cornerRadius: 9,
+                displayColors: true,
+                boxPadding: 5
+            };
+            const baseOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false }, tooltip: tooltipStyle }
+            };
+
+            try {
+                const colors = getChartColors();
+                const monthlyCanvas = document.getElementById('monthlyBorrowingsChart');
+                const monthlyCtx = monthlyCanvas.getContext('2d');
+                const barGradient = monthlyCtx.createLinearGradient(0, 0, 0, 240);
+                barGradient.addColorStop(0, '#3B82F6');
+                barGradient.addColorStop(1, '#60A5FA');
+
+                const monthlyChart = new Chart(monthlyCanvas, {
+                    type: 'bar',
+                    data: {
+                        labels: data.monthly.map(item => item.Label),
+                        datasets: [{
+                            data: data.monthly.map(item => item.Value),
+                            backgroundColor: barGradient,
+                            hoverBackgroundColor: '#2563EB',
+                            borderRadius: { topLeft: 7, topRight: 7 },
+                            borderSkipped: 'bottom',
+                            maxBarThickness: 30
+                        }]
+                    },
+                    options: {
+                        ...baseOptions,
+                        scales: {
+                            x: { grid: { display: false }, border: { display: false }, ticks: { color: colors.tick, font: { size: 11 }, maxRotation: 0, autoSkip: true } },
+                            y: { beginAtZero: true, border: { display: false }, ticks: { precision: 0, color: colors.tick, font: { size: 11 } }, grid: { color: colors.grid } }
+                        }
+                    }
+                });
+
+                const categoryCanvas = document.getElementById('categoryDistributionChart');
+                let categoryChart = null;
+                if (categoryCanvas) {
+                    categoryChart = new Chart(categoryCanvas, {
+                        type: 'doughnut',
+                        data: { labels: data.categories.map(item => item.Label), datasets: [{ data: data.categories.map(item => item.Value), backgroundColor: palette, borderColor: colors.border, borderWidth: 3, hoverOffset: 6 }] },
+                        options: { ...baseOptions, cutout: '70%', plugins: { tooltip: tooltipStyle, legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'circle', padding: 14, color: colors.label, boxWidth: 8, font: { size: 11.5 } } } } }
+                    });
+                }
+
+                const statusChart = new Chart(document.getElementById('copyStatusChart'), {
+                    type: 'bar',
+                    data: { labels: data.statuses.map(item => item.Label), datasets: [{ data: data.statuses.map(item => item.Value), backgroundColor: ['#22C55E', '#3B82F6', '#F59E0B', '#94A3B8'], borderRadius: 7, maxBarThickness: 34 }] },
+                    options: {
+                        ...baseOptions,
+                        indexAxis: 'y',
+                        scales: {
+                            x: { beginAtZero: true, border: { display: false }, ticks: { precision: 0, color: colors.tick, font: { size: 11 } }, grid: { color: colors.grid } },
+                            y: { grid: { display: false }, border: { display: false }, ticks: { color: colors.label, font: { size: 12, weight: '600' } } }
+                        }
+                    }
+                });
+
+                window.addEventListener('lms:themechange', () => {
+                    const next = getChartColors();
+                    monthlyChart.options.scales.x.ticks.color = next.tick;
+                    monthlyChart.options.scales.y.ticks.color = next.tick;
+                    monthlyChart.options.scales.y.grid.color = next.grid;
+                    monthlyChart.update();
+
+                    if (categoryChart) {
+                        categoryChart.data.datasets[0].borderColor = next.border;
+                        categoryChart.options.plugins.legend.labels.color = next.label;
+                        categoryChart.update();
+                    }
+
+                    statusChart.options.scales.x.ticks.color = next.tick;
+                    statusChart.options.scales.x.grid.color = next.grid;
+                    statusChart.options.scales.y.ticks.color = next.label;
+                    statusChart.update();
+                });
+            } catch {
+                showChartFallbacks();
+            }
+        })();
+    </script>
+}

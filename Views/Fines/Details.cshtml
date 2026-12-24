@@ -1,0 +1,8 @@
+@model FineDetailsViewModel
+@{
+    ViewData["Title"] = T["FINE_DETAILS"];
+    var balance = Model.Amount - Model.AmountPaid;
+}
+<div class="page-heading"><div><a asp-action="Index" class="back-link"><i class="bi bi-arrow-left"></i> @T["BACK_TO_FINES"]</a><h1 class="mt-2">@T["FINE_NUMBER", Model.Id]</h1><p>@Model.BookTitle · @T["COPY"] @Model.CopyCode · @Model.MemberName</p></div>@if(balance > 0){<a asp-action="Pay" asp-route-id="@Model.Id" class="btn btn-primary"><i class="bi bi-cash-coin me-2"></i>@T["RECORD_PAYMENT"]</a>}else{<span class="status-pill status-success">@T["PAID_IN_FULL"]</span>}</div>
+<div class="row g-4 mb-4"><div class="col-md-4"><div class="metric-card"><span class="metric-label">@T["FINE_AMOUNT"]</span><strong>@Model.Amount.ToString("C")</strong></div></div><div class="col-md-4"><div class="metric-card"><span class="metric-label">@T["PAID"]</span><strong>@Model.AmountPaid.ToString("C")</strong></div></div><div class="col-md-4"><div class="metric-card"><span class="metric-label">@T["BALANCE"]</span><strong>@balance.ToString("C")</strong></div></div></div>
+<section class="content-card"><div class="content-card-heading"><div><h2>@T["PAYMENT_HISTORY"]</h2><p>@T["RECEIPTS_IMMUTABLE"]</p></div></div>@if(Model.Payments.Count == 0){<div class="empty-inline">@T["NO_PAYMENTS_RECORDED"]</div>}else{<div class="table-responsive"><table class="table data-table align-middle mb-0"><thead><tr><th>@T["PAYMENT_DATE"]</th><th>@T["AMOUNT"]</th><th>@T["REFERENCE"]</th></tr></thead><tbody>@foreach(var payment in Model.Payments){<tr><td>@payment.PaidAtUtc.ToLocalTime().ToString("MMM d, yyyy h:mm tt")</td><td class="fw-semibold">@payment.Amount.ToString("C")</td><td>@(payment.Reference ?? "—")</td></tr>}</tbody></table></div>}</section>

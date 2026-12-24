@@ -1,0 +1,205 @@
+﻿@inject LibraryManagementSystem.Services.ISystemSettingsService SystemSettingsService
+@model LibraryManagementSystem.ViewModels.PublicHomeViewModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = T["HOME_TITLE"];
+    var librarySettings = await SystemSettingsService.GetLibrarySettingsAsync();
+    var heroFanBooks = Model.FeaturedBooks
+        .OrderByDescending(b => !string.IsNullOrWhiteSpace(b.CoverImagePath))
+        .Take(3)
+        .ToList();
+}
+
+<!-- 1. Warm Stone Editorial Hero + 3-Book Fanned Cover Stack (KhmerRead Style) -->
+<section class="home-hero" aria-labelledby="hero-title">
+    <video class="home-hero-video" autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+        <source src="~/videos/150521-798441460_tiny.mp4" type="video/mp4" />
+    </video>
+    <div class="home-hero-video-overlay" aria-hidden="true"></div>
+    <div class="container home-container home-hero-grid">
+        <div class="home-hero-copy">
+            <div class="home-eyebrow">
+                <span class="home-gold-rule" aria-hidden="true"></span>
+                <span>@T["HOME_HERO_KICKER"]</span>
+                <i class="bi bi-stars home-gold-sparkle" aria-hidden="true"></i>
+            </div>
+
+            <h1 id="hero-title">@T["HOME_HEADLINE_START"] <em>@T["HOME_HEADLINE_END"]</em></h1>
+            <p>@T["HOME_HERO_COPY"]</p>
+
+            <form asp-controller="Catalog" asp-action="Index" method="get" class="hero-search-box" role="search">
+                <i class="bi bi-search hero-search-icon" aria-hidden="true"></i>
+                <input type="search" name="search" class="hero-search-input" placeholder="@T["SEARCH_CATALOG"]" aria-label="@T["SEARCH_BOOKS"]" />
+                <button type="submit" class="hero-explore-btn">
+                    <span>@T["BROWSE_BOOKS"]</span>
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+            </form>
+
+            <div class="hero-tagline-row">
+                <span class="hero-live-dot" aria-hidden="true"></span>
+                <span>@T["CURIOSITY"] — @T["CURIOSITY_HELP"]</span>
+            </div>
+        </div>
+
+        <div class="home-hero-visual">
+            <div class="hero-orbit hero-orbit-outer" aria-hidden="true"></div>
+            <div class="hero-orbit hero-orbit-inner" aria-hidden="true"></div>
+
+            @if (heroFanBooks.Count > 0)
+            {
+                <div class="hero-book-fan">
+                    @for (var i = 0; i < heroFanBooks.Count; i++)
+                    {
+                        var fanBook = heroFanBooks[i];
+                        <a class="hero-fan-item hero-fan-slot-@i" asp-controller="Catalog" asp-action="Details" asp-route-id="@fanBook.Id">
+                            <span class="hero-fan-cover">
+                                @if (!string.IsNullOrWhiteSpace(fanBook.CoverImagePath))
+                                {
+                                    <img src="@fanBook.CoverImagePath" alt="@T["BOOK_COVER", fanBook.Title]" loading="eager" />
+                                }
+                                else
+                                {
+                                    <span class="hero-fan-fallback"><strong>@fanBook.Title</strong><small>@fanBook.CategoryName</small></span>
+                                }
+                            </span>
+                            <span class="hero-fan-caption">@fanBook.Title</span>
+                        </a>
+                    }
+                </div>
+            }
+            <a href="#featured-books" class="hero-shelf-cue">THE OPEN SHELF <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Full-Width White Quick-Category Strip ("A GOOD PLACE TO BEGIN") -->
+<nav class="home-topic-strip" aria-label="@T["EXPLORE_BY_CATEGORY"]">
+    <div class="container home-container home-topic-strip-inner">
+        <span class="home-strip-label">@T["GOOD_PLACES_TO_START"]</span>
+        <div class="home-strip-links">
+            @foreach (var category in Model.Categories.Take(7))
+            {
+                <a class="home-topic-link" asp-controller="Catalog" asp-action="Index" asp-route-categoryId="@category.Id">
+                    <span>@category.Name</span>
+                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+            }
+            <a class="home-topic-link is-highlight" asp-controller="DigitalLibrary" asp-action="Index">
+                <span>@T["DIGITAL_LIBRARY"]</span>
+                <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+            </a>
+        </div>
+    </div>
+</nav>
+
+<!-- 3. Frameless 6-Column Book Shelf ("Reader favorites") -->
+<section class="home-section home-featured" id="featured-books" aria-labelledby="featured-title">
+    <div class="container home-container">
+        <div class="home-section-heading">
+            <div>
+                <span class="home-section-eyebrow">@T["HANDPICKED_FOR_YOU"]</span>
+                <h2 id="featured-title">@T["FEATURED_SHELF"]</h2>
+            </div>
+            <a class="home-text-link" asp-controller="Catalog" asp-action="Index">@T["BROWSE_ALL_BOOKS"] <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+        @if (Model.FeaturedBooks.Count > 0)
+        {
+            <div class="home-book-grid">
+                @for (var index = 0; index < Model.FeaturedBooks.Count; index++)
+                {
+                    var book = Model.FeaturedBooks[index];
+                    <article class="home-book-card">
+                        <a class="home-book-cover-wrap" asp-controller="Catalog" asp-action="Details" asp-route-id="@book.Id" aria-label="@T["VIEW_ITEM", book.Title]">
+                            @if (!string.IsNullOrWhiteSpace(book.CoverImagePath))
+                            {
+                                <img src="@book.CoverImagePath" alt="@T["BOOK_COVER", book.Title]" loading="lazy" />
+                            }
+                            else
+                            {
+                                <div class="home-cover-placeholder" aria-label="@T["NO_COVER_IMAGE", book.Title]">
+                                    <span class="cover-placeholder-title">@book.Title</span>
+                                    <span class="cover-placeholder-category">@book.CategoryName</span>
+                                </div>
+                            }
+                            <span class="home-cover-heart" aria-hidden="true"><i class="bi bi-heart"></i></span>
+                            @if (book.PublicationYear.HasValue)
+                            {
+                                <span class="home-cover-pill">@book.PublicationYear</span>
+                            }
+                        </a>
+                        <div class="home-book-info">
+                            <h3><a asp-controller="Catalog" asp-action="Details" asp-route-id="@book.Id">@book.Title</a></h3>
+                            <p>@(string.IsNullOrWhiteSpace(book.AuthorNames) ? T["AUTHOR_DETAILS_NOT_LISTED"].Value : book.AuthorNames)</p>
+                            <span class="home-book-category">@book.CategoryName</span>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="home-empty-state"><i class="bi bi-book" aria-hidden="true"></i><p>@T["NEW_TITLES_SOON"]</p></div>
+        }
+    </div>
+</section>
+
+<!-- 4. Editorial Dark Midnight Plum/Indigo Note Banner ("Good stories belong to everyone.") -->
+<section class="home-editorial-note-wrap" id="about" aria-labelledby="about-title">
+    <div class="container home-container">
+        <div class="home-editorial-banner">
+            <div class="home-banner-copy">
+                <span class="home-banner-eyebrow">01 — 04 &nbsp;·&nbsp; @T["MORE_THAN_BOOKSHELF"]</span>
+                <h2 id="about-title">@T["SPACE_BIG_IDEAS"]</h2>
+                <p>@T["ABOUT_LIBRARY_TEXT", librarySettings.LibraryName]</p>
+                <div class="home-banner-actions">
+                    <a class="home-banner-link" asp-controller="Catalog" asp-action="Index">@T["BROWSE_BOOKS"] <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                    <a class="home-banner-link" asp-controller="DigitalLibrary" asp-action="Index">@T["DIGITAL_LIBRARY"] <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="home-banner-emblem" aria-hidden="true">
+                <div class="home-emblem-circle">
+                    <span><i class="bi bi-book-half"></i></span>
+                </div>
+                <small>OPEN SHELF</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 5. Numbered Directory Categories ("Where will you wander?" 01 - 06+) -->
+<section class="home-section home-categories" id="featured-categories" aria-labelledby="categories-title">
+    <div class="container home-container">
+        <div class="home-section-heading">
+            <div>
+                <span class="home-section-eyebrow">@T["WORLD_OF_IDEAS"]</span>
+                <h2 id="categories-title">@T["EXPLORE_BY_CATEGORY"]</h2>
+                <p>@T["FOLLOW_INTERESTS"]</p>
+            </div>
+            <a class="home-text-link" asp-controller="Catalog" asp-action="Index">@T["BROWSE_ALL_BOOKS"] <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+        </div>
+
+        @if (Model.Categories.Count > 0)
+        {
+            <div class="home-directory-grid">
+                @for (var index = 0; index < Model.Categories.Count; index++)
+                {
+                    var category = Model.Categories[index];
+                    <a class="home-directory-row" asp-controller="Catalog" asp-action="Index" asp-route-categoryId="@category.Id" aria-label="@T["VIEW_ITEM", category.Name]">
+                        <span class="home-directory-num">@((index + 1).ToString("00"))</span>
+                        <span class="home-directory-name">
+                            <strong>@category.Name</strong>
+                            <small>@T["CATEGORY_BOOK_COUNT", category.BookCount]</small>
+                        </span>
+                        <i class="bi bi-arrow-up-right home-directory-arrow" aria-hidden="true"></i>
+                    </a>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="home-empty-state"><i class="bi bi-collection" aria-hidden="true"></i><p>@T["CATEGORIES_ORGANIZING"]</p></div>
+        }
+    </div>
+</section>

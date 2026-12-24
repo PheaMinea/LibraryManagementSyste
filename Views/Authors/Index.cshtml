@@ -1,0 +1,22 @@
+@model PageViewModel<AuthorListItemViewModel>
+@{
+    ViewData["Title"] = T["AUTHORS_PAGE"];
+}
+<div class="page-heading"><div><span class="eyebrow">@T["CONTRIBUTORS"]</span><h1>@T["AUTHORS_PAGE"]</h1><p>@T["AUTHORS_INTRO"]</p></div><a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-2"></i>@T["ADD_AUTHOR"]</a></div>
+<section class="content-card">
+    <form method="get" class="filter-bar mb-4"><div class="search-field"><i class="bi bi-search"></i><input name="search" value="@Model.Search" class="form-control" placeholder="@T["SEARCH_AUTHORS"]" /></div><button class="btn btn-outline-primary" type="submit">@T["SEARCH"]</button><a asp-action="Index" class="btn btn-light">@T["RESET"]</a></form>
+    @if (Model.Items.Count == 0)
+    {
+        <div class="empty-inline"><i class="bi bi-people"></i><span>@T["NO_AUTHORS_FOUND"]</span></div>
+    }
+    else
+    {
+        <div class="table-responsive"><table class="table data-table align-middle"><thead><tr><th>@T["AUTHOR"]</th><th>@T["BIOGRAPHY"]</th><th>@T["BOOKS"]</th><th></th></tr></thead><tbody>
+        @foreach (var author in Model.Items)
+        {
+            <tr><td><a asp-action="Details" asp-route-id="@author.Id" class="table-primary-link">@author.FullName</a></td><td class="text-secondary">@(string.IsNullOrWhiteSpace(author.Biography) ? "—" : author.Biography)</td><td>@author.BookCount</td><td class="text-end"><a asp-action="Edit" asp-route-id="@author.Id" class="btn btn-sm btn-light" aria-label="@T["EDIT_ITEM", author.FullName]"><i class="bi bi-pencil"></i></a>@if (User.IsInRole("Admin") || User.IsInRole("Librarian")){<a asp-action="Delete" asp-route-id="@author.Id" class="btn btn-sm btn-light text-danger ms-1" aria-label="@T["DELETE_ITEM", author.FullName]"><i class="bi bi-trash"></i></a>}</td></tr>
+        }
+        </tbody></table></div>
+        <div class="d-flex justify-content-between align-items-center mt-3"><span class="small text-secondary">@T["AUTHOR_COUNT", Model.TotalItems]</span>@await Html.PartialAsync("_Pagination", new PageLinkViewModel { Page = Model.Page, TotalPages = Model.TotalPages, Search = Model.Search, Controller = "Authors" })</div>
+    }
+</section>

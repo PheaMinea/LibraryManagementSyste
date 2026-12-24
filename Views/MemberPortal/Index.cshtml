@@ -1,0 +1,110 @@
+@model MemberDashboardViewModel
+@{
+    Layout = "_MemberLayout";
+    ViewData["Title"] = T["MY_LIBRARY"];
+}
+
+<section class="member-welcome">
+    <div><span class="member-kicker">@T["MEMBER_ACCOUNT"] · @Model.MemberNumber</span><h1>@T["MEMBER_WELCOME", Model.FullName]</h1><p>@T["MEMBER_WELCOME_HELP"]</p></div>
+    <a class="member-primary-link" asp-controller="Catalog" asp-action="Index"><i class="bi bi-search" aria-hidden="true"></i> @T["EXPLORE_BOOKS"]</a>
+</section>
+
+<section class="member-stat-grid" aria-label="@T["ACCOUNT_SUMMARY"]">
+    <article class="member-stat-card"><span class="member-stat-icon member-stat-blue"><i class="bi bi-book-half" aria-hidden="true"></i></span><div><small>@T["ACTIVE_BORROWINGS"]</small><strong>@Model.ActiveBorrowings</strong></div></article>
+    <article class="member-stat-card"><span class="member-stat-icon member-stat-violet"><i class="bi bi-bookmark-star" aria-hidden="true"></i></span><div><small>@T["ACTIVE_RESERVATIONS"]</small><strong>@Model.ActiveReservations</strong></div></article>
+    <article class="member-stat-card"><span class="member-stat-icon member-stat-amber"><i class="bi bi-receipt" aria-hidden="true"></i></span><div><small>@T["OUTSTANDING_FINES"]</small><strong>@Model.OutstandingFines.ToString("C")</strong></div></article>
+</section>
+
+<div class="member-content-grid">
+    <section class="member-panel">
+        <div class="member-panel-heading"><div><span class="member-kicker">@T["KEEP_READING"]</span><h2>@T["RECENT_BORROWINGS"]</h2></div><a asp-action="History">@T["FULL_HISTORY"] <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+        @if (Model.RecentBorrowings.Count == 0)
+        {
+            <div class="member-empty"><i class="bi bi-journal-bookmark" aria-hidden="true"></i><p>@T["BORROWING_HISTORY_HERE"]</p><a asp-controller="Catalog" asp-action="Index">@T["BROWSE_COLLECTION"]</a></div>
+        }
+        else
+        {
+            <div class="table-responsive"><table class="table member-table"><thead><tr><th>@T["TITLE"]</th><th>@T["BORROWED"]</th><th>@T["DUE"]</th><th>@T["STATUS"]</th></tr></thead><tbody>
+                @foreach (var borrowing in Model.RecentBorrowings)
+                {
+                    <tr><td><strong>@borrowing.BookTitle</strong><small>@T["COPY"] @borrowing.CopyCode</small></td><td>@borrowing.BorrowedAtUtc.ToLocalTime().ToString("MMM d, yyyy")</td><td>@borrowing.DueAtUtc.ToLocalTime().ToString("MMM d, yyyy")</td><td><span class="member-status status-@borrowing.Status.ToLowerInvariant()">@T[borrowing.Status.ToUpperInvariant()]</span></td></tr>
+                }
+            </tbody></table></div>
+        }
+    </section>
+
+    <section class="member-panel">
+        <div class="member-panel-heading"><div><span class="member-kicker">@T["YOUR_PLACE_IN_LINE"]</span><h2>@T["RESERVATIONS"]</h2></div><a asp-controller="Catalog" asp-action="Index">@T["FIND_A_BOOK"]</a></div>
+        @if (Model.Reservations.Count == 0)
+        {
+            <div class="member-empty member-empty-compact"><i class="bi bi-bookmark" aria-hidden="true"></i><p>@T["NO_RESERVATIONS_YET"]</p></div>
+        }
+        else
+        {
+            <div class="member-reservation-list">
+                @foreach (var reservation in Model.Reservations)
+                {
+                    <article class="member-reservation-row">
+                        <div>
+                            <a asp-controller="Catalog" asp-action="Details" asp-route-id="@reservation.BookId">@reservation.BookTitle</a>
+                            <small>@reservation.ReservedAtUtc.ToLocalTime().ToString("MMM d, yyyy") · @T[reservation.Status.ToString().ToUpperInvariant()]</small>
+                            @if (!string.IsNullOrWhiteSpace(reservation.NotificationMessage))
+                            {
+                                <small class="d-block @(reservation.Status == "Cancelled" ? "text-danger" : "text-success")">@reservation.NotificationMessage</small>
+                            }
+                        </div>
+                        @if (reservation.CanCancel)
+                        {
+                            <form asp-action="CancelReservation" method="post"><input type="hidden" name="id" value="@reservation.Id" /><button type="submit" class="member-cancel-link">@T["CANCEL"]</button></form>
+                        }
+                    </article>
+                }
+            </div>
+        }
+    </section>
+
+    <section class="member-panel member-fines-panel">
+        <div class="member-panel-heading"><div><span class="member-kicker">@T["ACCOUNT_BALANCE"]</span><h2>@T["FINE_HISTORY"]</h2></div><strong>@T["AMOUNT_DUE", Model.OutstandingFines.ToString("C")]</strong></div>
+        @if (Model.RecentFines.Count == 0)
+        {
+            <div class="member-empty member-empty-compact"><i class="bi bi-check2-circle" aria-hidden="true"></i><p>@T["NO_FINES_ON_ACCOUNT"]</p></div>
+        }
+        else
+        {
+            <div class="table-responsive"><table class="table member-table"><thead><tr><th>@T["BOOK"]</th><th>@T["ISSUED"]</th><th>@T["FINE"]</th><th>@T["BALANCE"]</th></tr></thead><tbody>
+                @foreach (var fine in Model.RecentFines)
+                {
+                    <tr><td>@fine.BookTitle</td><td>@fine.AssessedAtUtc.ToLocalTime().ToString("MMM d, yyyy")</td><td>@fine.Amount.ToString("C")</td><td>@fine.Balance.ToString("C")</td></tr>
+                }
+            </tbody></table></div>
+        }
+    </section>
+</div>
+
+<section class="member-panel member-reading-panel mt-4">
+    <div class="member-panel-heading"><div><span class="member-kicker">@T["DIGITAL_READING"]</span><h2>@T["CONTINUE_READING"]</h2></div><a asp-controller="DigitalLibrary" asp-action="Index">@T["OPEN_DIGITAL_LIBRARY"] <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+    @if (Model.ContinueReading.Count == 0)
+    {
+        <div class="member-empty member-empty-compact"><i class="bi bi-journal-richtext" aria-hidden="true"></i><p>@T["NO_DIGITAL_PROGRESS"]</p><a asp-controller="DigitalLibrary" asp-action="Index">@T["BROWSE_DIGITAL_BOOKS"]</a></div>
+    }
+    else
+    {
+        <div class="member-reading-list">
+            @foreach (var book in Model.ContinueReading)
+            {
+                <article class="member-reading-item">
+                    @if (!string.IsNullOrWhiteSpace(book.CoverImagePath))
+                    {
+                        <img src="@book.CoverImagePath" alt="@T["BOOK_COVER", book.BookTitle]" loading="lazy" />
+                    }
+                    else
+                    {
+                        <span class="member-reading-cover" aria-hidden="true"><i class="bi bi-book-half"></i></span>
+                    }
+                    <div class="member-reading-copy"><span>@book.CategoryName</span><h3>@book.BookTitle</h3><small>@T["DIGITAL_RESUME_PAGE", book.PageNumber] · @book.LastReadAtUtc.ToLocalTime().ToString("MMM d, yyyy")</small></div>
+                    <a class="btn btn-sm btn-primary" asp-controller="DigitalLibrary" asp-action="Read" asp-route-id="@book.BookId">@T["DIGITAL_CONTINUE"]</a>
+                </article>
+            }
+        </div>
+    }
+</section>

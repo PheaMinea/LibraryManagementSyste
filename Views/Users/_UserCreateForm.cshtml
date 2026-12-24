@@ -1,0 +1,13 @@
+@model UserCreateViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="mb-3"><label asp-for="DisplayName" class="form-label">@T["DISPLAY_NAME"]</label><input asp-for="DisplayName" class="form-control" /><span asp-validation-for="DisplayName" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Email" class="form-label">@T["EMAIL"]</label><input asp-for="Email" class="form-control" autocomplete="off" /><span asp-validation-for="Email" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Password" class="form-label">@T["NEW_PASSWORD"]</label><input asp-for="Password" class="form-control" autocomplete="new-password" /><div class="form-text">@T["PASSWORD_REQUIREMENTS"]</div><span asp-validation-for="Password" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="RoleName" class="form-label">@T["ROLE"]</label><select asp-for="RoleName" class="form-select">
+@foreach (var role in Model.Roles)
+{
+    var roleName = role.Text ?? role.Value ?? string.Empty;
+    var localizedRole = T["ROLE_" + roleName.ToUpperInvariant()];
+    <option value="@role.Value" selected="@(Model.RoleName == role.Value)">@(!localizedRole.ResourceNotFound ? localizedRole.Value : roleName)</option>
+}
+</select><span asp-validation-for="RoleName" class="text-danger"></span></div>

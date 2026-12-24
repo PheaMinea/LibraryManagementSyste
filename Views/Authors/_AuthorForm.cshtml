@@ -1,0 +1,4 @@
+@model AuthorFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="mb-3"><label asp-for="FullName" class="form-label">@T["FULL_NAME"]</label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Biography" class="form-label">@T["BIOGRAPHY"]</label><textarea asp-for="Biography" class="form-control" rows="6"></textarea><span asp-validation-for="Biography" class="text-danger"></span></div>

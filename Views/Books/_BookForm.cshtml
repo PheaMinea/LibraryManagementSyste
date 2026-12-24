@@ -1,0 +1,162 @@
+@model BookFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="row g-3">
+    <div class="col-md-6"><label asp-for="Title" class="form-label">@T["TITLE"]</label><input asp-for="Title" class="form-control" /><span asp-validation-for="Title" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Isbn" class="form-label"></label><input asp-for="Isbn" class="form-control" /><span asp-validation-for="Isbn" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="CategoryId" class="form-label">@T["CATEGORY"]</label><select asp-for="CategoryId" asp-items="Model.Categories" class="form-select"><option value="0">@T["SELECT_CATEGORY"]</option></select><span asp-validation-for="CategoryId" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="AuthorIds" class="form-label">@T["AUTHORS"]</label><select asp-for="AuthorIds" asp-items="Model.AvailableAuthors" class="form-select" size="4"></select><div class="form-text">@T["SELECT_MULTIPLE_AUTHORS"]</div><span asp-validation-for="AuthorIds" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Publisher" class="form-label">@T["PUBLISHER"]</label><input asp-for="Publisher" class="form-control" /><span asp-validation-for="Publisher" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="PublicationYear" class="form-label">@T["PUBLICATION_YEAR"]</label><input asp-for="PublicationYear" class="form-control" /><span asp-validation-for="PublicationYear" class="text-danger"></span></div>
+    <div class="col-12">
+        <label asp-for="CoverImage" class="form-label">@T["BOOK_COVER_IMAGE"]</label>
+        <div class="book-cover-preview-frame mb-3">
+            <img id="book-cover-preview" class="img-thumbnail book-cover-preview-image@(string.IsNullOrWhiteSpace(Model.CurrentCoverImagePath) ? " d-none" : "")" src="@Model.CurrentCoverImagePath" data-existing-src="@Model.CurrentCoverImagePath" alt="@T["BOOK_COVER", Model.Title]" />
+            <div id="book-cover-preview-placeholder" class="book-cover-preview-placeholder@(string.IsNullOrWhiteSpace(Model.CurrentCoverImagePath) ? "" : " d-none")"><i class="bi bi-image me-2"></i>@T["BOOK_COVER_PREVIEW_PLACEHOLDER"]</div>
+        </div>
+        <input asp-for="CoverImage" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" class="form-control" />
+        <div class="form-text">@T["BOOK_COVER_IMAGE_HELP"]</div>
+        <span asp-validation-for="CoverImage" class="text-danger"></span>
+        @if (!string.IsNullOrWhiteSpace(Model.CurrentCoverImagePath))
+        {
+            <div class="form-check mt-2">
+                <input asp-for="RemoveCoverImage" class="form-check-input" />
+                <label asp-for="RemoveCoverImage" class="form-check-label">@T["REMOVE_BOOK_COVER"]</label>
+            </div>
+        }
+    </div>
+    <div class="col-12">
+        <section class="content-card digital-admin-card">
+            <div class="content-card-heading">
+                <div class="d-flex align-items-center gap-3">
+                    <span class="digital-admin-icon" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i></span>
+                    <div><h2>@T["DIGITAL_BOOK_PDF_SECTION"]</h2><p>@T["DIGITAL_EDITION_HELP"]</p></div>
+                </div>
+                <span class="status-pill @(Model.HasDigitalEdition ? "status-success" : "status-info")">@(Model.HasDigitalEdition ? T["DIGITAL_PDF_STATUS_AVAILABLE"] : T["DIGITAL_PDF_STATUS_MISSING"])</span>
+            </div>
+            @if (Model.HasDigitalFileMetadata)
+            {
+                <div class="digital-file-meta mb-3">
+                    <span class="digital-file-meta-icon" aria-hidden="true"><i class="bi bi-file-earmark-pdf-fill"></i></span>
+                    <div class="digital-file-meta-copy">
+                        <strong>@T["DIGITAL_PDF_FILENAME", Model.CurrentDigitalFileName!]</strong>
+                        <small>@T["DIGITAL_PDF_SIZE", ((Model.CurrentDigitalFileSizeBytes ?? 0) / 1024d / 1024d).ToString("0.##")]</small>
+                    </div>
+                </div>
+                @if (!Model.HasDigitalEdition)
+                {
+                    <p class="small text-warning fw-semibold mb-3"><i class="bi bi-exclamation-triangle me-1" aria-hidden="true"></i>@T["DIGITAL_PDF_FILE_MISSING"]</p>
+                }
+            }
+            @if (User.IsInRole("Admin"))
+            {
+                <label asp-for="DigitalPdfFile" class="form-label">@(Model.HasDigitalFileMetadata ? T["DIGITAL_PDF_REPLACE"] : T["DIGITAL_PDF_UPLOAD"])</label>
+                <div class="digital-dropzone" id="digitalPdfDropzone">
+                    <div class="digital-dropzone-icon" aria-hidden="true"><i class="bi bi-cloud-arrow-up"></i></div>
+                    <div class="digital-dropzone-copy">
+                        <strong id="digitalPdfSelectedName">@(Model.HasDigitalFileMetadata ? T["DIGITAL_PDF_REPLACE"] : T["DIGITAL_PDF_UPLOAD"])</strong>
+                        <small>@T["DIGITAL_PDF_UPLOAD_HELP"]</small>
+                    </div>
+                    <div class="digital-dropzone-badges">
+                        <span class="digital-format-pill">PDF</span>
+                        <span class="digital-format-pill">Max 50 MiB</span>
+                    </div>
+                    <input asp-for="DigitalPdfFile" id="DigitalPdfFile" type="file" accept=".pdf,application/pdf" class="form-control digital-dropzone-input" />
+                </div>
+                <span asp-validation-for="DigitalPdfFile" class="text-danger"></span>
+                @if (Model.HasDigitalFileMetadata)
+                {
+                    <div class="form-check mt-3">
+                        <input asp-for="RemoveDigitalPdf" class="form-check-input" />
+                        <label asp-for="RemoveDigitalPdf" class="form-check-label">@T["DIGITAL_PDF_REMOVE_CURRENT"]</label>
+                    </div>
+                }
+            }
+            else
+            {
+                <p class="form-text mb-0">@T["DIGITAL_PDF_ADMIN_ONLY"]</p>
+            }
+        </section>
+    </div>
+    <div class="col-12"><label asp-for="Description" class="form-label">@T["DESCRIPTION"]</label><textarea asp-for="Description" class="form-control" rows="4"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+</div>
+<script>
+    (() => {
+        const input = document.getElementById("CoverImage");
+        const preview = document.getElementById("book-cover-preview");
+        const placeholder = document.getElementById("book-cover-preview-placeholder");
+        const removeCheckbox = document.getElementById("RemoveCoverImage");
+        if (!input || !preview || !placeholder) return;
+
+        const existingSource = preview.dataset.existingSrc;
+        let temporaryPreviewUrl;
+        const showPreview = source => {
+            preview.src = source;
+            preview.classList.remove("d-none");
+            placeholder.classList.add("d-none");
+        };
+        const showPlaceholder = () => {
+            preview.classList.add("d-none");
+            placeholder.classList.remove("d-none");
+        };
+
+        input.addEventListener("change", () => {
+            const file = input.files && input.files[0];
+            if (temporaryPreviewUrl) URL.revokeObjectURL(temporaryPreviewUrl);
+            if (file) {
+                temporaryPreviewUrl = URL.createObjectURL(file);
+                showPreview(temporaryPreviewUrl);
+                if (removeCheckbox) removeCheckbox.checked = false;
+            } else if (existingSource && !(removeCheckbox && removeCheckbox.checked)) {
+                showPreview(existingSource);
+            } else {
+                showPlaceholder();
+            }
+        });
+
+        if (removeCheckbox) {
+            removeCheckbox.addEventListener("change", () => {
+                if (removeCheckbox.checked && !input.files?.length) {
+                    showPlaceholder();
+                } else if (!input.files?.length && existingSource) {
+                    showPreview(existingSource);
+                }
+            });
+        }
+
+        const pdfDropzone = document.getElementById("digitalPdfDropzone");
+        const pdfInput = document.getElementById("DigitalPdfFile");
+        const pdfSelectedName = document.getElementById("digitalPdfSelectedName");
+        if (pdfDropzone && pdfInput && pdfSelectedName) {
+            const defaultLabel = pdfSelectedName.textContent;
+            const updatePdfLabel = file => {
+                if (file) {
+                    const sizeMb = (file.size / 1024 / 1024).toFixed(2);
+                    pdfSelectedName.textContent = `${file.name} (${sizeMb} MB)`;
+                    pdfDropzone.classList.add("has-file");
+                } else {
+                    pdfSelectedName.textContent = defaultLabel;
+                    pdfDropzone.classList.remove("has-file");
+                }
+            };
+            pdfInput.addEventListener("change", () => updatePdfLabel(pdfInput.files?.[0]));
+            ["dragenter", "dragover"].forEach(evt => pdfDropzone.addEventListener(evt, e => {
+                e.preventDefault();
+                pdfDropzone.classList.add("is-dragover");
+            }));
+            ["dragleave", "drop"].forEach(evt => pdfDropzone.addEventListener(evt, e => {
+                e.preventDefault();
+                pdfDropzone.classList.remove("is-dragover");
+            }));
+            pdfDropzone.addEventListener("drop", e => {
+                const file = e.dataTransfer?.files?.[0];
+                if (!file) return;
+                try {
+                    const dt = new DataTransfer();
+                    dt.items.add(file);
+                    pdfInput.files = dt.files;
+                    updatePdfLabel(file);
+                } catch { }
+            });
+        }
+    })();
+</script>

@@ -1,0 +1,7 @@
+@model UserCreateViewModel
+@{
+    ViewData["Title"] = "Create staff account";
+}
+<div class="page-heading"><div><a asp-action="Index" class="back-link"><i class="bi bi-arrow-left"></i> Back to users</a><h1 class="mt-2">Create staff account</h1><p>Admin-provisioned accounts only; no public administrator registration.</p></div></div>
+<section class="content-card form-card"><form asp-action="Create" method="post"><partial name="_UserCreateForm" model="Model" /><div class="form-actions"><a asp-action="Index" class="btn btn-light">Cancel</a><button type="submit" class="btn btn-primary">Create account</button></div></form></section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

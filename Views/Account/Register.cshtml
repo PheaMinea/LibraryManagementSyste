@@ -1,0 +1,30 @@
+@model MemberRegistrationViewModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = T["CREATE_MEMBER_ACCOUNT"];
+}
+@section Styles { <link rel="stylesheet" href="~/css/member-account.css" asp-append-version="true" /> }
+
+<section class="member-auth-page">
+    <div class="member-auth-card member-register-card">
+        <div class="member-auth-icon"><i class="bi bi-bookmark-heart" aria-hidden="true"></i></div>
+        <span class="home-eyebrow">@T["YOUR_LIBRARY_YOUR_WAY"]</span>
+        <h1>@T["JOIN_LIBRARY"]</h1>
+        <p>@T["REGISTER_ACCOUNT_HELP"]</p>
+        <form asp-action="Register" method="post" class="mt-4">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="mb-3"><label asp-for="FullName" class="form-label">@T["FULL_NAME"]</label><input asp-for="FullName" class="form-control form-control-lg" autocomplete="name" autofocus /><span asp-validation-for="FullName" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="Email" class="form-label">@T["EMAIL_LABEL"]</label><input asp-for="Email" class="form-control form-control-lg" autocomplete="email" /><span asp-validation-for="Email" class="text-danger"></span></div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">@T["NEW_PASSWORD"]</label>
+                <div class="member-password-field"><input asp-for="Password" id="registerPassword" class="form-control form-control-lg" autocomplete="new-password" /><button class="member-password-toggle" type="button" data-password-toggle="registerPassword" aria-label="@T["SHOW_PASSWORD"]" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button></div>
+                <span asp-validation-for="Password" class="text-danger"></span>
+                <small class="member-password-hint">@T["PASSWORD_HINT"]</small>
+            </div>
+            <div class="mb-4"><label asp-for="ConfirmPassword" class="form-label">@T["CONFIRM_PASSWORD"]</label><input asp-for="ConfirmPassword" class="form-control form-control-lg" autocomplete="new-password" /><span asp-validation-for="ConfirmPassword" class="text-danger"></span></div>
+            <button type="submit" class="btn member-auth-submit w-100" data-loading-text="@T["CREATING_ACCOUNT"]">@T["CREATE_MEMBER_ACCOUNT"] <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
+        </form>
+        <div class="member-auth-links"><span>@T["ALREADY_MEMBER"]</span> <a asp-action="MemberLogin">@T["RETURN_TO_LOGIN"]</a></div>
+    </div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

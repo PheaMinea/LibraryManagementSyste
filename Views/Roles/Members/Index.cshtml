@@ -1,0 +1,29 @@
+@model PageViewModel<MemberListItemViewModel>
+@{
+    ViewData["Title"] = T["MEMBERS_PAGE"];
+}
+<div class="page-heading"><div><span class="eyebrow">@T["COMMUNITY"]</span><h1>@T["MEMBERS_PAGE"]</h1><p>@T["MEMBERS_INTRO"]</p></div><a asp-action="Create" class="btn btn-primary"><i class="bi bi-person-plus me-2"></i>@T["ADD_MEMBER"]</a></div>
+<section class="content-card">
+    <form method="get" class="filter-bar mb-4"><div class="search-field"><i class="bi bi-search"></i><input name="search" value="@Model.Search" class="form-control" placeholder="@T["SEARCH_MEMBERS"]" /></div><button class="btn btn-outline-primary" type="submit">@T["SEARCH"]</button><a asp-action="Index" class="btn btn-light">@T["RESET"]</a></form>
+    @if (Model.Items.Count == 0)
+    {
+        <div class="empty-inline"><i class="bi bi-people"></i><span>@T["NO_MEMBERS_FOUND"]</span></div>
+    }
+    else
+    {
+        <div class="table-responsive"><table class="table data-table align-middle"><thead><tr><th>@T["MEMBER"]</th><th>@T["MEMBER_NUMBER"]</th><th>@T["EMAIL"]</th><th>@T["CURRENT_LOANS"]</th><th>@T["STATUS"]</th><th></th></tr></thead><tbody>
+        @foreach (var member in Model.Items)
+        {
+            <tr>
+                <td><a asp-action="Details" asp-route-id="@member.Id" class="table-primary-link">@member.FullName</a></td>
+                <td>@member.MemberNumber</td>
+                <td>@member.Email</td>
+                <td>@member.CurrentLoans</td>
+                <td><span class="status-pill @(member.IsActive ? "status-success" : "status-danger")">@(member.IsActive ? T["ACTIVE"].Value : T["INACTIVE"].Value)</span></td>
+                <td class="text-end text-nowrap"><a asp-action="Details" asp-route-id="@member.Id" class="btn btn-sm btn-light" aria-label="@T["VIEW_ITEM", member.FullName]"><i class="bi bi-eye"></i></a><a asp-action="Edit" asp-route-id="@member.Id" class="btn btn-sm btn-light ms-1" aria-label="@T["EDIT_ITEM", member.FullName]"><i class="bi bi-pencil"></i></a>@if (User.IsInRole("Admin") || User.IsInRole("Librarian")){<a asp-action="Delete" asp-route-id="@member.Id" class="btn btn-sm btn-light text-danger ms-1" aria-label="@T["DELETE_ITEM", member.FullName]"><i class="bi bi-trash"></i></a>}</td>
+            </tr>
+        }
+        </tbody></table></div>
+        <div class="d-flex justify-content-between align-items-center mt-3"><span class="small text-secondary">@T["MEMBER_COUNT", Model.TotalItems]</span>@await Html.PartialAsync("_Pagination", new PageLinkViewModel { Page = Model.Page, TotalPages = Model.TotalPages, Search = Model.Search, Controller = "Members" })</div>
+    }
+</section>

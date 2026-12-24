@@ -1,0 +1,6 @@
+@model IReadOnlyList<RoleListItemViewModel>
+@{
+    ViewData["Title"] = T["ROLE_OVERVIEW"];
+}
+<div class="page-heading"><div><span class="eyebrow">@T["AUTHORIZATION"]</span><h1>@T["ROLE_OVERVIEW"]</h1><p>@T["ROLE_ASSIGNMENT_HELP"]</p></div><a asp-controller="Users" asp-action="Index" class="btn btn-outline-primary">@T["MANAGE_USERS"]</a></div>
+<section class="content-card"><div class="table-responsive"><table class="table data-table align-middle mb-0"><thead><tr><th>@T["ROLE"]</th><th>@T["ROLE_PURPOSE"]</th><th>@T["ACCOUNTS"]</th></tr></thead><tbody>@foreach(var role in Model){<tr><td><span class="category-tag">@T["ROLE_" + role.Name.ToUpperInvariant()]</span></td><td>@(role.Name == "Admin" ? T["ROLE_ADMIN_PURPOSE"].Value : role.Name == "Librarian" ? T["ROLE_LIBRARIAN_PURPOSE"].Value : T["ROLE_STAFF_PURPOSE"].Value)</td><td>@role.UserCount</td></tr>}</tbody></table></div></section>

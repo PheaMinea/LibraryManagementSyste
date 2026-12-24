@@ -1,0 +1,6 @@
+@model PageViewModel<AvailableBookReportRow>
+@{
+    ViewData["Title"] = T["AVAILABLE_BOOKS_REPORT"];
+}
+<div class="page-heading"><div><a asp-action="Index" class="back-link"><i class="bi bi-arrow-left"></i> @T["ALL_REPORTS"]</a><h1 class="mt-2">@T["AVAILABLE_BOOKS"]</h1><p>@T["AVAILABLE_BOOKS_HELP"]</p></div></div>
+<section class="content-card">@if(Model.Items.Count == 0){<div class="empty-inline">@T["NO_AVAILABLE_COPIES"]</div>}else{<div class="table-responsive"><table class="table data-table align-middle"><thead><tr><th>@T["TITLE"]</th><th>@T["ISBN"]</th><th>@T["CATEGORY"]</th><th>@T["AVAILABLE_COPIES_LABEL"]</th></tr></thead><tbody>@foreach(var book in Model.Items){<tr><td><a asp-controller="Books" asp-action="Details" asp-route-id="@book.BookId" class="table-primary-link">@book.Title</a></td><td>@book.Isbn</td><td>@book.CategoryName</td><td><span class="status-pill status-success">@book.AvailableCopies</span></td></tr>}</tbody></table></div><div class="d-flex justify-content-end mt-3">@await Html.PartialAsync("_Pagination", new PageLinkViewModel { Page = Model.Page, TotalPages = Model.TotalPages, Controller = "Reports", Action = "AvailableBooks" })</div>}</section>

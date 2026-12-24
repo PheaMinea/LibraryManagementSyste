@@ -1,0 +1,83 @@
+html[lang="km"] body,
+html[lang="km"] body *:not(.bi) {
+    font-family: "Khmer OS Content", sans-serif;
+}
+
+html[lang="km"] body,
+html[lang="km"] body *:not(.bi) {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+html[lang="km"] body h1:not(.bi),
+html[lang="km"] body h2:not(.bi),
+html[lang="km"] body h3:not(.bi),
+html[lang="km"] body h4:not(.bi),
+html[lang="km"] body h5:not(.bi),
+html[lang="km"] body h6:not(.bi) {
+    font-size: 18px;
+}
+
+html[lang="km"] body .page-heading h1 {
+    font-size: 22px;
+}
+
+html[lang="km"] body .content-card-heading h2,
+html[lang="km"] body .settings-card-heading h2,
+html[lang="km"] body .member-panel-heading h2,
+html[lang="km"] body .metric-label {
+    font-size: 15px;
+}
+
+html[lang="km"] body .metric-card strong {
+    font-size: 28px;
+    line-height: normal;
+}
+
+html[lang="km"] body table:not(.bi),
+html[lang="km"] body table:not(.bi) *:not(.bi) {
+    font-size: 14px;
+}
+
+html[lang="km"] body .sidebar-nav a {
+    font-size: 14px;
+}
+
+html[lang="km"] body .sidebar-nav .sidebar-label,
+html[lang="km"] body label:not(.bi),
+html[lang="km"] body .form-label:not(.bi) {
+    font-size: 14px;
+}
+
+html[lang="km"] body .sidebar-nav .sidebar-label {
+    font-size: 15px;
+}
+
+html[lang="km"] body .form-control:not(.bi),
+html[lang="km"] body .form-select:not(.bi),
+html[lang="km"] body input:not(.bi),
+html[lang="km"] body select:not(.bi),
+html[lang="km"] body textarea:not(.bi) {
+    font-size: 14px;
+}
+
+html[lang="km"] body button:not(.bi),
+html[lang="km"] body .btn:not(.bi),
+html[lang="km"] body [role="button"]:not(.bi) {
+    font-size: 13px;
+}
+
+html[lang="km"] body small:not(.bi),
+html[lang="km"] body .form-text:not(.bi),
+html[lang="km"] body .invalid-feedback:not(.bi),
+html[lang="km"] body .valid-feedback:not(.bi),
+html[lang="km"] body .field-validation-error:not(.bi),
+html[lang="km"] body .validation-summary-errors:not(.bi) {
+    font-size: 13px;
+}
+
+@media (max-width: 575.98px) {
+    html[lang="km"] body .metric-card strong {
+        font-size: 24px;
+    }
+}

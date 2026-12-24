@@ -1,0 +1,6 @@
+@model PageViewModel<PopularBookReportRow>
+@{
+    ViewData["Title"] = T["POPULAR_BOOKS_REPORT"];
+}
+<div class="page-heading"><div><a asp-action="Index" class="back-link"><i class="bi bi-arrow-left"></i> @T["ALL_REPORTS"]</a><h1 class="mt-2">@T["POPULAR_BOOKS"]</h1><p>@T["LIFETIME_CHECKOUTS"]</p></div></div>
+<section class="content-card">@if(Model.Items.Count == 0){<div class="empty-inline">@T["NO_BORROWING_HISTORY_AVAILABLE"]</div>}else{<div class="table-responsive"><table class="table data-table align-middle"><thead><tr><th>@T["RANK"]</th><th>@T["TITLE"]</th><th>@T["ISBN"]</th><th>@T["CHECKOUTS"]</th></tr></thead><tbody>@for(var index = 0; index < Model.Items.Count; index++){var book = Model.Items[index];<tr><td>@((Model.Page - 1) * Model.PageSize + index + 1)</td><td><a asp-controller="Books" asp-action="Details" asp-route-id="@book.BookId" class="table-primary-link">@book.Title</a></td><td>@book.Isbn</td><td><span class="fw-semibold">@book.CheckoutCount</span></td></tr>}</tbody></table></div><div class="d-flex justify-content-end mt-3">@await Html.PartialAsync("_Pagination", new PageLinkViewModel { Page = Model.Page, TotalPages = Model.TotalPages, Controller = "Reports", Action = "PopularBooks" })</div>}</section>

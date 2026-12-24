@@ -1,0 +1,6 @@
+@model PageViewModel<MemberReportRow>
+@{
+    ViewData["Title"] = T["MEMBER_REPORT"];
+}
+<div class="page-heading"><div><a asp-action="Index" class="back-link"><i class="bi bi-arrow-left"></i> @T["ALL_REPORTS"]</a><h1 class="mt-2">@T["MEMBER_REPORT"]</h1><p>@T["MEMBER_REPORT_HELP"]</p></div></div>
+<section class="content-card">@if(Model.Items.Count == 0){<div class="empty-inline">@T["NO_MEMBERS_AVAILABLE"]</div>}else{<div class="table-responsive"><table class="table data-table align-middle"><thead><tr><th>@T["MEMBER"]</th><th>@T["MEMBER_NUMBER"]</th><th>@T["STATUS"]</th><th>@T["CURRENT_LOANS"]</th><th>@T["FINE_BALANCE"]</th></tr></thead><tbody>@foreach(var member in Model.Items){<tr><td><a asp-controller="Members" asp-action="Details" asp-route-id="@member.MemberId" class="table-primary-link">@member.FullName</a></td><td>@member.MemberNumber</td><td><span class="status-pill @(member.IsActive ? "status-success" : "status-danger")">@(member.IsActive ? T["ACTIVE"].Value : T["INACTIVE"].Value)</span></td><td>@member.CurrentLoans</td><td>@member.OutstandingFines.ToString("C")</td></tr>}</tbody></table></div><div class="d-flex justify-content-end mt-3">@await Html.PartialAsync("_Pagination", new PageLinkViewModel { Page = Model.Page, TotalPages = Model.TotalPages, Controller = "Reports", Action = "Members" })</div>}</section>

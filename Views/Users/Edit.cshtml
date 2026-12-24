@@ -1,0 +1,14 @@
+@model UserEditViewModel
+@{
+    ViewData["Title"] = T["EDIT_STAFF_ACCOUNT"];
+}
+<div class="page-heading"><div><a asp-action="Index" class="back-link"><i class="bi bi-arrow-left"></i> @T["BACK_TO_USERS"]</a><h1 class="mt-2">@T["EDIT_STAFF_ACCOUNT"]</h1><p>@T["UPDATE_ACCOUNT_ROLE"]</p></div><span class="status-pill @(Model.IsActive ? "status-success" : "status-danger")">@(Model.IsActive ? T["ACTIVE"].Value : T["INACTIVE"].Value)</span></div>
+<section class="content-card form-card"><form asp-action="Edit" asp-route-id="@Model.Id" method="post"><input asp-for="Id" type="hidden" /><input asp-for="IsActive" type="hidden" /><div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div><div class="mb-3"><label asp-for="DisplayName" class="form-label">@T["DISPLAY_NAME"]</label><input asp-for="DisplayName" class="form-control" /><span asp-validation-for="DisplayName" class="text-danger"></span></div><div class="mb-3"><label asp-for="Email" class="form-label">@T["EMAIL_LABEL"]</label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div><div class="mb-3"><label asp-for="RoleName" class="form-label">@T["ROLE"]</label><select asp-for="RoleName" class="form-select">
+@foreach (var role in Model.Roles)
+{
+    var roleName = role.Text ?? role.Value ?? string.Empty;
+    var localizedRole = T["ROLE_" + roleName.ToUpperInvariant()];
+    <option value="@role.Value" selected="@(Model.RoleName == role.Value)">@(!localizedRole.ResourceNotFound ? localizedRole.Value : roleName)</option>
+}
+</select><span asp-validation-for="RoleName" class="text-danger"></span></div><div class="form-actions"><a asp-action="Index" class="btn btn-light">@T["CANCEL"]</a><button type="submit" class="btn btn-primary">@T["SAVE_ACCOUNT"]</button></div></form></section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

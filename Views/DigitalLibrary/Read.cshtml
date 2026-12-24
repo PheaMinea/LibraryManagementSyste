@@ -1,0 +1,85 @@
+@model DigitalReaderViewModel
+@{
+    Layout = "_MemberLayout";
+    ViewData["Title"] = Model.Title;
+}
+<section class="digital-reader-page" id="digitalReader"
+         data-document-url="@Url.Action("Document", "DigitalLibrary", new { id = Model.BookId })"
+         data-progress-url="@Url.Action("SaveProgress", "DigitalLibrary")"
+         data-book-id="@Model.BookId"
+         data-resume-page="@Model.ResumePage"
+         data-loading="@T["PDF_LOADING"]"
+         data-load-error="@T["PDF_LOAD_ERROR"]"
+         data-render-error="@T["PDF_RENDER_ERROR"]"
+         data-search-found="@T["PDF_SEARCH_FOUND"]"
+         data-search-none="@T["PDF_SEARCH_NONE"]"
+         data-progress-error="@T["PDF_PROGRESS_ERROR"]">
+    <header class="digital-reader-heading">
+        <div class="digital-reader-heading-copy">
+            <a class="digital-back-link" asp-action="Index"><i class="bi bi-arrow-left" aria-hidden="true"></i> @T["BACK_TO_DIGITAL_LIBRARY"]</a>
+            <h1>@Model.Title</h1>
+            <div class="digital-reader-meta">
+                @if (!string.IsNullOrWhiteSpace(Model.AuthorNames))
+                {
+                    <span><i class="bi bi-person" aria-hidden="true"></i> @Model.AuthorNames</span>
+                }
+                <span class="digital-category">@Model.CategoryName</span>
+                @if (!string.IsNullOrWhiteSpace(Model.Isbn))
+                {
+                    <span class="digital-reader-isbn">ISBN @Model.Isbn</span>
+                }
+            </div>
+        </div>
+        <div class="digital-reader-header-actions">
+            <span class="digital-reader-progress-pill" data-progress-badge aria-live="polite">
+                <i class="bi bi-bookmark-check" aria-hidden="true"></i>
+                <span>@T["PDF_PAGE"] <strong data-current-page-label>@Model.ResumePage</strong> / <strong data-total-pages-label>—</strong></span>
+            </span>
+            <a class="btn btn-outline-primary" asp-action="Index"><i class="bi bi-grid me-1" aria-hidden="true"></i>@T["DIGITAL_LIBRARY"]</a>
+        </div>
+    </header>
+
+    <div class="digital-reader-frame">
+        <div class="digital-reader-toolbar" role="toolbar" aria-label="@T["PDF_READER_CONTROLS"]">
+            <div class="reader-toolbar-group">
+                <button type="button" class="btn btn-light" data-action="previous" aria-label="@T["PDF_PREVIOUS_PAGE"]" title="@T["PDF_PREVIOUS_PAGE"]"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+                <label class="visually-hidden" for="pdfPageNumber">@T["PDF_PAGE"]</label>
+                <input id="pdfPageNumber" class="form-control pdf-page-input" type="number" min="1" value="@Model.ResumePage" data-page-input aria-label="@T["PDF_PAGE_NUMBER"]" />
+                <span class="pdf-page-count">/ <span data-page-count>—</span></span>
+                <button type="button" class="btn btn-light" data-action="next" aria-label="@T["PDF_NEXT_PAGE"]" title="@T["PDF_NEXT_PAGE"]"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+            </div>
+            <span class="pdf-toolbar-divider" aria-hidden="true"></span>
+            <div class="reader-toolbar-group">
+                <button type="button" class="btn btn-light" data-action="zoom-out" aria-label="@T["PDF_ZOOM_OUT"]" title="@T["PDF_ZOOM_OUT"]"><i class="bi bi-zoom-out" aria-hidden="true"></i></button>
+                <span class="pdf-zoom-readout" data-zoom-readout aria-live="polite">100%</span>
+                <button type="button" class="btn btn-light" data-action="zoom-in" aria-label="@T["PDF_ZOOM_IN"]" title="@T["PDF_ZOOM_IN"]"><i class="bi bi-zoom-in" aria-hidden="true"></i></button>
+                <button type="button" class="btn btn-light is-active" data-action="fit-width">@T["PDF_FIT_WIDTH"]</button>
+                <button type="button" class="btn btn-light" data-action="fit-page">@T["PDF_FIT_PAGE"]</button>
+            </div>
+            <div class="pdf-search-control">
+                <label class="visually-hidden" for="pdfSearch">@T["PDF_SEARCH_LABEL"]</label>
+                <input id="pdfSearch" type="search" class="form-control" placeholder="@T["PDF_SEARCH_PLACEHOLDER"]" data-search-input />
+                <button type="button" class="btn btn-light" data-action="search" aria-label="@T["PDF_SEARCH"]"><i class="bi bi-search" aria-hidden="true"></i></button>
+            </div>
+            <button type="button" class="btn btn-light ms-auto" data-action="fullscreen" aria-label="@T["PDF_FULLSCREEN"]" title="@T["PDF_FULLSCREEN"]"><i class="bi bi-fullscreen" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="digital-reader-progress-track" aria-hidden="true">
+            <div class="digital-reader-progress-fill" data-progress-bar style="width: 0%"></div>
+        </div>
+
+        <div class="digital-reader-status" role="status" aria-live="polite" data-reader-status><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>@T["PDF_LOADING"]</div>
+
+        <div class="digital-reader-stage" data-reader-stage tabindex="0" aria-label="@T["PDF_PAGE_READER"]"><canvas data-pdf-canvas></canvas></div>
+
+        <div class="digital-reader-fallback" data-reader-fallback hidden>
+            <div class="digital-fallback-icon" aria-hidden="true"><i class="bi bi-file-earmark-pdf"></i></div>
+            <p>@T["PDF_LOAD_ERROR"]</p>
+            <a class="btn btn-primary mb-3" href="@Url.Action("Document", "DigitalLibrary", new { id = Model.BookId })" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right me-1" aria-hidden="true"></i>@T["DIGITAL_READ_ONLINE"]</a>
+            <iframe title="@Model.Title" data-native-pdf hidden class="digital-native-pdf-frame"></iframe>
+        </div>
+    </div>
+    @Html.AntiForgeryToken()
+    <p class="digital-pdf-attribution">@T["PDFJS_ATTRIBUTION"] <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">@T["PDFJS_LICENSE"]</a></p>
+</section>
+@section Scripts { <script type="module" src="~/js/digital-reader.js" asp-append-version="true"></script> }

@@ -1,0 +1,5 @@
+@model Book
+@{
+    ViewData["Title"] = T["DELETE_BOOK"];
+}
+<section class="content-card confirmation-card"><div class="confirmation-icon"><i class="bi bi-exclamation-triangle"></i></div><span class="eyebrow">@T["REMOVE_CATALOG_RECORD"]</span><h1>@T["DELETE_BOOK_QUESTION", Model.Title]</h1><p>@T["BOOK_DELETE_INFO"]</p><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@Model.Id" /><a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-light">@T["CANCEL"]</a><button type="submit" class="btn btn-danger ms-2">@T["DELETE_BOOK"]</button></form></section>

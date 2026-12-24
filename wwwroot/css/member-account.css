@@ -1,0 +1,120 @@
+.public-home .member-auth-page {
+    display: grid;
+    min-height: 660px;
+    place-items: center;
+    padding: 68px 20px;
+    background: #EFF6FF;
+}
+.public-home .member-auth-card {
+    position: relative;
+    width: min(100%, 468px);
+    padding: 40px 38px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 22px;
+    background: #FFFFFF;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 60px rgba(15, 33, 55, 0.10), 0 4px 14px rgba(15, 23, 42, 0.04);
+}
+.public-home .member-register-card { width: min(100%, 528px); }
+.public-home .member-auth-icon {
+    display: grid;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 20px;
+    place-items: center;
+    border-radius: 16px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #0f2137 0%, #2563eb 70%, #38bdf8 100%);
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    font-size: 23px;
+}
+.public-home .member-auth-card h1 {
+    margin: 8px 0 8px;
+    color: #0f2137;
+    font-family: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+}
+.public-home .member-auth-card > p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13.5px;
+    line-height: 1.65;
+}
+.public-home .member-auth-card .form-label {
+    margin-bottom: 6px;
+    color: #334155;
+    font-size: 12.5px;
+    font-weight: 600;
+}
+.public-home .member-auth-card .form-control {
+    min-height: 48px;
+    border: 1px solid #d8e1ec;
+    border-radius: 11px;
+    background: #f8fafc;
+    color: #0f172a;
+    font-size: 13.5px;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+.public-home .member-auth-card .form-control:focus {
+    border-color: #2563eb;
+    background: #ffffff;
+    box-shadow: 0 0 0 3.5px rgba(37, 99, 235, 0.15);
+}
+.public-home .member-password-field { position: relative; }
+.public-home .member-password-field .form-control { padding-right: 48px; }
+.public-home .member-password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    display: grid;
+    width: 32px;
+    height: 32px;
+    transform: translateY(-50%);
+    place-items: center;
+    border: 0;
+    border-radius: 8px;
+    color: #64748b;
+    background: transparent;
+    transition: color 0.15s ease, background-color 0.15s ease;
+}
+.public-home .member-password-toggle:hover { color: #2563eb; background: #eff6ff; }
+.public-home .member-auth-submit {
+    min-height: 48px;
+    border: 0;
+    border-radius: 11px;
+    color: #ffffff;
+    background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 60%, #3b82f6 100%);
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(37, 99, 235, 0.28);
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, filter 0.16s ease;
+}
+.public-home .member-auth-submit:hover {
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(37, 99, 235, 0.36);
+    filter: brightness(1.03);
+}
+.public-home .member-password-hint { display: block; margin-top: 6px; color: #64748b; font-size: 11.5px; }
+.public-home .member-auth-links {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #eef2f6;
+    color: #64748b;
+    font-size: 12.5px;
+    text-align: center;
+}
+.public-home .member-auth-links a,
+.public-home .member-staff-link { color: #2563eb; font-weight: 600; text-decoration: none; }
+.public-home .member-auth-links a:hover,
+.public-home .member-staff-link:hover { color: #1d4ed8; text-decoration: underline; }
+.public-home .member-staff-link { display: block; margin-top: 12px; font-size: 12px; text-align: center; }
+.public-home .member-auth-card .field-validation-error { display: block; margin-top: 5px; font-size: 11.5px; }
+
+@media (max-width: 520px) {
+    .public-home .member-auth-page { min-height: 540px; padding: 38px 15px; }
+    .public-home .member-auth-card { padding: 28px 22px; border-radius: 18px; }
+}

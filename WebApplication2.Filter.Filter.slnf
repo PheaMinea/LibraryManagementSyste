@@ -1,0 +1,8 @@
+﻿{
+  "solution": {
+    "path": "..\\BIU-C1-Y3-2\\OOP 2\\MVC_C#\\LibraryManagementSystem\\WebApplication2\\WebApplication2.sln",
+    "projects": [
+      "LibraryManagementSystem\\LibraryManagementSystem.csproj"
+    ]
+  }
+}

@@ -1,0 +1,123 @@
+@inject LibraryManagementSystem.Services.ISystemSettingsService SystemSettingsService
+@{
+    var librarySettings = await SystemSettingsService.GetLibrarySettingsAsync();
+    var libraryLogoPath = librarySettings.LibraryLogoPath;
+    var hasLibraryLogo = !string.IsNullOrWhiteSpace(libraryLogoPath)
+        && libraryLogoPath.StartsWith("/uploads/system-settings/", StringComparison.Ordinal)
+        && !libraryLogoPath.Contains("..", StringComparison.Ordinal);
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    string PublicActive(string controller) =>
+        string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase) ? "is-active" : string.Empty;
+}
+<!DOCTYPE html>
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f2137" />
+    <script>(function(){try{var t=localStorage.getItem('lms-theme');if(t!=='dark'&&t!=='light'){t='light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-bs-theme',t);}catch(e){}})();</script>
+    <meta name="description" content="Explore @librarySettings.LibraryName's collection and discover your next favorite book." />
+    <title>@ViewData["Title"] - @librarySettings.LibraryName</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/design-system.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/homepage.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/khmer-font.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="public-home">
+<header class="home-header">
+    <nav class="navbar navbar-expand-lg home-navbar" aria-label="@T["MAIN_NAVIGATION"]">
+        <div class="container home-container">
+            <a class="home-brand" asp-controller="Home" asp-action="Index" aria-label="@librarySettings.LibraryName home">
+                <span class="home-brand-mark">
+                    @if (hasLibraryLogo)
+                    {
+                        <img src="@libraryLogoPath" alt="" />
+                    }
+                    else
+                    {
+                        <i class="bi bi-book-half" aria-hidden="true"></i>
+                    }
+                </span>
+                <span>@librarySettings.LibraryName</span>
+            </a>
+            <button class="navbar-toggler home-nav-toggle" type="button" data-bs-toggle="collapse" data-bs-target="#publicNavigation" aria-controls="publicNavigation" aria-expanded="false" aria-label="@T["TOGGLE_NAVIGATION"]">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="publicNavigation">
+                <ul class="navbar-nav mx-auto home-nav-links">
+                    <li class="nav-item"><a class="nav-link @PublicActive("Home")" asp-controller="Home" asp-action="Index">@T["HOME"]</a></li>
+                    <li class="nav-item"><a class="nav-link @PublicActive("Catalog")" asp-controller="Catalog" asp-action="Index">@T["BROWSE_BOOKS"]</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#featured-categories">@T["NAV_CATEGORIES"]</a></li>
+                    <li class="nav-item"><a class="nav-link @PublicActive("DigitalLibrary")" asp-controller="DigitalLibrary" asp-action="Index">@T["DIGITAL_LIBRARY"]</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/#about">@T["ABOUT"]</a></li>
+                </ul>
+                <div class="home-nav-actions">
+                    <form asp-controller="Catalog" asp-action="Index" method="get" class="home-header-search d-none d-xl-flex" role="search">
+                        <i class="bi bi-search" aria-hidden="true"></i>
+                        <input type="search" name="search" placeholder="@T["FIND_NEXT_READ"]" aria-label="@T["SEARCH_BOOKS"]" />
+                        <kbd aria-hidden="true">↵</kbd>
+                    </form>
+                    <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Switch to Dark Mode" aria-pressed="false" title="Current: Light Mode (Switch to Dark)"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i></button>
+                    <a class="home-member-login" asp-controller="Account" asp-action="MemberLogin">@T["MEMBER_LOGIN"]</a>
+                    <a class="home-register-link" asp-controller="Account" asp-action="Register">@T["JOIN"]</a>
+                    <a class="btn home-signin" asp-controller="Account" asp-action="Login"><i class="bi bi-box-arrow-in-right" aria-hidden="true"></i> @T["STAFF_SIGN_IN"]</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+<main>
+    @RenderBody()
+</main>
+<footer class="home-footer" id="contact">
+    <div class="container home-container">
+        <div class="home-footer-main">
+            <div class="home-footer-about">
+                <a class="home-brand home-footer-brand" asp-controller="Home" asp-action="Index">
+                    <span class="home-brand-mark">
+                        @if (hasLibraryLogo)
+                        {
+                            <img src="@libraryLogoPath" alt="" />
+                        }
+                        else
+                        {
+                            <i class="bi bi-book-half" aria-hidden="true"></i>
+                        }
+                    </span>
+                    <span>@librarySettings.LibraryName</span>
+                </a>
+                <p>@T["PUBLIC_FOOTER_ABOUT"]</p>
+            </div>
+            <div class="home-footer-links">
+                <h2>@T["EXPLORE"]</h2>
+                <a asp-controller="Home" asp-action="Index">@T["HOME"]</a>
+                <a href="#about">@T["ABOUT_LIBRARY"]</a>
+                <a asp-controller="Catalog" asp-action="Index">@T["BROWSE_BOOKS"]</a>
+                <a href="#featured-categories">@T["NAV_CATEGORIES"]</a>
+                <a asp-controller="Account" asp-action="Register">@T["BECOME_MEMBER"]</a>
+            </div>
+            <div class="home-footer-contact">
+                <h2>@T["GET_IN_TOUCH"]</h2>
+                <p>@T["CONTACT_HELP"]</p>
+                <span class="home-contact-line"><i class="bi bi-chat-dots" aria-hidden="true"></i> @T["TEAM_HELP"]</span>
+                <a asp-controller="Account" asp-action="Login"><i class="bi bi-person-lock" aria-hidden="true"></i> @T["STAFF_SIGN_IN"]</a>
+                <a asp-controller="Account" asp-action="MemberLogin"><i class="bi bi-person-circle" aria-hidden="true"></i> @T["MEMBER_SIGN_IN"]</a>
+            </div>
+        </div>
+        <div class="home-footer-bottom">
+            <span>&copy; @DateTime.Now.Year @librarySettings.LibraryName. @T["ALL_RIGHTS_RESERVED"]</span>
+            <a asp-controller="Home" asp-action="Privacy">@T["PRIVACY"]</a>
+        </div>
+    </div>
+</footer>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/theme.js" asp-append-version="true"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

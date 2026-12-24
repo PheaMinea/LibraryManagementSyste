@@ -1,0 +1,59 @@
+@model PublicBookDetailsViewModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = Model.Title;
+}
+@section Styles { <link rel="stylesheet" href="~/css/catalog.css" asp-append-version="true" /> }
+
+<section class="public-catalog">
+    <div class="container home-container">
+        <a class="catalog-back-link" asp-action="Index"><i class="bi bi-arrow-left" aria-hidden="true"></i> @T["BACK_TO_COLLECTION"]</a>
+        @if (TempData["Success"] is string success){<div class="alert alert-success mt-3">@T[success]</div>}
+        @if (TempData["Error"] is string error){<div class="alert alert-warning mt-3">@T[error]</div>}
+        <article class="catalog-details-card">
+            <div class="catalog-details-cover">
+                @if (!string.IsNullOrWhiteSpace(Model.CoverImagePath))
+                {
+                    <img src="@Model.CoverImagePath" alt="@T["BOOK_COVER", Model.Title]" />
+                }
+                else
+                {
+                    <div class="catalog-cover-placeholder"><i class="bi bi-book-half" aria-hidden="true"></i><strong>@Model.Title</strong><small>@Model.CategoryName</small></div>
+                }
+            </div>
+            <div class="catalog-details-copy">
+                <span class="catalog-category">@Model.CategoryName</span>
+                <h1>@Model.Title</h1>
+                <p class="catalog-details-authors">@(Model.Authors.Count == 0 ? T["AUTHOR_DETAILS_NOT_LISTED"].Value : string.Join(", ", Model.Authors))</p>
+                <dl class="catalog-book-facts">
+                    <div><dt>ISBN</dt><dd>@Model.Isbn</dd></div>
+                    @if (!string.IsNullOrWhiteSpace(Model.Publisher)){<div><dt>@T["PUBLISHER"]</dt><dd>@Model.Publisher</dd></div>}
+                    @if (Model.PublicationYear.HasValue){<div><dt>@T["PUBLISHED"]</dt><dd>@Model.PublicationYear</dd></div>}
+                    <div><dt>@T["AVAILABILITY"]</dt><dd>@T["COPIES_AVAILABLE", Model.AvailableCopies, Model.TotalCopies]</dd></div>
+                    @if (Model.HasDigitalEdition){<div><dt>@T["DIGITAL_EDITION"]</dt><dd><span class="catalog-digital-status"><i class="bi bi-file-earmark-pdf me-1" aria-hidden="true"></i>@T["DIGITAL_EDITION_AVAILABLE"]</span></dd></div>}
+                </dl>
+                @if (!string.IsNullOrWhiteSpace(Model.Description)){<p class="catalog-description">@Model.Description</p>}
+                @if (User.IsInRole("Member"))
+                {
+                    <div class="catalog-details-actions">
+                        @if (Model.HasDigitalEdition)
+                        {
+                            <a class="btn catalog-search-button" asp-controller="DigitalLibrary" asp-action="Read" asp-route-id="@Model.Id"><i class="bi bi-book-half" aria-hidden="true"></i> @T["DIGITAL_READ_ONLINE"]</a>
+                        }
+                        @if (User.IsInRole("Member"))
+                        {
+                            <form asp-controller="MemberPortal" asp-action="Reserve" method="post" class="catalog-reserve-form">
+                                <input type="hidden" name="bookId" value="@Model.Id" />
+                                <button type="submit" class="btn catalog-search-button"><i class="bi bi-bookmark-plus" aria-hidden="true"></i> @T["RESERVE_THIS_TITLE"]</button>
+                            </form>
+                        }
+                    </div>
+                }
+                @if (User.Identity?.IsAuthenticated != true)
+                {
+                    <div class="catalog-member-prompt"><a asp-controller="Account" asp-action="MemberLogin">@T["RETURN_TO_LOGIN"]</a> @T["JOIN_AS_MEMBER_PROMPT"] <a asp-controller="Account" asp-action="Register">@T["JOIN_AS_MEMBER"]</a> @T["TO_PLACE_RESERVATION"]</div>
+                }
+            </div>
+        </article>
+    </div>
+</section>

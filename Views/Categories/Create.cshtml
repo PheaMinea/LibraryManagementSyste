@@ -1,0 +1,7 @@
+@model CategoryFormViewModel
+@{
+    ViewData["Title"] = T["ADD_CATEGORY"];
+}
+<div class="page-heading"><div><a asp-action="Index" class="back-link"><i class="bi bi-arrow-left"></i> @T["BACK_TO_CATEGORIES"]</a><h1 class="mt-2">@T["ADD_CATEGORY"]</h1><p>@T["CREATE_CATEGORY_HELP"]</p></div></div>
+<section class="content-card form-card"><form asp-action="Create" method="post"><partial name="_CategoryForm" model="Model" /><div class="form-actions"><a asp-action="Index" class="btn btn-light">@T["CANCEL"]</a><button type="submit" class="btn btn-primary">@T["CREATE_CATEGORY"]</button></div></form></section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

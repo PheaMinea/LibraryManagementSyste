@@ -1,0 +1,9 @@
+@model PageLinkViewModel
+@if (Model.TotalPages > 1)
+{
+    <nav aria-label="@T["PAGE_NAVIGATION"]"><ul class="pagination justify-content-end mb-0">
+        <li class="page-item @(Model.Page <= 1 ? "disabled" : "")"><a class="page-link" asp-controller="@Model.Controller" asp-action="@Model.Action" asp-route-page="@(Model.Page - 1)" asp-route-search="@Model.Search" asp-route-categoryId="@Model.CategoryId" asp-route-from="@Model.From" asp-route-to="@Model.To" asp-route-unpaid="@Model.Unpaid">@T["PREVIOUS"]</a></li>
+        <li class="page-item disabled"><span class="page-link">@T["PAGE_OF", Model.Page, Model.TotalPages]</span></li>
+        <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")"><a class="page-link" asp-controller="@Model.Controller" asp-action="@Model.Action" asp-route-page="@(Model.Page + 1)" asp-route-search="@Model.Search" asp-route-categoryId="@Model.CategoryId" asp-route-from="@Model.From" asp-route-to="@Model.To" asp-route-unpaid="@Model.Unpaid">@T["NEXT"]</a></li>
+    </ul></nav>
+}

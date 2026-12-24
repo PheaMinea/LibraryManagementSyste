@@ -1,0 +1,5 @@
+@model Category
+@{
+    ViewData["Title"] = T["DELETE_CATEGORY"];
+}
+<section class="content-card confirmation-card"><div class="confirmation-icon"><i class="bi bi-exclamation-triangle"></i></div><span class="eyebrow">@T["REMOVE_CATEGORY"]</span><h1>@T["DELETE_CATEGORY_CONFIRM", Model.Name]</h1><p>@T["CATEGORY_DELETE_WARNING"]</p><form asp-action="Delete" method="post"><input type="hidden" name="id" value="@Model.Id" /><a asp-action="Index" class="btn btn-light">@T["CANCEL"]</a><button type="submit" class="btn btn-danger ms-2">@T["DELETE_CATEGORY"]</button></form></section>

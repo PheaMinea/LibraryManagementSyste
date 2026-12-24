@@ -1,0 +1,812 @@
+/* ==========================================================================
+   Public Homepage & Shell — KhmerRead / GlobalBook Literary Editorial UI
+   Warm stone hero (#F2EFE9), white quick-category strip, warm ivory canvas
+   (#FAF8F4), frameless 6-column 2:3 book covers, Royal Indigo (#4F46E5) &
+   Gold (#C59B5F) accents, numbered subject directory, and Dark Mode support.
+   ========================================================================== */
+
+body.public-home {
+    --kr-stone: #EFF6FF;
+    --kr-ivory: #F8FAFC;
+    --kr-paper: #FFFFFF;
+    --kr-ink: #171a26;
+    --kr-ink-soft: #3a3e4d;
+    --kr-muted: #6e717c;
+    --kr-subtle: #9a9ca6;
+    --kr-rule: #e7e2d8;
+    --kr-indigo: #4f46e5;
+    --kr-indigo-hover: #4338ca;
+    --kr-indigo-soft: rgba(79, 70, 229, 0.09);
+    --kr-gold: #c59b5f;
+    --kr-plum: #1c1a33;
+    --kr-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+    --kr-sans: var(--lms-font-sans, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+
+    --home-navy: var(--kr-ink);
+    --home-blue: var(--kr-indigo);
+    --home-ink: var(--kr-ink);
+    --home-muted: var(--kr-muted);
+    --home-line: var(--kr-rule);
+
+    margin: 0;
+    min-width: 320px;
+    overflow-x: clip;
+    color: var(--kr-ink);
+    background: var(--kr-ivory);
+    font-family: var(--kr-sans);
+    -webkit-font-smoothing: antialiased;
+}
+
+.public-home *,
+.public-home *::before,
+.public-home *::after { box-sizing: border-box; }
+.public-home a { text-decoration: none; }
+.public-home .home-container { width: min(100% - 48px, 1240px); max-width: 1240px; padding-right: 0; padding-left: 0; }
+
+/* ==========================================================================
+   Sticky Top Header (KhmerRead / GlobalBook Style)
+   ========================================================================== */
+.public-home .home-header { position: sticky; top: 0; z-index: 30; }
+.public-home .home-navbar {
+    min-height: 68px;
+    padding: 0;
+    border-bottom: 1px solid var(--kr-rule);
+    background: #FFFFFF;
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+}
+.public-home .home-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--kr-ink);
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    white-space: nowrap;
+}
+.public-home .home-brand:hover { color: var(--kr-ink); }
+.public-home .home-brand-mark {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 9px;
+    color: #ffffff;
+    background: var(--kr-indigo);
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    font-size: 16px;
+}
+.public-home .home-brand-mark img { width: 100%; height: 100%; border-radius: inherit; object-fit: contain; background: #fff; padding: 2px; }
+
+.public-home .home-nav-links { align-items: center; gap: clamp(10px, 1.8vw, 24px); }
+.public-home .home-nav-links .nav-link {
+    position: relative;
+    padding: 22px 2px;
+    color: var(--kr-muted);
+    font-size: 13.5px;
+    font-weight: 500;
+    transition: color 0.16s ease;
+}
+.public-home .home-nav-links .nav-link:hover,
+.public-home .home-nav-links .nav-link:focus-visible { color: var(--kr-ink); }
+.public-home .home-nav-links .nav-link.is-active {
+    color: var(--kr-ink);
+    font-weight: 600;
+}
+.public-home .home-nav-links .nav-link.is-active::after {
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 2px;
+    background: var(--kr-indigo);
+    content: "";
+}
+
+.public-home .home-header-search {
+    align-items: center;
+    gap: 7px;
+    padding: 5px 9px 5px 11px;
+    border: 1px solid var(--kr-rule);
+    border-radius: 7px;
+    background: var(--kr-ivory);
+}
+.public-home .home-header-search i { color: var(--kr-subtle); font-size: 12.5px; }
+.public-home .home-header-search input {
+    width: 145px;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--kr-ink);
+    font-size: 12.5px;
+}
+.public-home .home-header-search input::placeholder { color: var(--kr-subtle); }
+.public-home .home-header-search kbd {
+    padding: 1px 5px;
+    border: 1px solid var(--kr-rule);
+    border-radius: 4px;
+    background: var(--kr-paper);
+    color: var(--kr-subtle);
+    font-size: 10px;
+}
+
+.public-home .home-nav-actions { display: flex; align-items: center; gap: 8px; }
+.public-home .home-member-login {
+    padding: 7px 11px;
+    border-radius: 6px;
+    color: var(--kr-ink-soft);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.public-home .home-member-login:hover { color: var(--kr-indigo); background: var(--kr-indigo-soft); }
+.public-home .home-register-link {
+    padding: 7px 13px;
+    border: 1px solid var(--kr-rule);
+    border-radius: 6px;
+    background: var(--kr-paper);
+    color: var(--kr-ink);
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.public-home .home-register-link:hover { border-color: var(--kr-indigo); color: var(--kr-indigo); }
+.public-home .home-signin {
+    display: inline-flex;
+    min-height: 36px;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 13px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--kr-indigo);
+    color: #ffffff;
+    font-size: 12.5px;
+    font-weight: 600;
+    transition: background-color 0.16s ease;
+}
+.public-home .home-signin:hover { background: var(--kr-indigo-hover); color: #ffffff; }
+.public-home .home-nav-toggle { border-color: var(--kr-rule); border-radius: 7px; }
+
+/* ==========================================================================
+   1. Warm Stone Editorial Hero + Fanned 3-Book Stack
+   ========================================================================== */
+.public-home .home-hero {
+    position: relative;
+    overflow: hidden;
+    background: var(--kr-stone);
+    border-bottom: 1px solid var(--kr-rule);
+}
+.public-home .home-hero-video,
+.public-home .home-hero-video-overlay {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.public-home .home-hero-video { object-fit: cover; opacity: 0.38; }
+.public-home .home-hero-video-overlay { background: rgba(248, 250, 252, 0.68); }
+.public-home .home-hero-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(360px, 0.95fr);
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+    padding-top: clamp(3rem, 6vw, 4.75rem);
+    padding-bottom: clamp(3rem, 6vw, 4.75rem);
+}
+.public-home .home-hero-copy { position: relative; z-index: 2; max-width: 560px; }
+
+.public-home .home-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--kr-indigo);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+.public-home .home-gold-rule { display: inline-block; width: 26px; height: 1.5px; background: var(--kr-gold); }
+.public-home .home-gold-sparkle { color: var(--kr-gold); font-size: 0.9rem; }
+
+.public-home .home-hero-copy h1 {
+    margin: 1.15rem 0 1.05rem;
+    color: var(--kr-ink);
+    font-family: var(--kr-serif);
+    font-size: clamp(2.6rem, 5vw, 4.25rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.06;
+}
+.public-home .home-hero-copy h1 em {
+    color: var(--kr-indigo);
+    font-style: italic;
+    font-weight: 600;
+}
+.public-home .home-hero-copy > p {
+    max-width: 475px;
+    margin: 0 0 1.85rem;
+    color: var(--kr-muted);
+    font-size: 1.02rem;
+    line-height: 1.68;
+}
+
+.public-home .hero-search-box {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    max-width: 500px;
+    padding: 0.44rem 0.46rem 0.44rem 1.05rem;
+    border: 1px solid rgba(23, 26, 38, 0.09);
+    border-radius: 6px;
+    background: var(--kr-paper);
+    box-shadow: 0 8px 26px rgba(23, 26, 38, 0.06);
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.public-home .hero-search-box:focus-within {
+    border-color: var(--kr-indigo);
+    box-shadow: 0 10px 30px rgba(79, 70, 229, 0.13);
+}
+.public-home .hero-search-icon { color: var(--kr-subtle); font-size: 1rem; flex: 0 0 auto; }
+.public-home .hero-search-box:focus-within .hero-search-icon { color: var(--kr-indigo); }
+.public-home .hero-search-input {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    padding: 0.35rem 0.4rem;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--kr-ink);
+    font-size: 0.94rem;
+}
+.public-home .hero-search-input::placeholder { color: var(--kr-subtle); }
+.public-home .hero-explore-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 42px;
+    padding: 0 1.25rem;
+    border: 0;
+    border-radius: 5px;
+    background: var(--kr-indigo);
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.16s ease, transform 0.16s ease;
+}
+.public-home .hero-explore-btn:hover { background: var(--kr-indigo-hover); transform: translateY(-1px); }
+
+.public-home .hero-tagline-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.2rem;
+    color: var(--kr-muted);
+    font-size: 0.79rem;
+    font-weight: 500;
+}
+.public-home .hero-live-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #16a34a;
+    box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.16);
+}
+
+/* Right Column: Concentric Orbital Rings + 3-Book Fanned Stack */
+.public-home .home-hero-visual {
+    position: relative;
+    display: flex;
+    min-height: 345px;
+    align-items: center;
+    justify-content: center;
+}
+.public-home .hero-orbit {
+    position: absolute;
+    border: 1px solid rgba(23, 26, 38, 0.065);
+    border-radius: 50%;
+    pointer-events: none;
+}
+.public-home .hero-orbit-outer { width: 490px; height: 490px; right: -55px; }
+.public-home .hero-orbit-inner { width: 355px; height: 355px; right: 15px; }
+
+.public-home .hero-book-fan { position: relative; z-index: 1; width: 400px; height: 295px; }
+.public-home .hero-fan-item {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 164px;
+    color: inherit;
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.public-home .hero-fan-slot-0 { top: 30px; left: 20px; z-index: 3; transform: rotate(-9deg); }
+.public-home .hero-fan-slot-1 { top: 0; left: 138px; z-index: 2; transform: rotate(2deg); }
+.public-home .hero-fan-slot-2 { top: 32px; left: 232px; z-index: 1; transform: rotate(10deg); }
+.public-home .hero-fan-item:hover { z-index: 6; transform: translateY(-8px) rotate(0deg); color: inherit; }
+
+.public-home .hero-fan-cover {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #232738;
+    box-shadow: -8px 16px 32px rgba(18, 20, 30, 0.24), 0 2px 6px rgba(18, 20, 30, 0.14);
+}
+.public-home .hero-fan-cover img { width: 100%; height: 100%; object-fit: cover; }
+.public-home .hero-fan-fallback {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 14px;
+    background: linear-gradient(150deg, #1c1a33, #312e81);
+    color: #fff;
+    text-align: center;
+}
+.public-home .hero-fan-fallback strong { font-family: var(--kr-serif); font-size: 13px; }
+.public-home .hero-fan-fallback small { color: #c7d2fe; font-size: 10px; }
+.public-home .hero-fan-caption {
+    max-width: 150px;
+    overflow: hidden;
+    margin-top: 0.55rem;
+    color: var(--kr-ink-soft);
+    font-size: 0.74rem;
+    font-weight: 500;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.public-home .hero-shelf-cue {
+    position: absolute;
+    right: 0;
+    bottom: -10px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--kr-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.public-home .hero-shelf-cue:hover { color: var(--kr-indigo); }
+
+/* ==========================================================================
+   2. Full-Width White Quick-Category Strip ("A GOOD PLACE TO BEGIN")
+   ========================================================================== */
+.public-home .home-topic-strip {
+    background: var(--kr-paper);
+    border-bottom: 1px solid var(--kr-rule);
+}
+.public-home .home-topic-strip-inner {
+    display: flex;
+    align-items: center;
+    gap: 1.75rem;
+    min-height: 58px;
+    padding-top: 0.7rem;
+    padding-bottom: 0.7rem;
+}
+.public-home .home-strip-label {
+    flex: 0 0 auto;
+    color: var(--kr-muted);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+}
+.public-home .home-strip-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow: hidden;
+    flex: 1;
+    gap: 1.45rem;
+}
+.public-home .home-topic-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.28rem;
+    color: var(--kr-ink-soft);
+    font-size: 0.86rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition: color 0.15s ease;
+}
+.public-home .home-topic-link i { color: var(--kr-subtle); font-size: 0.68rem; transition: transform 0.15s ease, color 0.15s ease; }
+.public-home .home-topic-link:hover,
+.public-home .home-topic-link.is-highlight { color: var(--kr-indigo); }
+.public-home .home-topic-link:hover i,
+.public-home .home-topic-link.is-highlight i { color: var(--kr-indigo); transform: translate(1px, -1px); }
+
+/* ==========================================================================
+   3. Frameless 6-Column Book Shelf ("Reader favorites")
+   ========================================================================== */
+.public-home .home-section { padding: 3.5rem 0; }
+.public-home .home-featured { background: var(--kr-ivory); }
+.public-home .home-section-heading {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.85rem;
+}
+.public-home .home-section-eyebrow {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--kr-indigo);
+    font-size: 0.69rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+.public-home .home-section-heading h2 {
+    margin: 0;
+    color: var(--kr-ink);
+    font-family: var(--kr-serif);
+    font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+}
+.public-home .home-section-heading p { margin: 0.35rem 0 0; color: var(--kr-muted); font-size: 0.92rem; }
+.public-home .home-text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--kr-indigo);
+    font-size: 0.86rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.public-home .home-text-link i { transition: transform 0.16s ease; }
+.public-home .home-text-link:hover { color: var(--kr-indigo-hover); }
+.public-home .home-text-link:hover i { transform: translateX(3px); }
+
+.public-home .home-book-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 2.35rem 1.5rem;
+}
+.public-home .home-book-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+.public-home .home-book-cover-wrap {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: 5px;
+    background: #e5e0d5;
+    box-shadow: 0 8px 22px rgba(20, 22, 34, 0.13), 0 2px 5px rgba(20, 22, 34, 0.08);
+    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+.public-home .home-book-card:hover .home-book-cover-wrap {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 34px rgba(20, 22, 34, 0.2), 0 4px 10px rgba(20, 22, 34, 0.1);
+}
+.public-home .home-book-cover-wrap > img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.public-home .home-book-card:hover .home-book-cover-wrap > img { transform: scale(1.03); }
+
+.public-home .home-cover-placeholder {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    background: linear-gradient(150deg, #1c1a33 0%, #312e81 100%);
+    color: #ffffff;
+    text-align: center;
+}
+.public-home .cover-placeholder-title { font-family: var(--kr-serif); font-size: 0.95rem; font-weight: 700; line-height: 1.3; }
+.public-home .cover-placeholder-category { color: #c7d2fe; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+.public-home .home-cover-heart {
+    position: absolute;
+    top: 0.55rem;
+    right: 0.55rem;
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(6px);
+    color: var(--kr-ink-soft);
+    font-size: 0.8rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+}
+.public-home .home-cover-pill {
+    position: absolute;
+    bottom: 0.55rem;
+    left: 0.55rem;
+    padding: 0.22rem 0.55rem;
+    border-radius: 4px;
+    background: rgba(17, 19, 28, 0.78);
+    backdrop-filter: blur(6px);
+    color: #f8fafc;
+    font-size: 0.68rem;
+    font-weight: 600;
+}
+
+.public-home .home-book-info { padding-top: 0.75rem; }
+.public-home .home-book-info h3 {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    margin: 0 0 0.22rem;
+    color: var(--kr-ink);
+    font-size: 0.92rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+.public-home .home-book-info h3 a { color: inherit; transition: color 0.15s ease; }
+.public-home .home-book-info h3 a:hover { color: var(--kr-indigo); }
+.public-home .home-book-info p {
+    overflow: hidden;
+    margin: 0 0 0.32rem;
+    color: var(--kr-muted);
+    font-size: 0.79rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.public-home .home-book-category {
+    display: inline-block;
+    color: var(--kr-indigo);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   4. Editorial Dark Midnight Plum Banner ("Good stories belong to everyone.")
+   ========================================================================== */
+.public-home .home-editorial-note-wrap { padding: 0.5rem 0 1rem; background: var(--kr-ivory); }
+.public-home .home-editorial-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2.5rem;
+    padding: clamp(2.25rem, 4.5vw, 3.5rem) clamp(1.85rem, 4.5vw, 3.75rem);
+    border-radius: 12px;
+    background: var(--kr-plum);
+    color: #f8fafc;
+}
+.public-home .home-banner-copy { max-width: 580px; }
+.public-home .home-banner-eyebrow {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    color: #a5b4fc;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+}
+.public-home .home-editorial-banner h2 {
+    margin: 0 0 0.8rem;
+    color: #ffffff;
+    font-family: var(--kr-serif);
+    font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.15;
+}
+.public-home .home-editorial-banner p {
+    margin: 0 0 1.4rem;
+    color: #cbd5e1;
+    font-size: 0.94rem;
+    line-height: 1.72;
+}
+.public-home .home-banner-actions { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.public-home .home-banner-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(165, 180, 252, 0.5);
+    color: #ffffff;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+.public-home .home-banner-link:hover { color: #a5b4fc; border-bottom-color: #a5b4fc; }
+
+.public-home .home-banner-emblem { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; flex: 0 0 auto; }
+.public-home .home-emblem-circle {
+    display: grid;
+    width: 108px;
+    height: 108px;
+    place-items: center;
+    border: 1px solid rgba(165, 180, 252, 0.28);
+    border-radius: 50%;
+    box-shadow: 0 0 0 16px rgba(165, 180, 252, 0.06);
+    color: #c7d2fe;
+    font-size: 2.2rem;
+}
+.public-home .home-banner-emblem small { color: #94a3b8; font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em; }
+
+/* ==========================================================================
+   5. Numbered Subject Directory ("Where will you wander?" 01 - 06)
+   ========================================================================== */
+.public-home .home-categories { background: #EFF6FF; padding-bottom: 4.75rem; }
+.public-home .home-directory-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3.5rem;
+    border-top: 1px solid var(--kr-rule);
+}
+.public-home .home-directory-row {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.15rem 0.35rem;
+    border-bottom: 1px solid var(--kr-rule);
+    color: var(--kr-ink);
+    transition: color 0.16s ease, padding-left 0.16s ease;
+}
+.public-home .home-directory-row:hover { color: var(--kr-indigo); padding-left: 0.7rem; }
+.public-home .home-directory-num {
+    color: var(--kr-subtle);
+    font-size: 0.75rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.public-home .home-directory-name { display: flex; align-items: baseline; gap: 0.75rem; min-width: 0; flex: 1; }
+.public-home .home-directory-name strong {
+    font-family: var(--kr-serif);
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+.public-home .home-directory-name small { color: var(--kr-muted); font-size: 0.78rem; }
+.public-home .home-directory-arrow { color: var(--kr-subtle); font-size: 0.9rem; transition: transform 0.16s ease, color 0.16s ease; }
+.public-home .home-directory-row:hover .home-directory-arrow { color: var(--kr-indigo); transform: translate(2px, -2px); }
+
+.public-home .home-empty-state {
+    display: grid;
+    min-height: 180px;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    border: 1px dashed var(--kr-rule);
+    border-radius: 10px;
+    background: var(--kr-paper);
+    color: var(--kr-muted);
+    text-align: center;
+}
+.public-home .home-empty-state i { color: var(--kr-indigo); font-size: 26px; }
+.public-home .home-empty-state p { max-width: 420px; margin: 0; font-size: 13.5px; }
+
+/* ==========================================================================
+   Minimal Editorial Footer
+   ========================================================================== */
+.public-home .home-footer {
+    padding: 54px 0 24px;
+    border-top: 1px solid var(--kr-rule);
+    background: #0F172A;
+    color: var(--kr-muted);
+}
+.public-home .home-footer-main { display: grid; grid-template-columns: 1.3fr 0.7fr 1fr; gap: 56px; padding-bottom: 38px; }
+.public-home .home-footer-brand { color: var(--kr-ink); }
+.public-home .home-footer-brand:hover { color: var(--kr-ink); }
+.public-home .home-footer-about p,
+.public-home .home-footer-contact p { max-width: 340px; margin: 14px 0 0; color: var(--kr-muted); font-size: 13px; line-height: 1.7; }
+.public-home .home-footer-links,
+.public-home .home-footer-contact { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.public-home .home-footer-main h2 { margin: 2px 0 4px; color: var(--kr-ink); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.public-home .home-footer-links a,
+.public-home .home-footer-contact a,
+.public-home .home-contact-line { color: var(--kr-muted); font-size: 13px; transition: color 0.15s ease; }
+.public-home .home-footer-links a:hover,
+.public-home .home-footer-contact a:hover { color: var(--kr-indigo); }
+.public-home .home-footer-contact p { margin: -4px 0 4px; }
+.public-home .home-footer-contact a,
+.public-home .home-contact-line { display: inline-flex; align-items: center; gap: 8px; }
+.public-home .home-footer-contact a i,
+.public-home .home-contact-line i { color: var(--kr-indigo); font-size: 14px; }
+.public-home .home-footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--kr-rule);
+    color: var(--kr-subtle);
+    font-size: 12px;
+}
+.public-home .home-footer-bottom a { color: var(--kr-muted); }
+.public-home .home-footer-bottom a:hover { color: var(--kr-indigo); }
+
+/* ==========================================================================
+   Dark Mode Overrides for KhmerRead Public Homepage
+   ========================================================================== */
+html[data-theme="dark"] body.public-home {
+    --kr-stone: #0f1524;
+    --kr-ivory: #0b0f19;
+    --kr-paper: #151e31;
+    --kr-ink: #f1f5f9;
+    --kr-ink-soft: #cbd5e1;
+    --kr-muted: #94a3b8;
+    --kr-subtle: #64748b;
+    --kr-rule: #243149;
+    --kr-indigo: #818cf8;
+    --kr-indigo-hover: #6366f1;
+    --kr-indigo-soft: rgba(129, 140, 248, 0.15);
+    --kr-gold: #d4a96a;
+    --kr-plum: #151932;
+    background: var(--kr-ivory);
+    color: var(--kr-ink);
+}
+html[data-theme="dark"] .public-home .home-navbar {
+    background: rgba(15, 21, 36, 0.92);
+    border-bottom-color: var(--kr-rule);
+}
+html[data-theme="dark"] .public-home .home-brand-mark,
+html[data-theme="dark"] .public-home .home-signin,
+html[data-theme="dark"] .public-home .hero-explore-btn {
+    background: #6366f1;
+    color: #ffffff;
+}
+html[data-theme="dark"] .public-home .hero-orbit { border-color: rgba(148, 163, 184, 0.1); }
+html[data-theme="dark"] .public-home .home-book-cover-wrap { background: #151e31; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42); }
+html[data-theme="dark"] .public-home .home-cover-heart { background: rgba(15, 23, 42, 0.85); color: #cbd5e1; }
+html[data-theme="dark"] .public-home .home-footer { background: #0f1524; border-top-color: var(--kr-rule); }
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 1199.98px) {
+    .public-home .home-book-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (max-width: 991.98px) {
+    .public-home .home-container { width: min(100% - 40px, 840px); }
+    .public-home .home-navbar .navbar-collapse { padding: 12px 0 14px; }
+    .public-home .home-nav-links { align-items: stretch; gap: 0; padding-bottom: 10px; }
+    .public-home .home-nav-links .nav-link { padding: 9px 2px; }
+    .public-home .home-nav-links .nav-link.is-active::after { display: none; }
+    .public-home .home-nav-actions { flex-wrap: wrap; justify-content: flex-start; }
+    .public-home .home-hero-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .public-home .home-hero-copy { max-width: 100%; }
+    .public-home .home-book-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .public-home .home-editorial-banner { flex-direction: column; align-items: flex-start; }
+    .public-home .home-banner-emblem { display: none; }
+    .public-home .home-footer-main { gap: 36px; }
+}
+@media (max-width: 767.98px) {
+    .public-home .home-container { width: min(100% - 32px, 560px); }
+    .public-home .home-book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.85rem 1.1rem; }
+    .public-home .home-directory-grid { grid-template-columns: 1fr; }
+    .public-home .home-footer-main { grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+    .public-home .home-footer-about { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+    .public-home .home-container { width: min(100% - 28px, 440px); }
+    .public-home .hero-book-fan { transform: scale(0.82); transform-origin: center center; }
+    .public-home .home-topic-strip-inner { flex-wrap: wrap; gap: 0.45rem 1rem; }
+    .public-home .home-book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.65rem 1rem; }
+    .public-home .home-footer-main { grid-template-columns: 1fr; }
+    .public-home .home-footer-bottom { flex-direction: column; gap: 8px; }
+}

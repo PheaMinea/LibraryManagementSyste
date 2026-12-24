@@ -1,0 +1,11 @@
+@model MemberFormViewModel
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="row g-3">
+    <div class="col-md-6"><label asp-for="MemberNumber" class="form-label">@T["MEMBER_NUMBER"]</label><input asp-for="MemberNumber" class="form-control" /><span asp-validation-for="MemberNumber" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="FullName" class="form-label">@T["FULL_NAME"]</label><input asp-for="FullName" class="form-control" /><span asp-validation-for="FullName" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="Email" class="form-label">@T["EMAIL"]</label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="PhoneNumber" class="form-label">@T["PHONE_NUMBER"]</label><input asp-for="PhoneNumber" class="form-control" /><span asp-validation-for="PhoneNumber" class="text-danger"></span></div>
+    <div class="col-md-6"><label asp-for="BorrowingLimit" class="form-label">@T["BORROWING_LIMIT"]</label><input asp-for="BorrowingLimit" class="form-control" /><span asp-validation-for="BorrowingLimit" class="text-danger"></span></div>
+    <div class="col-md-6 d-flex align-items-end"><div class="form-check mb-2"><input asp-for="IsActive" class="form-check-input" /><label asp-for="IsActive" class="form-check-label">@T["ACTIVE"]</label></div></div>
+    <div class="col-12"><label asp-for="Address" class="form-label">@T["ADDRESS"]</label><textarea asp-for="Address" class="form-control" rows="3"></textarea><span asp-validation-for="Address" class="text-danger"></span></div>
+</div>

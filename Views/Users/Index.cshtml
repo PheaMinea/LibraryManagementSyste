@@ -1,0 +1,22 @@
+@model PageViewModel<UserListItemViewModel>
+@{
+    ViewData["Title"] = T["USERS_AND_ROLES"];
+}
+<div class="page-heading"><div><span class="eyebrow">@T["ACCESS_CONTROL"]</span><h1>@T["USERS_ROLES"]</h1><p>@T["USERS_INTRO"]</p></div><div class="d-flex gap-2"><a asp-controller="Roles" asp-action="Index" class="btn btn-outline-primary">@T["ROLE_OVERVIEW"]</a><a asp-action="Create" class="btn btn-primary"><i class="bi bi-person-plus me-2"></i>@T["CREATE_USER"]</a></div></div>
+<section class="content-card">
+    <form method="get" class="filter-bar mb-4"><div class="search-field"><i class="bi bi-search"></i><input name="search" value="@Model.Search" class="form-control" placeholder="@T["SEARCH_NAME_EMAIL"]" /></div><button class="btn btn-outline-primary" type="submit">@T["SEARCH"]</button><a asp-action="Index" class="btn btn-light">@T["RESET"]</a></form>
+    @if (Model.Items.Count == 0)
+    {
+        <div class="empty-inline"><i class="bi bi-person-gear"></i><span>@T["NO_STAFF_FOUND"]</span></div>
+    }
+    else
+    {
+        <div class="table-responsive"><table class="table data-table align-middle"><thead><tr><th>@T["STAFF_MEMBER"]</th><th>@T["EMAIL"]</th><th>@T["ROLE"]</th><th>@T["ACCOUNT_STATUS"]</th><th></th></tr></thead><tbody>
+        @foreach (var user in Model.Items)
+        {
+            <tr><td class="fw-semibold">@user.DisplayName</td><td>@user.Email</td><td><span class="category-tag">@T["ROLE_" + user.RoleName.ToUpperInvariant()]</span></td><td><span class="status-pill @(user.IsActive ? "status-success" : "status-danger")">@(user.IsActive ? T["ACTIVE"].Value : T["INACTIVE"].Value)</span></td><td class="text-end"><a asp-action="Edit" asp-route-id="@user.Id" class="btn btn-sm btn-light">@T["EDIT"]</a><form asp-action="SetStatus" method="post" class="d-inline"><input type="hidden" name="id" value="@user.Id" /><input type="hidden" name="isActive" value="@(!user.IsActive)" /><button type="submit" class="btn btn-sm @(user.IsActive ? "btn-outline-danger" : "btn-outline-success") ms-1">@(user.IsActive ? T["DEACTIVATE"].Value : T["ACTIVATE"].Value)</button></form></td></tr>
+        }
+        </tbody></table></div>
+        <div class="d-flex justify-content-between align-items-center mt-3"><span class="small text-secondary">@T["ACCOUNT_COUNT", Model.TotalItems]</span>@await Html.PartialAsync("_Pagination", new PageLinkViewModel { Page = Model.Page, TotalPages = Model.TotalPages, Search = Model.Search, Controller = "Users" })</div>
+    }
+</section>

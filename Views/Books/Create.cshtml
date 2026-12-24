@@ -1,0 +1,7 @@
+@model BookFormViewModel
+@{
+    ViewData["Title"] = T["ADD_BOOK_SHORT"];
+}
+<div class="page-heading"><div><a asp-action="Index" class="back-link"><i class="bi bi-arrow-left"></i> @T["BACK_TO_BOOKS"]</a><h1 class="mt-2">@T["ADD_BOOK"]</h1><p>@T["ADD_BOOK_HELP"]</p></div></div>
+<section class="content-card form-card"><form asp-action="Create" method="post" enctype="multipart/form-data"><partial name="_BookForm" model="Model" /><div class="form-actions"><a asp-action="Index" class="btn btn-light">@T["CANCEL"]</a><button type="submit" class="btn btn-primary">@T["CREATE_BOOK"]</button></div></form></section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

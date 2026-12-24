@@ -1,0 +1,36 @@
+@model LoginViewModel
+@{
+    Layout = "_PublicLayout";
+    ViewData["Title"] = T["MEMBER_SIGN_IN"];
+}
+@section Styles { <link rel="stylesheet" href="~/css/member-account.css" asp-append-version="true" /> }
+
+<section class="member-auth-page">
+    <div class="member-auth-card">
+        <div class="member-auth-icon"><i class="bi bi-person-circle" aria-hidden="true"></i></div>
+        <span class="home-eyebrow">@T["MEMBER_ACCESS"]</span>
+        <h1>@T["WELCOME_BACK_SHORT"]</h1>
+        <p>@T["MEMBER_LOGIN_HELP"]</p>
+        <form asp-action="MemberLogin" method="post" class="mt-4">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">@T["EMAIL_LABEL"]</label>
+                <input asp-for="Email" class="form-control form-control-lg" autocomplete="username" autofocus />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Password" class="form-label">@T["PASSWORD"]</label>
+                <div class="member-password-field">
+                    <input asp-for="Password" id="memberLoginPassword" class="form-control form-control-lg" autocomplete="current-password" />
+                    <button class="member-password-toggle" type="button" data-password-toggle="memberLoginPassword" aria-label="@T["SHOW_PASSWORD"]" aria-pressed="false"><i class="bi bi-eye" aria-hidden="true"></i></button>
+                </div>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="form-check mb-4"><input asp-for="RememberMe" class="form-check-input" /><label asp-for="RememberMe" class="form-check-label">@T["Remember me"]</label></div>
+            <button type="submit" class="btn member-auth-submit w-100" data-loading-text="@T["SIGNING_IN"]">@T["RETURN_TO_LOGIN"] <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></button>
+        </form>
+        <div class="member-auth-links"><span>@T["NEW_TO_LIBRARY"]</span> <a asp-action="Register">@T["CREATE_MEMBER_ACCOUNT"]</a></div>
+        <a class="member-staff-link" asp-action="Login">@T["STAFF_SIGN_IN"]</a>
+    </div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

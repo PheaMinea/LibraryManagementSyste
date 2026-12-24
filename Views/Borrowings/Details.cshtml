@@ -1,0 +1,19 @@
+@model BorrowingDetailsViewModel
+@{
+    ViewData["Title"] = T["BORROWING_DETAILS"];
+}
+<div class="page-heading"><div><a asp-action="Index" class="back-link"><i class="bi bi-arrow-left"></i> @T["BACK_TO_BORROWINGS"]</a><h1 class="mt-2">@T["CHECKOUT_NUMBER", Model.Id]</h1><p>@T["BORROWING_MEMBER_DUE", Model.MemberName, Model.BorrowedAtUtc.ToLocalTime().ToString("MMM d, yyyy"), Model.DueAtUtc.ToLocalTime().ToString("MMM d, yyyy") ]</p></div><span class="status-pill @(Model.Status == BorrowingStatus.Returned ? "status-success" : "status-info")">@T[Model.Status.ToString().ToUpperInvariant()]</span></div>
+<section class="content-card"><div class="content-card-heading"><div><h2>@T["CHECKED_OUT_COPIES"]</h2><p>@T["RETURN_FINE_HELP"]</p></div></div>
+    <form asp-action="Return" asp-route-id="@Model.Id" method="post">
+        <div class="table-responsive"><table class="table data-table align-middle"><thead><tr><th></th><th>@T["BOOK"]</th><th>@T["COPY_CODE"]</th><th>@T["RETURN_DATE"]</th><th>@T["FINE"]</th></tr></thead><tbody>
+        @foreach (var detail in Model.Details)
+        {
+            <tr><td>@if(detail.ReturnedAtUtc is null){<input class="form-check-input" type="checkbox" name="detailIds" value="@detail.Id" aria-label="@T["SELECT_FOR_RETURN", detail.BookTitle]" />}</td><td class="fw-semibold">@detail.BookTitle</td><td>@detail.CopyCode</td><td>@(detail.ReturnedAtUtc?.ToLocalTime().ToString("MMM d, yyyy") ?? T["NOT_RETURNED"].Value)</td><td>@(detail.Fine is null ? "—" : $"{detail.Fine.Amount:C} ({T["PAID_AMOUNT", detail.Fine.AmountPaid.ToString("C")].Value})")</td></tr>
+        }
+        </tbody></table></div>
+        @if (Model.Details.Any(detail => detail.ReturnedAtUtc is null))
+        {
+            <div class="form-actions"><button class="btn btn-primary" type="submit"><i class="bi bi-check2-circle me-2"></i>@T["RETURN_SELECTED"]</button></div>
+        }
+    </form>
+</section>

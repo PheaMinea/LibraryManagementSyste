@@ -1,0 +1,344 @@
+@model DigitalLibraryIndexViewModel
+@{
+    Layout = "_MemberLayout";
+    ViewData["Title"] = T["DIGITAL_LIBRARY"];
+    var hasActiveFilters = !string.IsNullOrWhiteSpace(Model.Search) || Model.CategoryId.HasValue;
+    var heroStackBooks = Model.Books
+        .OrderByDescending(b => !string.IsNullOrWhiteSpace(b.CoverImagePath))
+        .ThenByDescending(b => b.HasDigitalEdition)
+        .Take(3)
+        .ToList();
+    var continueReadingBooks = Model.Books
+        .Where(b => b.HasDigitalEdition && b.ResumePage.HasValue)
+        .ToList();
+}
+<section class="digital-library-page kr-library">
+    <!-- Hero Band (Warm Stone Editorial Split + Fanned 3-Book Stack) -->
+    <header class="kr-hero kr-full-bleed">
+        <div class="kr-inner kr-hero-grid">
+            <div class="kr-hero-copy">
+                <div class="kr-eyebrow">
+                    <span class="kr-gold-rule" aria-hidden="true"></span>
+                    <span>@T["DIGITAL_COLLECTION"]</span>
+                    <i class="bi bi-stars kr-gold-sparkle" aria-hidden="true"></i>
+                </div>
+
+                <h1 class="kr-hero-title">
+                    Find a story<br />that <em>stays</em> with you.
+                </h1>
+
+                <p class="kr-hero-subtitle">@T["DIGITAL_LIBRARY_INTRO"]</p>
+
+                <form asp-action="Index" method="get" class="kr-search-box" role="search">
+                    @if (Model.CategoryId.HasValue)
+                    {
+                        <input type="hidden" name="categoryId" value="@Model.CategoryId.Value" />
+                    }
+                    <label class="visually-hidden" for="digitalSearch">@T["DIGITAL_SEARCH_LABEL"]</label>
+                    <i class="bi bi-search kr-search-icon" aria-hidden="true"></i>
+                    <input id="digitalSearch" type="search" name="search" value="@Model.Search" class="kr-search-input" placeholder="@T["DIGITAL_SEARCH_PLACEHOLDER"]" />
+                    @if (!string.IsNullOrWhiteSpace(Model.Search))
+                    {
+                        <a class="kr-search-clear" asp-action="Index" asp-route-categoryId="@Model.CategoryId" aria-label="@T["CLEAR_SEARCH"]" title="@T["CLEAR_SEARCH"]"><i class="bi bi-x-lg" aria-hidden="true"></i></a>
+                    }
+                    <button type="submit" class="kr-explore-btn">
+                        <span>@T["SEARCH"]</span>
+                        <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                    </button>
+                </form>
+
+                <div class="kr-hero-tagline">
+                    <span class="kr-live-dot" aria-hidden="true"></span>
+                    <span>@T["DIGITAL_BOOK_COUNT", Model.TotalItems]</span>
+                    @if (!string.IsNullOrWhiteSpace(User.Identity?.Name))
+                    {
+                        <span class="kr-tagline-sep" aria-hidden="true">·</span>
+                        <span>@User.Identity.Name</span>
+                    }
+                </div>
+            </div>
+
+            <div class="kr-hero-visual">
+                <div class="kr-orbit kr-orbit-outer" aria-hidden="true"></div>
+                <div class="kr-orbit kr-orbit-inner" aria-hidden="true"></div>
+
+                @if (heroStackBooks.Count > 0)
+                {
+                    <div class="kr-book-fan">
+                        @for (var i = 0; i < heroStackBooks.Count; i++)
+                        {
+                            var heroBook = heroStackBooks[i];
+                            <div class="kr-fan-item kr-fan-slot-@i">
+                                @if (heroBook.HasDigitalEdition)
+                                {
+                                    <a class="kr-fan-cover" asp-action="Read" asp-route-id="@heroBook.Id" title="@heroBook.Title">
+                                        @if (!string.IsNullOrWhiteSpace(heroBook.CoverImagePath))
+                                        {
+                                            <img src="@heroBook.CoverImagePath" alt="@T["BOOK_COVER", heroBook.Title]" loading="eager" />
+                                        }
+                                        else
+                                        {
+                                            <span class="kr-cover-fallback"><strong>@heroBook.Title</strong><small>@heroBook.CategoryName</small></span>
+                                        }
+                                    </a>
+                                }
+                                else
+                                {
+                                    <div class="kr-fan-cover" title="@heroBook.Title">
+                                        @if (!string.IsNullOrWhiteSpace(heroBook.CoverImagePath))
+                                        {
+                                            <img src="@heroBook.CoverImagePath" alt="@T["BOOK_COVER", heroBook.Title]" loading="eager" />
+                                        }
+                                        else
+                                        {
+                                            <span class="kr-cover-fallback"><strong>@heroBook.Title</strong><small>@heroBook.CategoryName</small></span>
+                                        }
+                                    </div>
+                                }
+                                <span class="kr-fan-caption">@heroBook.Title</span>
+                            </div>
+                        }
+                    </div>
+                }
+                <a href="#open-shelf" class="kr-shelf-cue">THE OPEN SHELF <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Full-Width White Quick-Category Strip ("A GOOD PLACE TO BEGIN") -->
+    <nav class="kr-category-strip kr-full-bleed" aria-label="@T["FILTER_BY_CATEGORY"]">
+        <div class="kr-inner kr-category-strip-inner">
+            <span class="kr-strip-label">@T["FILTER_BY_CATEGORY"]</span>
+            <div class="kr-strip-links">
+                <a class="kr-topic-link @(!Model.CategoryId.HasValue ? "is-active" : "")"
+                   asp-action="Index"
+                   asp-route-search="@Model.Search">
+                    <span>@T["ALL_CATEGORIES"]</span>
+                    <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                </a>
+                @foreach (var category in Model.Categories)
+                {
+                    <a class="kr-topic-link @(Model.CategoryId == category.Id ? "is-active" : "")"
+                       asp-action="Index"
+                       asp-route-categoryId="@category.Id"
+                       asp-route-search="@Model.Search">
+                        <span>@category.Name</span>
+                        <i class="bi bi-arrow-up-right" aria-hidden="true"></i>
+                    </a>
+                }
+            </div>
+            @if (hasActiveFilters)
+            {
+                <a class="kr-clear-filters" asp-action="Index">
+                    <i class="bi bi-x-circle" aria-hidden="true"></i>
+                    <span>@T["CLEAR_SEARCH"]</span>
+                </a>
+            }
+        </div>
+    </nav>
+
+    <!-- Main Literary Ivory Canvas -->
+    <div class="kr-canvas kr-full-bleed" id="open-shelf">
+        <div class="kr-inner">
+            @if (!hasActiveFilters && continueReadingBooks.Count > 0)
+            {
+                <section class="kr-shelf-section" aria-labelledby="kr-continue-heading">
+                    <div class="kr-shelf-header">
+                        <div>
+                            <span class="kr-section-eyebrow">PICK UP WHERE YOU LEFT OFF</span>
+                            <h2 id="kr-continue-heading" class="kr-section-title">@T["DIGITAL_CONTINUE"]</h2>
+                        </div>
+                    </div>
+                    <div class="kr-book-grid">
+                        @foreach (var book in continueReadingBooks)
+                        {
+                            <article class="kr-book-card">
+                                <div class="kr-cover-wrap">
+                                    <a class="kr-cover-link" asp-action="Read" asp-route-id="@book.Id" aria-label="@book.Title">
+                                        @if (!string.IsNullOrWhiteSpace(book.CoverImagePath))
+                                        {
+                                            <img src="@book.CoverImagePath" alt="@T["BOOK_COVER", book.Title]" loading="lazy" />
+                                        }
+                                        else
+                                        {
+                                            <span class="kr-cover-fallback"><strong>@book.Title</strong><small>@book.CategoryName</small></span>
+                                        }
+                                    </a>
+                                    <span class="kr-cover-circle is-saved" title="@T["DIGITAL_CONTINUE"]">
+                                        <i class="bi bi-bookmark-check-fill" aria-hidden="true"></i>
+                                    </span>
+                                    <span class="kr-cover-pill">
+                                        @T["DIGITAL_RESUME_PAGE", book.ResumePage!.Value]
+                                    </span>
+                                </div>
+                                <div class="kr-book-info">
+                                    <h3><a asp-action="Read" asp-route-id="@book.Id">@book.Title</a></h3>
+                                    <p class="kr-book-author">@(string.IsNullOrWhiteSpace(book.AuthorNames) ? T["AUTHOR_DETAILS_NOT_LISTED"].Value : book.AuthorNames)</p>
+                                    <div class="kr-book-foot">
+                                        <span class="kr-book-code">@book.CategoryName</span>
+                                        <a class="kr-read-inline" asp-action="Read" asp-route-id="@book.Id">@T["DIGITAL_CONTINUE"] →</a>
+                                    </div>
+                                </div>
+                            </article>
+                        }
+                    </div>
+                </section>
+                <hr class="kr-hairline" />
+            }
+
+            <!-- Main Open Shelf Section -->
+            <section class="kr-shelf-section" aria-labelledby="kr-catalog-heading">
+                <div class="kr-shelf-header">
+                    <div>
+                        <span class="kr-section-eyebrow">@T["DIGITAL_COLLECTION"]</span>
+                        <h2 id="kr-catalog-heading" class="kr-section-title">@T["DIGITAL_LIBRARY"]</h2>
+                    </div>
+                    <div class="kr-shelf-meta">
+                        <span>@T["DIGITAL_BOOK_COUNT", Model.TotalItems]</span>
+                        @if (!string.IsNullOrWhiteSpace(Model.Search))
+                        {
+                            <span class="kr-active-query">“@Model.Search”</span>
+                        }
+                    </div>
+                </div>
+
+                @if (Model.Books.Count == 0)
+                {
+                    <div class="kr-empty-state">
+                        <i class="bi bi-journal-x" aria-hidden="true"></i>
+                        <h3>@T["NO_DIGITAL_BOOKS"]</h3>
+                        <p>@T["NO_DIGITAL_BOOKS_HELP"]</p>
+                        <a class="kr-explore-btn text-decoration-none" asp-action="Index">@T["CLEAR_SEARCH"]</a>
+                    </div>
+                }
+                else
+                {
+                    <div class="kr-book-grid">
+                        @foreach (var book in Model.Books)
+                        {
+                            <article class="kr-book-card @(!book.HasDigitalEdition ? "is-offline" : "")">
+                                <div class="kr-cover-wrap">
+                                    @if (book.HasDigitalEdition)
+                                    {
+                                        <a class="kr-cover-link" asp-action="Read" asp-route-id="@book.Id" aria-label="@book.Title">
+                                            @if (!string.IsNullOrWhiteSpace(book.CoverImagePath))
+                                            {
+                                                <img src="@book.CoverImagePath" alt="@T["BOOK_COVER", book.Title]" loading="lazy" />
+                                            }
+                                            else
+                                            {
+                                                <span class="kr-cover-fallback"><strong>@book.Title</strong><small>@book.CategoryName</small></span>
+                                            }
+                                        </a>
+                                    }
+                                    else
+                                    {
+                                        <div class="kr-cover-link">
+                                            @if (!string.IsNullOrWhiteSpace(book.CoverImagePath))
+                                            {
+                                                <img src="@book.CoverImagePath" alt="@T["BOOK_COVER", book.Title]" loading="lazy" />
+                                            }
+                                            else
+                                            {
+                                                <span class="kr-cover-fallback"><strong>@book.Title</strong><small>@book.CategoryName</small></span>
+                                            }
+                                        </div>
+                                    }
+
+                                    <span class="kr-cover-circle @(book.ResumePage.HasValue ? "is-saved" : book.HasDigitalEdition ? "is-ready" : "is-muted")"
+                                          title="@(book.HasDigitalEdition ? T["DIGITAL_EDITION_AVAILABLE"] : T["DIGITAL_PDF_UNAVAILABLE"])">
+                                        <i class="bi @(book.ResumePage.HasValue ? "bi-bookmark-check-fill" : book.HasDigitalEdition ? "bi-book" : "bi-slash-circle")" aria-hidden="true"></i>
+                                    </span>
+
+                                    <span class="kr-cover-pill @(!book.HasDigitalEdition ? "is-unavailable" : "")">
+                                        @if (book.HasDigitalEdition && book.ResumePage.HasValue)
+                                        {
+                                            @T["DIGITAL_RESUME_PAGE", book.ResumePage.Value]
+                                        }
+                                        else if (book.HasDigitalEdition)
+                                        {
+                                            @T["DIGITAL_EDITION_AVAILABLE"]
+                                        }
+                                        else
+                                        {
+                                            @T["DIGITAL_PDF_UNAVAILABLE"]
+                                        }
+                                    </span>
+                                </div>
+
+                                <div class="kr-book-info">
+                                    <h3>
+                                        @if (book.HasDigitalEdition)
+                                        {
+                                            <a asp-action="Read" asp-route-id="@book.Id">@book.Title</a>
+                                        }
+                                        else
+                                        {
+                                            <span>@book.Title</span>
+                                        }
+                                    </h3>
+                                    <p class="kr-book-author">@(string.IsNullOrWhiteSpace(book.AuthorNames) ? T["AUTHOR_DETAILS_NOT_LISTED"].Value : book.AuthorNames)</p>
+                                    <div class="kr-book-foot">
+                                        <span class="kr-book-code">@book.CategoryName</span>
+                                        @if (book.HasDigitalEdition)
+                                        {
+                                            <a class="kr-read-inline" asp-action="Read" asp-route-id="@book.Id">
+                                                @(book.ResumePage.HasValue ? T["DIGITAL_CONTINUE"] : T["DIGITAL_READ_ONLINE"]) →
+                                            </a>
+                                        }
+                                        else if (!string.IsNullOrWhiteSpace(book.Isbn))
+                                        {
+                                            <span class="kr-book-isbn">ISBN @book.Isbn</span>
+                                        }
+                                    </div>
+                                </div>
+                            </article>
+                        }
+                    </div>
+
+                    @if (Model.TotalPages > 1)
+                    {
+                        <nav class="kr-pagination" aria-label="@T["CATALOG_PAGES"]">
+                            @if (Model.Page > 1)
+                            {
+                                <a class="kr-page-btn" asp-action="Index" asp-route-search="@Model.Search" asp-route-categoryId="@Model.CategoryId" asp-route-page="@(Model.Page - 1)">
+                                    <i class="bi bi-chevron-left" aria-hidden="true"></i> @T["PREVIOUS"]
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="kr-page-btn is-disabled"><i class="bi bi-chevron-left" aria-hidden="true"></i> @T["PREVIOUS"]</span>
+                            }
+                            <span class="kr-page-status">@T["PAGE_OF", Model.Page, Model.TotalPages]</span>
+                            @if (Model.Page < Model.TotalPages)
+                            {
+                                <a class="kr-page-btn" asp-action="Index" asp-route-search="@Model.Search" asp-route-categoryId="@Model.CategoryId" asp-route-page="@(Model.Page + 1)">
+                                    @T["NEXT"] <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="kr-page-btn is-disabled">@T["NEXT"] <i class="bi bi-chevron-right" aria-hidden="true"></i></span>
+                            }
+                        </nav>
+                    }
+                }
+            </section>
+
+            <!-- Editorial Dark Plum/Indigo Note Banner ("Good stories belong to everyone.") -->
+            <aside class="kr-editorial-banner" aria-label="@T["DIGITAL_COLLECTION"]">
+                <div class="kr-banner-copy">
+                    <span class="kr-banner-eyebrow">OPEN DIGITAL SHELF</span>
+                    <h2>Good stories belong to <em>everyone.</em></h2>
+                    <p>@T["DIGITAL_LIBRARY_INTRO"]</p>
+                </div>
+                <div class="kr-banner-emblem" aria-hidden="true">
+                    <div class="kr-emblem-ring">
+                        <span><i class="bi bi-book-half"></i></span>
+                    </div>
+                    <small>OPEN SHELF</small>
+                </div>
+            </aside>
+        </div>
+    </div>
+</section>

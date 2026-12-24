@@ -1,0 +1,58 @@
+@model TelegramSettingsViewModel
+
+<section class="settings-card" id="telegram">
+    <div class="settings-card-heading">
+        <span class="settings-card-icon"><i class="bi bi-telegram"></i></span>
+        <div><h2>@T["TELEGRAM_SETTINGS"]</h2><p>@T["TELEGRAM_SETTINGS_HELP"]</p></div>
+        <span class="badge rounded-pill @(Model.StatusKey == "TELEGRAM_STATUS_READY" ? "text-bg-success" : "text-bg-secondary")">@T[Model.StatusKey]</span>
+    </div>
+
+    <form asp-action="SaveTelegram" method="post">
+        @Html.AntiForgeryToken()
+        <div class="row g-3 align-items-end">
+            <div class="col-12">
+                <label class="settings-toggle">
+                    <span><strong>@T["TELEGRAM_ENABLE"]</strong><small>@T["TELEGRAM_ENABLE_HELP"]</small></span>
+                    <input asp-for="Enabled" class="form-check-input" />
+                </label>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="BotToken" class="form-label">@T["TELEGRAM_BOT_TOKEN"]</label>
+                @if (Model.TokenManagedExternally)
+                {
+                    <div class="form-control bg-light" aria-readonly="true">@T["TELEGRAM_TOKEN_MANAGED"]</div>
+                }
+                else
+                {
+                    <input asp-for="BotToken" type="password" class="form-control" autocomplete="new-password" placeholder="@(Model.HasBotToken ? T["TELEGRAM_TOKEN_CONFIGURED"] : T["TELEGRAM_TOKEN_NOT_SET"])" />
+                }
+                <div class="form-text">@T["TELEGRAM_TOKEN_HELP"]</div>
+                <span asp-validation-for="BotToken" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="ChatId" class="form-label">@T["TELEGRAM_CHAT_ID"]</label>
+                <input asp-for="ChatId" class="form-control" autocomplete="off" />
+                <div class="form-text">@T["TELEGRAM_CHAT_ID_HELP"]</div>
+                <span asp-validation-for="ChatId" class="text-danger"></span>
+            </div>
+            <div class="col-12 d-flex flex-wrap gap-2">
+                <button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-2"></i>@T["TELEGRAM_SAVE_SETTINGS"]</button>
+            </div>
+        </div>
+    </form>
+
+    <div class="d-flex flex-wrap gap-2 mt-4">
+        <form asp-action="TestTelegramConnection" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-outline-primary"><i class="bi bi-plug me-2"></i>@T["TELEGRAM_TEST_CONNECTION"]</button>
+        </form>
+        <form asp-action="SendTelegramTestMessage" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-outline-primary"><i class="bi bi-send me-2"></i>@T["TELEGRAM_SEND_TEST_MESSAGE"]</button>
+        </form>
+        <form asp-action="SendTelegramDailySummary" method="post">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-outline-secondary"><i class="bi bi-calendar-check me-2"></i>@T["TELEGRAM_SEND_DAILY_SUMMARY"]</button>
+        </form>
+    </div>
+</section>

@@ -1,0 +1,6 @@
+@model PageViewModel<OverdueReportRow>
+@{
+    ViewData["Title"] = T["OVERDUE_REPORT"];
+}
+<div class="page-heading"><div><a asp-action="Index" class="back-link"><i class="bi bi-arrow-left"></i> @T["ALL_REPORTS"]</a><h1 class="mt-2">@T["OVERDUE_ITEMS"]</h1><p>@T["OVERDUE_REPORT_HELP"]</p></div></div>
+<section class="content-card">@if(Model.Items.Count == 0){<div class="empty-inline">@T["NO_OVERDUE_ITEMS"]</div>}else{<div class="table-responsive"><table class="table data-table align-middle"><thead><tr><th>@T["MEMBER"]</th><th>@T["BOOK"]</th><th>@T["COPY"]</th><th>@T["DUE_DATE"]</th><th>@T["OVERDUE"]</th></tr></thead><tbody>@foreach(var row in Model.Items){<tr><td>@row.MemberName</td><td>@row.BookTitle</td><td>@row.CopyCode</td><td>@row.DueAtUtc.ToLocalTime().ToString("MMM d, yyyy")</td><td><span class="status-pill status-danger">@T["DAYS_OVERDUE", row.OverdueDays]</span></td></tr>}</tbody></table></div><div class="d-flex justify-content-between align-items-center mt-3"><span class="small text-secondary">@T["OVERDUE_COPY_COUNT", Model.TotalItems]</span>@await Html.PartialAsync("_Pagination", new PageLinkViewModel { Page = Model.Page, TotalPages = Model.TotalPages, Controller = "Reports", Action = "Overdue" })</div>}</section>

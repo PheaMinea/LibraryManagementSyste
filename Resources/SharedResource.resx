@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NAV_OVERVIEW" xml:space="preserve"><value>OVERVIEW</value></data>
+  <data name="NAV_DASHBOARD" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="NAV_CATALOG" xml:space="preserve"><value>CATALOG</value></data>
+  <data name="NAV_BOOKS" xml:space="preserve"><value>Books &amp; copies</value></data>
+  <data name="NAV_CATEGORIES" xml:space="preserve"><value>Categories</value></data>
+  <data name="NAV_AUTHORS" xml:space="preserve"><value>Authors</value></data>
+  <data name="NAV_CIRCULATION" xml:space="preserve"><value>CIRCULATION</value></data>
+  <data name="NAV_MEMBERS" xml:space="preserve"><value>Members</value></data>
+  <data name="NAV_BORROWINGS" xml:space="preserve"><value>Borrowings</value></data>
+  <data name="NAV_RESERVATIONS" xml:space="preserve"><value>Reservations</value></data>
+  <data name="NAV_FINANCE" xml:space="preserve"><value>FINANCE &amp; INSIGHTS</value></data>
+  <data name="NAV_FINES" xml:space="preserve"><value>Fines &amp; payments</value></data>
+  <data name="NAV_REPORTS" xml:space="preserve"><value>Reports</value></data>
+  <data name="NAV_ADMINISTRATION" xml:space="preserve"><value>ADMINISTRATION</value></data>
+  <data name="NAV_USERS" xml:space="preserve"><value>Users</value></data>
+  <data name="NAV_ROLES" xml:space="preserve"><value>Roles</value></data>
+  <data name="NAV_SETTINGS" xml:space="preserve"><value>System settings</value></data>
+  <data name="SIGN_OUT" xml:space="preserve"><value>Sign out</value></data>
+  <data name="STAFF_WORKSPACE" xml:space="preserve"><value>Library staff workspace</value></data>
+  <data name="LIBRARY_MANAGEMENT" xml:space="preserve"><value>LIBRARY MANAGEMENT</value></data>
+  <data name="SEARCH_CATALOG" xml:space="preserve"><value>Search the catalog</value></data>
+  <data name="SEARCH_BOOKS" xml:space="preserve"><value>Search books</value></data>
+  <data name="VIEW_RESERVATIONS" xml:space="preserve"><value>View reservations</value></data>
+  <data name="RESERVATIONS" xml:space="preserve"><value>Reservations</value></data>
+  <data name="SIGNED_IN_AS" xml:space="preserve"><value>Signed in as {0}</value></data>
+  <data name="MANAGE_STAFF" xml:space="preserve"><value>Manage staff</value></data>
+  <data name="STAFF_SIGN_IN" xml:space="preserve"><value>Staff sign in</value></data>
+  <data name="MAIN_NAVIGATION" xml:space="preserve"><value>Main navigation</value></data>
+  <data name="CLOSE_NAVIGATION" xml:space="preserve"><value>Close navigation</value></data>
+  <data name="OPEN_NAVIGATION" xml:space="preserve"><value>Open navigation</value></data>
+  <data name="COLLAPSE_NAVIGATION" xml:space="preserve"><value>Collapse navigation</value></data>
+  <data name="STAFF_WORKSPACE_FOOTER" xml:space="preserve"><value>Staff workspace</value></data>
+  <data name="DASHBOARD" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="GOOD_DAY" xml:space="preserve"><value>Good day, {0}</value></data>
+  <data name="DASHBOARD_SUMMARY" xml:space="preserve"><value>Your live collection and circulation snapshot.</value></data>
+  <data name="ADD_BOOK" xml:space="preserve"><value>Add a book</value></data>
+  <data name="TOTAL_TITLES" xml:space="preserve"><value>Total titles</value></data>
+  <data name="CATALOG_RECORDS" xml:space="preserve"><value>Catalog records</value></data>
+  <data name="BOOK_COPIES" xml:space="preserve"><value>Book copies</value></data>
+  <data name="CURRENTLY_AVAILABLE" xml:space="preserve"><value>{0} currently available</value></data>
+  <data name="MEMBERS" xml:space="preserve"><value>Members</value></data>
+  <data name="ACTIVE_COUNT" xml:space="preserve"><value>{0} active</value></data>
+  <data name="CURRENTLY_BORROWED" xml:space="preserve"><value>Currently borrowed</value></data>
+  <data name="COPIES_ON_LOAN" xml:space="preserve"><value>Copies on loan</value></data>
+  <data name="OVERDUE_BOOKS" xml:space="preserve"><value>Overdue books</value></data>
+  <data name="UNRETURNED_PAST_DUE" xml:space="preserve"><value>Unreturned past due</value></data>
+  <data name="PENDING_RESERVATIONS" xml:space="preserve"><value>Pending reservations</value></data>
+  <data name="WAITING_IN_QUEUE" xml:space="preserve"><value>Waiting in the queue</value></data>
+  <data name="UNPAID_FINES" xml:space="preserve"><value>Unpaid fines</value></data>
+  <data name="OUTSTANDING_BALANCE" xml:space="preserve"><value>Outstanding balance</value></data>
+  <data name="FINE_PAYMENTS" xml:space="preserve"><value>Fine payments</value></data>
+  <data name="COLLECTED_AMOUNT" xml:space="preserve"><value>{0} collected</value></data>
+  <data name="MONTHLY_BORROWING_STATS" xml:space="preserve"><value>Monthly borrowing statistics</value></data>
+  <data name="BORROWINGS_LAST_12_MONTHS" xml:space="preserve"><value>Checkouts created during the last 12 months.</value></data>
+  <data name="TWELVE_MONTHS" xml:space="preserve"><value>12 months</value></data>
+  <data name="BORROWINGS_BY_MONTH" xml:space="preserve"><value>Borrowings by month</value></data>
+  <data name="BOOK_CATEGORIES" xml:space="preserve"><value>Book categories</value></data>
+  <data name="TITLES_BY_CATEGORY" xml:space="preserve"><value>Titles grouped by category.</value></data>
+  <data name="NO_CATEGORIES" xml:space="preserve"><value>No categories to display.</value></data>
+  <data name="BOOKS_BY_CATEGORY" xml:space="preserve"><value>Books by category</value></data>
+  <data name="COPY_STATUS_OVERVIEW" xml:space="preserve"><value>Copy status overview</value></data>
+  <data name="COPY_AVAILABILITY" xml:space="preserve"><value>Current physical copy availability.</value></data>
+  <data name="CATALOG" xml:space="preserve"><value>Catalog</value></data>
+  <data name="BOOK_COPIES_BY_STATUS" xml:space="preserve"><value>Book copies by status</value></data>
+  <data name="RECENT_CIRCULATION" xml:space="preserve"><value>Recent circulation</value></data>
+  <data name="LATEST_CHECKOUTS" xml:space="preserve"><value>Latest book checkouts recorded in the system.</value></data>
+  <data name="ALL_BORROWINGS" xml:space="preserve"><value>All borrowings</value></data>
+  <data name="NO_BORROWING_ACTIVITY" xml:space="preserve"><value>No borrowing activity has been recorded yet.</value></data>
+  <data name="MEMBER" xml:space="preserve"><value>Member</value></data>
+  <data name="BOOK" xml:space="preserve"><value>Book</value></data>
+  <data name="BORROWED" xml:space="preserve"><value>Borrowed</value></data>
+  <data name="DUE" xml:space="preserve"><value>Due</value></data>
+  <data name="STATUS" xml:space="preserve"><value>Status</value></data>
+  <data name="BOOKS_PAGE" xml:space="preserve"><value>Books</value></data>
+  <data name="COLLECTION" xml:space="preserve"><value>COLLECTION</value></data>
+  <data name="BOOKS_INTRO" xml:space="preserve"><value>Search and manage titles in your library catalog.</value></data>
+  <data name="ADD_BOOK_SHORT" xml:space="preserve"><value>Add book</value></data>
+  <data name="SEARCH_BOOK_FIELDS" xml:space="preserve"><value>Search title, ISBN or author</value></data>
+  <data name="ALL_CATEGORIES" xml:space="preserve"><value>All categories</value></data>
+  <data name="FILTER" xml:space="preserve"><value>Filter</value></data>
+  <data name="RESET" xml:space="preserve"><value>Reset</value></data>
+  <data name="NO_BOOKS_FOUND" xml:space="preserve"><value>No books found. Add your first title or adjust the search filters.</value></data>
+  <data name="ISBN" xml:space="preserve"><value>ISBN</value></data>
+  <data name="CATEGORY" xml:space="preserve"><value>Category</value></data>
+  <data name="PUBLISHER" xml:space="preserve"><value>Publisher</value></data>
+  <data name="AUTHORS" xml:space="preserve"><value>Authors</value></data>
+  <data name="COPIES" xml:space="preserve"><value>Copies</value></data>
+  <data name="PUBLICATION_YEAR_UNKNOWN" xml:space="preserve"><value>Publication year unknown</value></data>
+  <data name="AVAILABLE" xml:space="preserve"><value>Available</value></data>
+  <data name="UNAVAILABLE" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="VIEW_ITEM" xml:space="preserve"><value>View {0}</value></data>
+  <data name="EDIT_ITEM" xml:space="preserve"><value>Edit {0}</value></data>
+  <data name="DELETE_ITEM" xml:space="preserve"><value>Delete {0}</value></data>
+  <data name="TITLE_COUNT" xml:space="preserve"><value>{0} titles</value></data>
+  <data name="CATEGORIES_PAGE" xml:space="preserve"><value>Categories</value></data>
+  <data name="CATALOG_ORGANIZATION" xml:space="preserve"><value>CATALOG ORGANIZATION</value></data>
+  <data name="CATEGORIES_INTRO" xml:space="preserve"><value>Group books into clear, searchable collections.</value></data>
+  <data name="ADD_CATEGORY" xml:space="preserve"><value>Add category</value></data>
+  <data name="SEARCH_CATEGORIES" xml:space="preserve"><value>Search categories</value></data>
+  <data name="SEARCH" xml:space="preserve"><value>Search</value></data>
+  <data name="NO_CATEGORIES_FOUND" xml:space="preserve"><value>No categories found. Create a category to organize the catalog.</value></data>
+  <data name="CATEGORY_NAME" xml:space="preserve"><value>Category</value></data>
+  <data name="DESCRIPTION" xml:space="preserve"><value>Description</value></data>
+  <data name="BOOKS" xml:space="preserve"><value>Books</value></data>
+  <data name="CATEGORY_COUNT" xml:space="preserve"><value>{0} categories</value></data>
+  <data name="AUTHORS_PAGE" xml:space="preserve"><value>Authors</value></data>
+  <data name="CONTRIBUTORS" xml:space="preserve"><value>CONTRIBUTORS</value></data>
+  <data name="AUTHORS_INTRO" xml:space="preserve"><value>Maintain author profiles and connect them to books.</value></data>
+  <data name="ADD_AUTHOR" xml:space="preserve"><value>Add author</value></data>
+  <data name="SEARCH_AUTHORS" xml:space="preserve"><value>Search authors</value></data>
+  <data name="NO_AUTHORS_FOUND" xml:space="preserve"><value>No authors found. Add an author to link books to their creator.</value></data>
+  <data name="AUTHOR" xml:space="preserve"><value>Author</value></data>
+  <data name="BIOGRAPHY" xml:space="preserve"><value>Biography</value></data>
+  <data name="AUTHOR_COUNT" xml:space="preserve"><value>{0} authors</value></data>
+  <data name="MEMBERS_PAGE" xml:space="preserve"><value>Members</value></data>
+  <data name="COMMUNITY" xml:space="preserve"><value>COMMUNITY</value></data>
+  <data name="MEMBERS_INTRO" xml:space="preserve"><value>Manage member profiles and borrowing eligibility.</value></data>
+  <data name="ADD_MEMBER" xml:space="preserve"><value>Add member</value></data>
+  <data name="SEARCH_MEMBERS" xml:space="preserve"><value>Search name, member number or email</value></data>
+  <data name="NO_MEMBERS_FOUND" xml:space="preserve"><value>No member records found.</value></data>
+  <data name="MEMBER_NUMBER" xml:space="preserve"><value>Member number</value></data>
+  <data name="CURRENT_LOANS" xml:space="preserve"><value>Current loans</value></data>
+  <data name="ACTIVE" xml:space="preserve"><value>Active</value></data>
+  <data name="INACTIVE" xml:space="preserve"><value>Inactive</value></data>
+  <data name="MEMBER_COUNT" xml:space="preserve"><value>{0} members</value></data>
+  <data name="USERS_AND_ROLES" xml:space="preserve"><value>Users and roles</value></data>
+  <data name="ACCESS_CONTROL" xml:space="preserve"><value>ACCESS CONTROL</value></data>
+  <data name="USERS_ROLES" xml:space="preserve"><value>Users &amp; roles</value></data>
+  <data name="USERS_INTRO" xml:space="preserve"><value>Provision staff accounts, assign roles, and control account access.</value></data>
+  <data name="CREATE_USER" xml:space="preserve"><value>Create user</value></data>
+  <data name="SEARCH_NAME_EMAIL" xml:space="preserve"><value>Search name or email</value></data>
+  <data name="NO_STAFF_FOUND" xml:space="preserve"><value>No staff accounts found.</value></data>
+  <data name="STAFF_MEMBER" xml:space="preserve"><value>Staff member</value></data>
+  <data name="EMAIL" xml:space="preserve"><value>Email</value></data>
+  <data name="ROLE" xml:space="preserve"><value>Role</value></data>
+  <data name="ACCOUNT_STATUS" xml:space="preserve"><value>Account status</value></data>
+  <data name="EDIT" xml:space="preserve"><value>Edit</value></data>
+  <data name="DEACTIVATE" xml:space="preserve"><value>Deactivate</value></data>
+  <data name="ACTIVATE" xml:space="preserve"><value>Activate</value></data>
+  <data name="ACCOUNT_COUNT" xml:space="preserve"><value>{0} accounts</value></data>
+  <data name="BORROWINGS_PAGE" xml:space="preserve"><value>Borrowings</value></data>
+  <data name="CIRCULATION" xml:space="preserve"><value>CIRCULATION</value></data>
+  <data name="BORROWINGS_INTRO" xml:space="preserve"><value>Track checkouts, due dates, and returns.</value></data>
+  <data name="NEW_CHECKOUT" xml:space="preserve"><value>New checkout</value></data>
+  <data name="SEARCH_MEMBER_NUMBER" xml:space="preserve"><value>Search member name or number</value></data>
+  <data name="NO_BORROWINGS" xml:space="preserve"><value>No borrowing records yet. Start a checkout when copies are available.</value></data>
+  <data name="CHECKED_OUT" xml:space="preserve"><value>Checked out</value></data>
+  <data name="DUE_DATE" xml:space="preserve"><value>Due date</value></data>
+  <data name="ITEMS" xml:space="preserve"><value>Items</value></data>
+  <data name="OPEN_ITEMS" xml:space="preserve"><value>Open items</value></data>
+  <data name="OVERDUE" xml:space="preserve"><value>Overdue</value></data>
+  <data name="DETAILS" xml:space="preserve"><value>Details</value></data>
+  <data name="BORROWING_COUNT" xml:space="preserve"><value>{0} borrowing records</value></data>
+  <data name="RESERVATIONS_PAGE" xml:space="preserve"><value>Reservations</value></data>
+  <data name="BOOK_QUEUE" xml:space="preserve"><value>BOOK QUEUE</value></data>
+  <data name="RESERVATIONS_INTRO" xml:space="preserve"><value>Manage member requests and pickup-ready copies.</value></data>
+  <data name="NEW_RESERVATION" xml:space="preserve"><value>New reservation</value></data>
+  <data name="SEARCH_MEMBER_BOOK" xml:space="preserve"><value>Search member or book title</value></data>
+  <data name="NO_RESERVATIONS" xml:space="preserve"><value>No reservations are currently recorded.</value></data>
+  <data name="REQUESTED" xml:space="preserve"><value>Requested</value></data>
+  <data name="RESERVATION_COUNT" xml:space="preserve"><value>{0} reservations</value></data>
+  <data name="PREVIOUS" xml:space="preserve"><value>Previous</value></data>
+  <data name="PAGE_OF" xml:space="preserve"><value>Page {0} of {1}</value></data>
+  <data name="NEXT" xml:space="preserve"><value>Next</value></data>
+  <data name="SYSTEM_SETTINGS" xml:space="preserve"><value>Library settings</value></data>
+  <data name="ADMINISTRATION" xml:space="preserve"><value>ADMINISTRATION</value></data>
+  <data name="SETTINGS_INTRO" xml:space="preserve"><value>Manage library information, circulation rules, notifications, and system preferences.</value></data>
+  <data name="RESET_DEFAULTS" xml:space="preserve"><value>Reset to defaults</value></data>
+  <data name="RESTORE_CONFIRM" xml:space="preserve"><value>Restore all library settings to their defaults?</value></data>
+  <data name="GENERAL" xml:space="preserve"><value>General</value></data>
+  <data name="BORROWING" xml:space="preserve"><value>Borrowing</value></data>
+  <data name="NOTIFICATIONS" xml:space="preserve"><value>Notifications</value></data>
+  <data name="PREFERENCES" xml:space="preserve"><value>Preferences</value></data>
+  <data name="SECURITY" xml:space="preserve"><value>Security</value></data>
+  <data name="GENERAL_SETTINGS" xml:space="preserve"><value>General library settings</value></data>
+  <data name="PUBLIC_IDENTITY" xml:space="preserve"><value>Public-facing identity and contact information.</value></data>
+  <data name="LIBRARY_LOGO" xml:space="preserve"><value>Library logo</value></data>
+  <data name="LOGO_FORMATS" xml:space="preserve"><value>PNG, JPEG, or WebP; maximum 2 MB.</value></data>
+  <data name="CURRENT_LOGO_ALT" xml:space="preserve"><value>Current library logo</value></data>
+  <data name="REMOVE_LOGO" xml:space="preserve"><value>Remove current logo</value></data>
+  <data name="BORROWING_RULES" xml:space="preserve"><value>Borrowing rules</value></data>
+  <data name="BORROWING_RULES_HELP" xml:space="preserve"><value>Circulation limits used by the existing borrowing and fines workflow.</value></data>
+  <data name="BOOK_RENEWALS" xml:space="preserve"><value>Book renewals</value></data>
+  <data name="ALLOW_RENEWALS" xml:space="preserve"><value>Allow eligible loans to be renewed.</value></data>
+  <data name="BOOK_RESERVATIONS" xml:space="preserve"><value>Book reservations</value></data>
+  <data name="ALLOW_RESERVATIONS" xml:space="preserve"><value>Allow members and staff to place reservations.</value></data>
+  <data name="NOTIFICATION_SETTINGS" xml:space="preserve"><value>Notification settings</value></data>
+  <data name="NOTIFICATION_PROVIDER_HELP" xml:space="preserve"><value>Notification preferences are stored for integration with a delivery provider.</value></data>
+  <data name="OVERDUE_NOTIFICATIONS" xml:space="preserve"><value>Overdue notifications</value></data>
+  <data name="NOTIFY_OVERDUE" xml:space="preserve"><value>Notify members when an item becomes overdue.</value></data>
+  <data name="BORROWING_REMINDERS" xml:space="preserve"><value>Borrowing reminders</value></data>
+  <data name="REMIND_BEFORE_DUE" xml:space="preserve"><value>Send a reminder before the due date.</value></data>
+  <data name="SYSTEM_PREFERENCES" xml:space="preserve"><value>System preferences</value></data>
+  <data name="PREFERENCES_HELP" xml:space="preserve"><value>Defaults for future display and formatting integrations.</value></data>
+  <data name="ENGLISH" xml:space="preserve"><value>English</value></data>
+  <data name="KHMER" xml:space="preserve"><value>Khmer (ភាសាខ្មែរ)</value></data>
+  <data name="CURRENCY_HELP" xml:space="preserve"><value>Use a three-letter ISO currency code.</value></data>
+  <data name="TIMEZONE_HELP" xml:space="preserve"><value>Use a valid .NET time zone ID, such as UTC or Europe/London.</value></data>
+  <data name="SECURITY_PROFILE" xml:space="preserve"><value>Security and administrator profile</value></data>
+  <data name="IDENTITY_HELP" xml:space="preserve"><value>Identity account details and access controls.</value></data>
+  <data name="CHANGE_PASSWORD" xml:space="preserve"><value>Change password</value></data>
+  <data name="ADMIN_ONLY" xml:space="preserve"><value>Settings access is restricted to accounts in the Admin role.</value></data>
+  <data name="SAVED_PERMANENTLY" xml:space="preserve"><value>Settings are saved permanently in the library database.</value></data>
+  <data name="SAVE_CHANGES" xml:space="preserve"><value>Save changes</value></data>
+  <data name="LIBRARY_SETTINGS_SAVED" xml:space="preserve"><value>Library settings saved.</value></data>
+  <data name="LANGUAGE_LABEL" xml:space="preserve"><value>Default language</value></data>
+  <data name="LANGUAGE_ENGLISH" xml:space="preserve"><value>English</value></data>
+  <data name="LANGUAGE_KHMER" xml:space="preserve"><value>Khmer (ភាសាខ្មែរ)</value></data>
+  <data name="ROLE_ADMIN" xml:space="preserve"><value>Administrator</value></data>
+  <data name="ROLE_LIBRARIAN" xml:space="preserve"><value>Librarian</value></data>
+  <data name="ROLE_STAFF" xml:space="preserve"><value>Staff</value></data>
+  <data name="CLOSE" xml:space="preserve"><value>Close</value></data>
+  <data name="BOOK_COVER" xml:space="preserve"><value>Cover of {0}</value></data>
+  <data name="PAGE_NAVIGATION" xml:space="preserve"><value>Page navigation</value></data>
+  <data name="FULL_NAME" xml:space="preserve"><value>Full name</value></data>
+  <data name="PHONE_NUMBER" xml:space="preserve"><value>Phone number</value></data>
+  <data name="BORROWING_LIMIT" xml:space="preserve"><value>Borrowing limit</value></data>
+  <data name="ADDRESS" xml:space="preserve"><value>Address</value></data>
+  <data name="READYFORPICKUP" xml:space="preserve"><value>Ready for pickup</value></data>
+  <data name="WAITING" xml:space="preserve"><value>Waiting</value></data>
+  <data name="CANCELLED" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="LIBRARY_NAME" xml:space="preserve"><value>Library name</value></data>
+  <data name="LIBRARY_ADDRESS" xml:space="preserve"><value>Library address</value></data>
+  <data name="CONTACT_PHONE" xml:space="preserve"><value>Phone number</value></data>
+  <data name="CONTACT_EMAIL" xml:space="preserve"><value>Contact email</value></data>
+  <data name="WEBSITE" xml:space="preserve"><value>Website</value></data>
+  <data name="OPENING_HOURS" xml:space="preserve"><value>Opening hours</value></data>
+  <data name="MAX_BOOKS_PER_MEMBER" xml:space="preserve"><value>Maximum books per member</value></data>
+  <data name="BORROWING_DURATION" xml:space="preserve"><value>Borrowing duration (days)</value></data>
+  <data name="FINE_PER_DAY" xml:space="preserve"><value>Fine per overdue day</value></data>
+  <data name="MAX_RENEWALS" xml:space="preserve"><value>Maximum renewal count</value></data>
+  <data name="OVERDUE_NOTIFICATION_ENABLED" xml:space="preserve"><value>Enable overdue notifications</value></data>
+  <data name="BORROWING_REMINDERS_ENABLED" xml:space="preserve"><value>Enable borrowing reminders</value></data>
+  <data name="REMINDER_DAYS" xml:space="preserve"><value>Reminder days before due date</value></data>
+  <data name="CURRENCY_CODE" xml:space="preserve"><value>Currency code</value></data>
+  <data name="DATE_FORMAT" xml:space="preserve"><value>Date format</value></data>
+  <data name="TIME_ZONE" xml:space="preserve"><value>Time zone</value></data>
+  <data name="CURRENT_PASSWORD" xml:space="preserve"><value>Current password</value></data>
+  <data name="NEW_PASSWORD" xml:space="preserve"><value>New password</value></data>
+  <data name="CONFIRM_PASSWORD" xml:space="preserve"><value>Confirm new password</value></data>
+  <data name="The {0} field is required." xml:space="preserve"><value>The {0} field is required.</value></data>
+  <data name="The field {0} must be a string with a maximum length of {1}." xml:space="preserve"><value>The field {0} must be a string with a maximum length of {1}.</value></data>
+  <data name="The field {0} must be a number between {1} and {2}." xml:space="preserve"><value>The field {0} must be a number between {1} and {2}.</value></data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve"><value>The field {0} must be between {1} and {2}.</value></data>
+  <data name="The {0} field is not a valid e-mail address." xml:space="preserve"><value>The {0} field is not a valid e-mail address.</value></data>
+  <data name="The {0} field is not a valid phone number." xml:space="preserve"><value>The {0} field is not a valid phone number.</value></data>
+  <data name="The {0} field is not a valid URL." xml:space="preserve"><value>The {0} field is not a valid URL.</value></data>
+  <data name="The field {0} must match the regular expression '{1}'." xml:space="preserve"><value>The field {0} must match the regular expression '{1}'.</value></data>
+  <data name="The field {0} must be a string or array type with a minimum length of '{1}'." xml:space="preserve"><value>The field {0} must be a string or array type with a minimum length of '{1}'.</value></data>
+  <data name="The field {0} must be a string with a minimum length of {1} and maximum length of {2}." xml:space="preserve"><value>The field {0} must be a string with a minimum length of {1} and maximum length of {2}.</value></data>
+  <data name="The {0} and {1} do not match." xml:space="preserve"><value>The {0} and {1} do not match.</value></data>
+  <data name="The password and confirmation do not match." xml:space="preserve"><value>The password and confirmation do not match.</value></data>
+  <data name="Select a category." xml:space="preserve"><value>Select a category.</value></data>
+  <data name="Select a member." xml:space="preserve"><value>Select a member.</value></data>
+  <data name="Select a book." xml:space="preserve"><value>Select a book.</value></data>
+  <data name="Select at least one available book copy." xml:space="preserve"><value>Select at least one available book copy.</value></data>
+  <data name="Enter a payment greater than zero." xml:space="preserve"><value>Enter a payment greater than zero.</value></data>
+  <data name="Enter a valid .NET date format string." xml:space="preserve"><value>Enter a valid .NET date format string.</value></data>
+  <data name="Select a valid system time zone." xml:space="preserve"><value>Select a valid system time zone.</value></data>
+  <data name="Publication year" xml:space="preserve"><value>Publication year</value></data>
+  <data name="Cover image URL" xml:space="preserve"><value>Cover image URL</value></data>
+  <data name="Category name" xml:space="preserve"><value>Category name</value></data>
+  <data name="Full name" xml:space="preserve"><value>Full name</value></data>
+  <data name="Remember me" xml:space="preserve"><value>Remember me</value></data>
+  <data name="Member number" xml:space="preserve"><value>Member number</value></data>
+  <data name="Phone number" xml:space="preserve"><value>Phone number</value></data>
+  <data name="Borrowing limit" xml:space="preserve"><value>Borrowing limit</value></data>
+  <data name="Active member" xml:space="preserve"><value>Active member</value></data>
+  <data name="Available copies" xml:space="preserve"><value>Available copies</value></data>
+  <data name="Amount received" xml:space="preserve"><value>Amount received</value></data>
+  <data name="Receipt/reference" xml:space="preserve"><value>Receipt/reference</value></data>
+  <data name="Library name" xml:space="preserve"><value>Library name</value></data>
+  <data name="Library address" xml:space="preserve"><value>Library address</value></data>
+  <data name="Contact email" xml:space="preserve"><value>Contact email</value></data>
+  <data name="Opening hours" xml:space="preserve"><value>Opening hours</value></data>
+  <data name="Borrowing duration (days)" xml:space="preserve"><value>Borrowing duration (days)</value></data>
+  <data name="Maximum books per member" xml:space="preserve"><value>Maximum books per member</value></data>
+  <data name="Fine per overdue day" xml:space="preserve"><value>Fine per overdue day</value></data>
+  <data name="Maximum renewal count" xml:space="preserve"><value>Maximum renewal count</value></data>
+  <data name="Enable book renewal" xml:space="preserve"><value>Enable book renewal</value></data>
+  <data name="Enable book reservation" xml:space="preserve"><value>Enable book reservation</value></data>
+  <data name="Enable overdue notifications" xml:space="preserve"><value>Enable overdue notifications</value></data>
+  <data name="Enable borrowing reminders" xml:space="preserve"><value>Enable borrowing reminders</value></data>
+  <data name="Reminder days before due date" xml:space="preserve"><value>Reminder days before due date</value></data>
+  <data name="Default language" xml:space="preserve"><value>Default language</value></data>
+  <data name="Currency code" xml:space="preserve"><value>Currency code</value></data>
+  <data name="Date format" xml:space="preserve"><value>Date format</value></data>
+  <data name="Time zone" xml:space="preserve"><value>Time zone</value></data>
+  <data name="Display name" xml:space="preserve"><value>Display name</value></data>
+  <data name="Library role" xml:space="preserve"><value>Library role</value></data>
+  <data name="Current password" xml:space="preserve"><value>Current password</value></data>
+  <data name="New password" xml:space="preserve"><value>New password</value></data>
+  <data name="Confirm new password" xml:space="preserve"><value>Confirm new password</value></data>
+  <data name="Confirm password" xml:space="preserve"><value>Confirm password</value></data>
+  <data name="Admin" xml:space="preserve"><value>Administrator</value></data>
+  <data name="Librarian" xml:space="preserve"><value>Librarian</value></data>
+  <data name="Staff" xml:space="preserve"><value>Staff</value></data>
+  <data name="SELECT_MEMBER" xml:space="preserve"><value>Select a member</value></data>
+  <data name="SELECT_BOOK" xml:space="preserve"><value>Select a book</value></data>
+  <data name="BORROWING_CREATE_HELP" xml:space="preserve"><value>Choose an active member and one or more available copies.</value></data>
+  <data name="AVAILABLE_COPY_HELP" xml:space="preserve"><value>Only copies currently marked available are listed. Select multiple with Ctrl or Command.</value></data>
+  <data name="BACK_TO_BORROWINGS" xml:space="preserve"><value>Back to borrowings</value></data>
+  <data name="CANCEL" xml:space="preserve"><value>Cancel</value></data>
+  <data name="RECORD_CHECKOUT" xml:space="preserve"><value>Record checkout</value></data>
+  <data name="CHECKOUT_NUMBER" xml:space="preserve"><value>Checkout #{0}</value></data>
+  <data name="BORROWING_MEMBER_DUE" xml:space="preserve"><value>Member {0} · {1} · Due {2}</value></data>
+  <data name="CHECKED_OUT_COPIES" xml:space="preserve"><value>Checked-out copies</value></data>
+  <data name="RETURN_FINE_HELP" xml:space="preserve"><value>Return selected copies. Overdue fines are assessed automatically by the borrowing service.</value></data>
+  <data name="COPY_CODE" xml:space="preserve"><value>Copy code</value></data>
+  <data name="RETURN_DATE" xml:space="preserve"><value>Return date</value></data>
+  <data name="FINE" xml:space="preserve"><value>Fine</value></data>
+  <data name="SELECT_FOR_RETURN" xml:space="preserve"><value>Select {0} for return</value></data>
+  <data name="NOT_RETURNED" xml:space="preserve"><value>Not returned</value></data>
+  <data name="PAID_AMOUNT" xml:space="preserve"><value>{0} paid</value></data>
+  <data name="RETURN_SELECTED" xml:space="preserve"><value>Return selected</value></data>
+  <data name="SETTINGS_CATEGORIES" xml:space="preserve"><value>Settings categories</value></data>
+  <data name="PUBLIC_LIBRARY_LABEL" xml:space="preserve"><value>Library name</value></data>
+  <data name="CURRENT_PASSWORD_LABEL" xml:space="preserve"><value>Current password</value></data>
+  <data name="PASSWORD_REQUIREMENTS" xml:space="preserve"><value>Use at least 12 characters with uppercase, lowercase, a digit, and a symbol.</value></data>
+  <data name="ROLE_OVERVIEW" xml:space="preserve"><value>Role overview</value></data>
+  <data name="ROLE_ASSIGNMENT_HELP" xml:space="preserve"><value>Role assignments are managed on each staff account. Built-in roles are protected from accidental deletion.</value></data>
+  <data name="MANAGE_USERS" xml:space="preserve"><value>Manage users</value></data>
+  <data name="ROLE_PURPOSE" xml:space="preserve"><value>Purpose</value></data>
+  <data name="ACCOUNTS" xml:space="preserve"><value>Accounts</value></data>
+  <data name="ROLE_ADMIN_PURPOSE" xml:space="preserve"><value>Full system administration and account management.</value></data>
+  <data name="ROLE_LIBRARIAN_PURPOSE" xml:space="preserve"><value>Manage catalog, members, circulation, fines, and reports.</value></data>
+  <data name="ROLE_STAFF_PURPOSE" xml:space="preserve"><value>Operate the catalog and circulation workflows.</value></data>
+  <data name="AUTHORIZATION" xml:space="preserve"><value>AUTHORIZATION</value></data>
+  <data name="TITLE" xml:space="preserve"><value>Title</value></data>
+  <data name="SELECT_CATEGORY" xml:space="preserve"><value>Select a category</value></data>
+  <data name="SELECT_MULTIPLE_AUTHORS" xml:space="preserve"><value>Use Ctrl or Command to select more than one author.</value></data>
+  <data name="PUBLICATION_YEAR" xml:space="preserve"><value>Publication year</value></data>
+  <data name="COVER_IMAGE_URL" xml:space="preserve"><value>Cover image URL</value></data>
+  <data name="BOOK_COVER_IMAGE" xml:space="preserve"><value>Book Cover Image</value></data>
+  <data name="BOOK_COVER_IMAGE_HELP" xml:space="preserve"><value>Choose a JPG, JPEG, PNG, or WEBP image. Maximum file size: 5 MB.</value></data>
+  <data name="BOOK_COVER_PREVIEW_PLACEHOLDER" xml:space="preserve"><value>Image preview appears here.</value></data>
+  <data name="REMOVE_BOOK_COVER" xml:space="preserve"><value>Remove current cover image</value></data>
+  <data name="BOOK_COVER_INVALID_TYPE" xml:space="preserve"><value>Choose a JPG, JPEG, PNG, or WEBP image.</value></data>
+  <data name="BOOK_COVER_TOO_LARGE" xml:space="preserve"><value>The cover image must be no larger than 5 MB.</value></data>
+  <data name="BOOK_COVER_UPLOAD_FAILED" xml:space="preserve"><value>The cover image could not be saved. Check server storage permissions and try again.</value></data>
+  <data name="AVAILABLE_COPIES_LABEL" xml:space="preserve"><value>Available copies</value></data>
+  <data name="DISPLAY_NAME" xml:space="preserve"><value>Display name</value></data>
+  <data name="BORROWING_DETAILS" xml:space="preserve"><value>Borrowing details</value></data>
+  <data name="RESERVE_TITLE_HELP" xml:space="preserve"><value>Reserve a title for an active library member.</value></data>
+  <data name="CREATE_RESERVATION" xml:space="preserve"><value>Create reservation</value></data>
+  <data name="BACK_TO_RESERVATIONS" xml:space="preserve"><value>Back to reservations</value></data>
+  <data name="HOME" xml:space="preserve"><value>Home</value></data>
+  <data name="ABOUT" xml:space="preserve"><value>About</value></data>
+  <data name="BROWSE_BOOKS" xml:space="preserve"><value>Browse books</value></data>
+  <data name="CONTACT" xml:space="preserve"><value>Contact</value></data>
+  <data name="MEMBER_LOGIN" xml:space="preserve"><value>Member log in</value></data>
+  <data name="JOIN" xml:space="preserve"><value>Sign Up</value></data>
+  <data name="TOGGLE_NAVIGATION" xml:space="preserve"><value>Toggle navigation</value></data>
+  <data name="PUBLIC_FOOTER_ABOUT" xml:space="preserve"><value>A welcoming place to explore ideas, find inspiration, and enjoy the enduring pleasure of a good book.</value></data>
+  <data name="EXPLORE" xml:space="preserve"><value>Explore</value></data>
+  <data name="ABOUT_LIBRARY" xml:space="preserve"><value>About the library</value></data>
+  <data name="BECOME_MEMBER" xml:space="preserve"><value>Become a member</value></data>
+  <data name="GET_IN_TOUCH" xml:space="preserve"><value>Get in touch</value></data>
+  <data name="CONTACT_HELP" xml:space="preserve"><value>Visit the library desk for help with the collection, memberships, and research.</value></data>
+  <data name="TEAM_HELP" xml:space="preserve"><value>Our team is happy to help</value></data>
+  <data name="MEMBER_SIGN_IN" xml:space="preserve"><value>Member sign in</value></data>
+  <data name="ALL_RIGHTS_RESERVED" xml:space="preserve"><value>All rights reserved.</value></data>
+  <data name="PRIVACY" xml:space="preserve"><value>Privacy</value></data>
+  <data name="MEMBER_SPACE" xml:space="preserve"><value>Member space</value></data>
+  <data name="MEMBER_NAVIGATION" xml:space="preserve"><value>Member navigation</value></data>
+  <data name="MEMBER_OVERVIEW" xml:space="preserve"><value>Overview</value></data>
+  <data name="BORROWING_HISTORY" xml:space="preserve"><value>Borrowing history</value></data>
+  <data name="EXPLORE_COLLECTION" xml:space="preserve"><value>Explore the collection</value></data>
+  <data name="YOUR_KNOWLEDGE" xml:space="preserve"><value>YOUR KNOWLEDGE. YOUR COMMUNITY.</value></data>
+  <data name="WELCOME_BACK" xml:space="preserve"><value>Welcome Back to Your Library</value></data>
+  <data name="SECURE_WORKSPACE" xml:space="preserve"><value>Secure access to your library workspace.</value></data>
+  <data name="PLACE_FOR_STORIES" xml:space="preserve"><value>A place for every story</value></data>
+  <data name="SMART_LIBRARY_SYSTEM" xml:space="preserve"><value>Smart Library Management System</value></data>
+  <data name="STAFF_ACCESS" xml:space="preserve"><value>STAFF ACCESS</value></data>
+  <data name="SIGN_IN_WORKSPACE" xml:space="preserve"><value>Sign in to your workspace</value></data>
+  <data name="ENTER_CREDENTIALS" xml:space="preserve"><value>Enter your staff credentials to continue.</value></data>
+  <data name="SHOW_PASSWORD" xml:space="preserve"><value>Show password</value></data>
+  <data name="SIGNING_IN" xml:space="preserve"><value>Signing in...</value></data>
+  <data name="SIGN_IN" xml:space="preserve"><value>Sign In</value></data>
+  <data name="ADMIN_PROVISIONING" xml:space="preserve"><value>Accounts are provisioned by a library administrator.</value></data>
+  <data name="WORKSPACE_PROTECTED" xml:space="preserve"><value>Your workspace is protected</value></data>
+  <data name="Access denied" xml:space="preserve"><value>Access denied</value></data>
+  <data name="EMAIL_LABEL" xml:space="preserve"><value>Email address</value></data>
+  <data name="PASSWORD" xml:space="preserve"><value>Password</value></data>
+  <data name="RETURN_TO_CATALOG" xml:space="preserve"><value>Back to catalog</value></data>
+  <data name="READY_FOR_PICKUP" xml:space="preserve"><value>Ready for pickup</value></data>
+  <data name="TOGGLE_PASSWORD" xml:space="preserve"><value>Show or hide password</value></data>
+  <data name="BACK_TO_BOOKS" xml:space="preserve"><value>Back to books</value></data>
+  <data name="CREATE_BOOK" xml:space="preserve"><value>Create book</value></data>
+  <data name="ADD_BOOK_HELP" xml:space="preserve"><value>Add a catalog record and connect it with its category and authors.</value></data>
+  <data name="EDIT_BOOK" xml:space="preserve"><value>Edit book</value></data>
+  <data name="BACK_TO_DETAILS" xml:space="preserve"><value>Back to details</value></data>
+  <data name="BOOK_EDIT_HELP" xml:space="preserve"><value>Update catalog information and author assignments.</value></data>
+  <data name="BOOK_DETAILS" xml:space="preserve"><value>Book details</value></data>
+  <data name="NOT_ASSIGNED" xml:space="preserve"><value>Not assigned</value></data>
+  <data name="NO_DESCRIPTION" xml:space="preserve"><value>No description has been added.</value></data>
+  <data name="ITEMS_IN_RECORD" xml:space="preserve"><value>{0} item(s) in this catalog record.</value></data>
+  <data name="NO_COPIES_YET" xml:space="preserve"><value>No copies yet.</value></data>
+  <data name="WITHDRAW_COPY" xml:space="preserve"><value>Withdraw copy</value></data>
+  <data name="ADD_COPY" xml:space="preserve"><value>Add a copy</value></data>
+  <data name="REMOVE_CATALOG_RECORD" xml:space="preserve"><value>REMOVE CATALOG RECORD</value></data>
+  <data name="DELETE_BOOK_QUESTION" xml:space="preserve"><value>Delete “{0}”?</value></data>
+  <data name="BOOK_DELETE_INFO" xml:space="preserve"><value>This action is only allowed when the book has no physical copies or reservation history. Borrowing and financial history are never removed automatically.</value></data>
+  <data name="DELETE_BOOK" xml:space="preserve"><value>Delete book</value></data>
+  <data name="RESERVED" xml:space="preserve"><value>Reserved</value></data>
+  <data name="WITHDRAWN" xml:space="preserve"><value>Withdrawn</value></data>
+  <data name="FULFILLED" xml:space="preserve"><value>Fulfilled</value></data>
+  <data name="EXPIRED" xml:space="preserve"><value>Expired</value></data>
+  <data name="DELETE" xml:space="preserve"><value>Delete</value></data>
+  <data name="CATALOG_COLLECTION" xml:space="preserve"><value>LIBRARY COLLECTION</value></data>
+  <data name="FIND_NEXT_READ" xml:space="preserve"><value>Find your next read</value></data>
+  <data name="PUBLIC_CATALOG_INTRO" xml:space="preserve"><value>Search books by title, author, ISBN, or category.</value></data>
+  <data name="CATALOG_SEARCH_LABEL" xml:space="preserve"><value>Search the collection</value></data>
+  <data name="CATALOG_SEARCH_PLACEHOLDER" xml:space="preserve"><value>Title, author, ISBN, or category</value></data>
+  <data name="FILTER_BY_CATEGORY" xml:space="preserve"><value>Filter by category</value></data>
+  <data name="MATCHING_SEARCH" xml:space="preserve"><value> matching “{0}”</value></data>
+  <data name="AUTHOR_DETAILS_NOT_LISTED" xml:space="preserve"><value>Author details not listed</value></data>
+  <data name="COPIES_AVAILABLE_OF" xml:space="preserve"><value>{0} / {1} available</value></data>
+  <data name="BACK_TO_COLLECTION" xml:space="preserve"><value>Back to the collection</value></data>
+  <data name="PUBLISHED" xml:space="preserve"><value>Published</value></data>
+  <data name="AVAILABILITY" xml:space="preserve"><value>Availability</value></data>
+  <data name="COPIES_AVAILABLE" xml:space="preserve"><value>{0} of {1} copies available</value></data>
+  <data name="RESERVE_THIS_TITLE" xml:space="preserve"><value>Reserve this title</value></data>
+  <data name="JOIN_AS_MEMBER_PROMPT" xml:space="preserve"><value>or</value></data>
+  <data name="JOIN_AS_MEMBER" xml:space="preserve"><value>join as a member</value></data>
+  <data name="TO_PLACE_RESERVATION" xml:space="preserve"><value>to place a reservation.</value></data>
+  <data name="MY_LIBRARY" xml:space="preserve"><value>My library</value></data>
+  <data name="MEMBER_ACCOUNT" xml:space="preserve"><value>MEMBER ACCOUNT</value></data>
+  <data name="MEMBER_WELCOME" xml:space="preserve"><value>Welcome, {0}</value></data>
+  <data name="MEMBER_WELCOME_HELP" xml:space="preserve"><value>Your reading life, reservations, and due dates in one place.</value></data>
+  <data name="EXPLORE_BOOKS" xml:space="preserve"><value>Explore books</value></data>
+  <data name="ACCOUNT_SUMMARY" xml:space="preserve"><value>Account summary</value></data>
+  <data name="ACTIVE_BORROWINGS" xml:space="preserve"><value>Active borrowings</value></data>
+  <data name="ACTIVE_RESERVATIONS" xml:space="preserve"><value>Active reservations</value></data>
+  <data name="KEEP_READING" xml:space="preserve"><value>KEEP ON READING</value></data>
+  <data name="RECENT_BORROWINGS" xml:space="preserve"><value>Recent borrowings</value></data>
+  <data name="FULL_HISTORY" xml:space="preserve"><value>Full history</value></data>
+  <data name="BORROWING_HISTORY_HERE" xml:space="preserve"><value>Your borrowing history will appear here.</value></data>
+  <data name="BROWSE_COLLECTION" xml:space="preserve"><value>Browse the collection</value></data>
+  <data name="YOUR_PLACE_IN_LINE" xml:space="preserve"><value>YOUR PLACE IN LINE</value></data>
+  <data name="FIND_A_BOOK" xml:space="preserve"><value>Find a book</value></data>
+  <data name="NO_RESERVATIONS_YET" xml:space="preserve"><value>You have no reservations yet.</value></data>
+  <data name="ACCOUNT_BALANCE" xml:space="preserve"><value>ACCOUNT BALANCE</value></data>
+  <data name="FINE_HISTORY" xml:space="preserve"><value>Fine history</value></data>
+  <data name="AMOUNT_DUE" xml:space="preserve"><value>{0} due</value></data>
+  <data name="NO_FINES_ON_ACCOUNT" xml:space="preserve"><value>No fines on your account.</value></data>
+  <data name="ISSUED" xml:space="preserve"><value>Issued</value></data>
+  <data name="BALANCE" xml:space="preserve"><value>Balance</value></data>
+  <data name="YOUR_READING_JOURNEY" xml:space="preserve"><value>YOUR READING JOURNEY</value></data>
+  <data name="BORROWING_HISTORY_FOR" xml:space="preserve"><value>Every borrowing recorded for {0}.</value></data>
+  <data name="MY_OVERVIEW" xml:space="preserve"><value>My overview</value></data>
+  <data name="NO_BORROWING_HISTORY" xml:space="preserve"><value>No borrowing history yet.</value></data>
+  <data name="COPY" xml:space="preserve"><value>Copy</value></data>
+  <data name="RETURNED" xml:space="preserve"><value>Returned</value></data>
+  <data name="ACCOUNT_SECURITY" xml:space="preserve"><value>ACCOUNT SECURITY</value></data>
+  <data name="CHANGE_PASSWORD_HELP" xml:space="preserve"><value>Choose a new password for your library account.</value></data>
+  <data name="UPDATE_PASSWORD" xml:space="preserve"><value>Update password</value></data>
+  <data name="MEMBER_ACCESS" xml:space="preserve"><value>MEMBER ACCESS</value></data>
+  <data name="WELCOME_BACK_SHORT" xml:space="preserve"><value>Welcome back</value></data>
+  <data name="MEMBER_LOGIN_HELP" xml:space="preserve"><value>Sign in to manage your reservations and keep up with your reading.</value></data>
+  <data name="CREATE_MEMBER_ACCOUNT" xml:space="preserve"><value>Create a member account</value></data>
+  <data name="NEW_TO_LIBRARY" xml:space="preserve"><value>New to the library?</value></data>
+  <data name="ALREADY_MEMBER" xml:space="preserve"><value>Already a member?</value></data>
+  <data name="YOUR_LIBRARY_YOUR_WAY" xml:space="preserve"><value>YOUR LIBRARY, YOUR WAY</value></data>
+  <data name="JOIN_LIBRARY" xml:space="preserve"><value>Join the library</value></data>
+  <data name="REGISTER_ACCOUNT_HELP" xml:space="preserve"><value>Create a member account to reserve books and follow your borrowing history.</value></data>
+  <data name="PASSWORD_HINT" xml:space="preserve"><value>Use at least 12 characters with uppercase, lowercase, a number, and a symbol.</value></data>
+  <data name="CREATING_ACCOUNT" xml:space="preserve"><value>Creating account...</value></data>
+  <data name="FINE_AND_PAYMENTS" xml:space="preserve"><value>Fines &amp; payments</value></data>
+  <data name="FINE_INTRO" xml:space="preserve"><value>Review assessed overdue fines and remaining balances.</value></data>
+  <data name="ALL_FINES" xml:space="preserve"><value>All fines</value></data>
+  <data name="OUTSTANDING_ONLY" xml:space="preserve"><value>Outstanding only</value></data>
+  <data name="NO_FINES_MATCH" xml:space="preserve"><value>No fines match this view.</value></data>
+  <data name="BOOK_COPY" xml:space="preserve"><value>Book / copy</value></data>
+  <data name="ASSESSED" xml:space="preserve"><value>Assessed</value></data>
+  <data name="PAID" xml:space="preserve"><value>Paid</value></data>
+  <data name="PAYMENT_STATUS" xml:space="preserve"><value>Payment status</value></data>
+  <data name="PARTIALLY_PAID" xml:space="preserve"><value>Partially paid</value></data>
+  <data name="UNPAID" xml:space="preserve"><value>Unpaid</value></data>
+  <data name="FINE_RECORD_COUNT" xml:space="preserve"><value>{0} fine records</value></data>
+  <data name="INSIGHTS" xml:space="preserve"><value>INSIGHTS</value></data>
+  <data name="LIBRARY_REPORTS" xml:space="preserve"><value>Library reports</value></data>
+  <data name="REPORTS_INTRO" xml:space="preserve"><value>Current operational indicators and detailed report views.</value></data>
+  <data name="CATALOG_TITLES" xml:space="preserve"><value>Catalog titles</value></data>
+  <data name="OVERDUE_ITEMS" xml:space="preserve"><value>Overdue items</value></data>
+  <data name="REPORT_LIBRARY" xml:space="preserve"><value>Report library</value></data>
+  <data name="LIVE_REPORT_HELP" xml:space="preserve"><value>Open a live, paginated report view.</value></data>
+  <data name="POPULAR_BOOKS" xml:space="preserve"><value>Popular books</value></data>
+  <data name="MOST_BORROWED_TITLES" xml:space="preserve"><value>Most borrowed titles</value></data>
+  <data name="BORROWINGS_RANKED" xml:space="preserve"><value>Ranked by recorded borrowing details.</value></data>
+  <data name="NO_CHECKOUT_DATA" xml:space="preserve"><value>No checkout data is available yet.</value></data>
+  <data name="CHECKOUTS" xml:space="preserve"><value>Checkouts</value></data>
+  <data name="FULL_REPORT" xml:space="preserve"><value>Full report</value></data>
+  <data name="SINGULAR_TITLE" xml:space="preserve"><value>title</value></data>
+  <data name="PLURAL_TITLES" xml:space="preserve"><value>titles</value></data>
+  <data name="NO_PUBLIC_TITLES" xml:space="preserve"><value>No titles found</value></data>
+  <data name="TRY_ANOTHER_SEARCH" xml:space="preserve"><value>Try a different search term or choose another category.</value></data>
+  <data name="CLEAR_SEARCH" xml:space="preserve"><value>Clear search</value></data>
+  <data name="CATALOG_PAGES" xml:space="preserve"><value>Catalog pages</value></data>
+  <data name="AVAILABLE_BOOKS" xml:space="preserve"><value>Available books</value></data>
+  <data name="RETURNS" xml:space="preserve"><value>Returns</value></data>
+  <data name="PAYMENTS" xml:space="preserve"><value>Payments</value></data>
+  <data name="ACTIVE_MEMBERS" xml:space="preserve"><value>Active members</value></data>
+  <data name="REPORTS" xml:space="preserve"><value>Reports</value></data>
+  <data name="RETURN_TO_LOGIN" xml:space="preserve"><value>Sign in</value></data>
+  <data name="HOME_TITLE" xml:space="preserve"><value>Discover your next favorite book</value></data>
+  <data name="HOME_HERO_KICKER" xml:space="preserve"><value>YOUR NEXT CHAPTER STARTS HERE</value></data>
+  <data name="HOME_HEADLINE_START" xml:space="preserve"><value>Discover Your Next</value></data>
+  <data name="HOME_HEADLINE_END" xml:space="preserve"><value>Favorite Book</value></data>
+  <data name="HOME_HERO_COPY" xml:space="preserve"><value>Explore our collection, discover new knowledge, and find the perfect book for your next journey.</value></data>
+  <data name="CURIOSITY" xml:space="preserve"><value>A little curiosity goes a long way.</value></data>
+  <data name="CURIOSITY_HELP" xml:space="preserve"><value>Find a story, a new skill, or a fresh perspective.</value></data>
+  <data name="STORIES_WORTH_READING" xml:space="preserve"><value>Stories worth<br />staying up for</value></data>
+  <data name="MAKE_ROOM_FOR_WONDER" xml:space="preserve"><value>Make room<br />for wonder</value></data>
+  <data name="WORLD_OF_IDEAS" xml:space="preserve"><value>A WORLD OF IDEAS</value></data>
+  <data name="EXPLORE_BY_CATEGORY" xml:space="preserve"><value>Explore by category</value></data>
+  <data name="FOLLOW_INTERESTS" xml:space="preserve"><value>Follow your interests or take a chance on something new.</value></data>
+  <data name="FEATURED_SHELF" xml:space="preserve"><value>See the featured shelf</value></data>
+  <data name="CATEGORY_BOOK_COUNT" xml:space="preserve"><value>{0} titles in the collection</value></data>
+  <data name="CATEGORIES_ORGANIZING" xml:space="preserve"><value>Our categories are being organized. Please check back soon.</value></data>
+  <data name="HANDPICKED_FOR_YOU" xml:space="preserve"><value>HANDPICKED FOR YOU</value></data>
+  <data name="GOOD_PLACES_TO_START" xml:space="preserve"><value>A few good places to start</value></data>
+  <data name="TITLES_ON_SHELVES" xml:space="preserve"><value>Take a look at some of the titles on our shelves.</value></data>
+  <data name="BROWSE_ALL_BOOKS" xml:space="preserve"><value>Browse all books</value></data>
+  <data name="NO_COVER_IMAGE" xml:space="preserve"><value>No cover image available for {0}</value></data>
+  <data name="NEW_TITLES_SOON" xml:space="preserve"><value>New titles are on their way. Visit again to see what’s on our shelves.</value></data>
+  <data name="MORE_THAN_BOOKSHELF" xml:space="preserve"><value>MORE THAN A BOOKSHELF</value></data>
+  <data name="SPACE_BIG_IDEAS" xml:space="preserve"><value>A little space for big ideas.</value></data>
+  <data name="ABOUT_LIBRARY_TEXT" xml:space="preserve"><value>{0} brings stories, knowledge, and discovery together in one welcoming place. Whether you’re following a familiar interest or exploring a completely new one, there’s always something here to spark your curiosity.</value></data>
+  <data name="FIND_NEXT_CHAPTER" xml:space="preserve"><value>Find your next chapter</value></data>
+  <data name="ACCESS_DENIED_HELP" xml:space="preserve"><value>Your account does not have permission to view this page.</value></data>
+  <data name="RETURN_TO_DASHBOARD" xml:space="preserve"><value>Return to dashboard</value></data>
+  <data name="FINE_DETAILS" xml:space="preserve"><value>Fine details</value></data>
+  <data name="BACK_TO_FINES" xml:space="preserve"><value>Back to fines</value></data>
+  <data name="FINE_NUMBER" xml:space="preserve"><value>Fine #{0}</value></data>
+  <data name="RECORD_PAYMENT" xml:space="preserve"><value>Record payment</value></data>
+  <data name="PAID_IN_FULL" xml:space="preserve"><value>Paid in full</value></data>
+  <data name="FINE_AMOUNT" xml:space="preserve"><value>Fine amount</value></data>
+  <data name="PAYMENT_HISTORY" xml:space="preserve"><value>Payment history</value></data>
+  <data name="RECEIPTS_IMMUTABLE" xml:space="preserve"><value>Each receipt is immutable and retained for audit history.</value></data>
+  <data name="NO_PAYMENTS_RECORDED" xml:space="preserve"><value>No payments have been recorded.</value></data>
+  <data name="PAYMENT_DATE" xml:space="preserve"><value>Payment date</value></data>
+  <data name="AMOUNT" xml:space="preserve"><value>Amount</value></data>
+  <data name="REFERENCE" xml:space="preserve"><value>Reference</value></data>
+  <data name="RECORD_FINE_PAYMENT" xml:space="preserve"><value>Record fine payment</value></data>
+  <data name="BACK_TO_FINE" xml:space="preserve"><value>Back to fine</value></data>
+  <data name="PAYMENT_FOR" xml:space="preserve"><value>Payment for {0} · {1}.</value></data>
+  <data name="OUTSTANDING_BALANCE_INFO" xml:space="preserve"><value>Outstanding balance: {0}. Partial payments are supported; overpayments are rejected.</value></data>
+  <data name="MEMBER_PROFILE" xml:space="preserve"><value>Member profile</value></data>
+  <data name="BACK_TO_MEMBERS" xml:space="preserve"><value>Back to members</value></data>
+  <data name="MEMBER_JOINED" xml:space="preserve"><value>{0} · Joined {1}</value></data>
+  <data name="EDIT_MEMBER" xml:space="preserve"><value>Edit member</value></data>
+  <data name="ACTIVE_ITEMS_COUNT" xml:space="preserve"><value>{0} active item(s)</value></data>
+  <data name="ITEM_RECORD_COUNT" xml:space="preserve"><value>{0} item record(s).</value></data>
+  <data name="NO_BORROWING_RECORDS" xml:space="preserve"><value>No borrowing history.</value></data>
+  <data name="OUTSTANDING_BALANCE_CALC" xml:space="preserve"><value>Outstanding balance is calculated from assessed amounts and recorded payments.</value></data>
+  <data name="NO_FINES_ASSESSED" xml:space="preserve"><value>No fines have been assessed.</value></data>
+  <data name="DATE" xml:space="preserve"><value>Date</value></data>
+  <data name="EDIT_STAFF_ACCOUNT" xml:space="preserve"><value>Edit staff account</value></data>
+  <data name="BACK_TO_USERS" xml:space="preserve"><value>Back to users</value></data>
+  <data name="UPDATE_ACCOUNT_ROLE" xml:space="preserve"><value>Update account identity and role. Passwords are never displayed here.</value></data>
+  <data name="SAVE_ACCOUNT" xml:space="preserve"><value>Save account</value></data>
+  <data name="OUTSTANDING_FINES" xml:space="preserve"><value>Outstanding fines</value></data>
+  <data name="ALL_REPORTS" xml:space="preserve"><value>All reports</value></data>
+  <data name="AVAILABLE_BOOKS_REPORT" xml:space="preserve"><value>Available books report</value></data>
+  <data name="AVAILABLE_BOOKS_HELP" xml:space="preserve"><value>Titles with one or more copies available to check out.</value></data>
+  <data name="NO_AVAILABLE_COPIES" xml:space="preserve"><value>There are no copies currently marked available.</value></data>
+  <data name="FINE_REPORT" xml:space="preserve"><value>Fine report</value></data>
+  <data name="FINE_REPORT_HELP" xml:space="preserve"><value>Assessed fines, payments, and remaining balances.</value></data>
+  <data name="ALL" xml:space="preserve"><value>All</value></data>
+  <data name="OUTSTANDING" xml:space="preserve"><value>Outstanding</value></data>
+  <data name="NO_FINES_REPORT" xml:space="preserve"><value>No fine records match this report.</value></data>
+  <data name="TITLE_COPY" xml:space="preserve"><value>Title / copy</value></data>
+  <data name="MEMBER_REPORT" xml:space="preserve"><value>Member report</value></data>
+  <data name="MEMBER_REPORT_HELP" xml:space="preserve"><value>Membership status, active checkouts, and unpaid balances.</value></data>
+  <data name="NO_MEMBERS_AVAILABLE" xml:space="preserve"><value>No members are available.</value></data>
+  <data name="MEMBERSHIP_STATUS" xml:space="preserve"><value>Membership status</value></data>
+  <data name="FINE_BALANCE" xml:space="preserve"><value>Fine balance</value></data>
+  <data name="POPULAR_BOOKS_REPORT" xml:space="preserve"><value>Popular books report</value></data>
+  <data name="LIFETIME_CHECKOUTS" xml:space="preserve"><value>Lifetime checkout counts, highest first.</value></data>
+  <data name="NO_BORROWING_HISTORY_AVAILABLE" xml:space="preserve"><value>No borrowing history is available yet.</value></data>
+  <data name="RANK" xml:space="preserve"><value>Rank</value></data>
+  <data name="BORROWING_REPORT" xml:space="preserve"><value>Borrowing report</value></data>
+  <data name="BORROWING_BY_DATE" xml:space="preserve"><value>Checkout activity by borrowing date.</value></data>
+  <data name="FROM" xml:space="preserve"><value>From</value></data>
+  <data name="TO" xml:space="preserve"><value>To</value></data>
+  <data name="APPLY" xml:space="preserve"><value>Apply</value></data>
+  <data name="NO_BORROWINGS_IN_DATE" xml:space="preserve"><value>No borrowing records match this date range.</value></data>
+  <data name="OPEN" xml:space="preserve"><value>Open</value></data>
+  <data name="OVERDUE_REPORT" xml:space="preserve"><value>Overdue items report</value></data>
+  <data name="OVERDUE_REPORT_HELP" xml:space="preserve"><value>Copies not returned by their due date, ordered by oldest due date.</value></data>
+  <data name="NO_OVERDUE_ITEMS" xml:space="preserve"><value>No items are currently overdue.</value></data>
+  <data name="DAYS_OVERDUE" xml:space="preserve"><value>{0} days</value></data>
+  <data name="OVERDUE_COPY_COUNT" xml:space="preserve"><value>{0} overdue copies</value></data>
+  <data name="RETURNING_REPORT" xml:space="preserve"><value>Returning report</value></data>
+  <data name="RETURNS_BY_DATE" xml:space="preserve"><value>Completed returns by return date.</value></data>
+  <data name="NO_RETURNS_IN_DATE" xml:space="preserve"><value>No returns match this date range.</value></data>
+  <data name="PAYMENT_REPORT" xml:space="preserve"><value>Payment report</value></data>
+  <data name="FINE_PAYMENT_REPORT" xml:space="preserve"><value>Fine payment report</value></data>
+  <data name="PAYMENTS_BY_DATE" xml:space="preserve"><value>Receipts recorded within a selected date range.</value></data>
+  <data name="NO_PAYMENTS_IN_DATE" xml:space="preserve"><value>No payments match this date range.</value></data>
+  <data name="CATEGORY_FIELD_LABEL" xml:space="preserve"><value>Category</value></data>
+  <data name="AUTHORS_FIELD_LABEL" xml:space="preserve"><value>Authors</value></data>
+  <data name="MEMBER_FIELD_LABEL" xml:space="preserve"><value>Member</value></data>
+  <data name="TELEGRAM_SETTINGS" xml:space="preserve"><value>Telegram notifications</value></data>
+  <data name="TELEGRAM_SETTINGS_HELP" xml:space="preserve"><value>Connect a Telegram bot to receive library activity notifications.</value></data>
+  <data name="TELEGRAM_ENABLE" xml:space="preserve"><value>Enable Telegram notifications</value></data>
+  <data name="TELEGRAM_ENABLE_HELP" xml:space="preserve"><value>Turn off to stop automatic Telegram notifications.</value></data>
+  <data name="TELEGRAM_BOT_TOKEN" xml:space="preserve"><value>Bot token</value></data>
+  <data name="TELEGRAM_TOKEN_HELP" xml:space="preserve"><value>The token is encrypted at rest and never shown again. Leave blank to keep the saved token.</value></data>
+  <data name="TELEGRAM_TOKEN_MANAGED" xml:space="preserve"><value>Managed by server configuration</value></data>
+  <data name="TELEGRAM_TOKEN_CONFIGURED" xml:space="preserve"><value>Saved token (masked)</value></data>
+  <data name="TELEGRAM_TOKEN_NOT_SET" xml:space="preserve"><value>Enter your Telegram bot token</value></data>
+  <data name="TELEGRAM_CHAT_ID" xml:space="preserve"><value>Chat ID</value></data>
+  <data name="TELEGRAM_CHAT_ID_HELP" xml:space="preserve"><value>Enter a numeric chat ID or a channel username such as @mychannel.</value></data>
+  <data name="TELEGRAM_STATUS_DISABLED" xml:space="preserve"><value>Disabled</value></data>
+  <data name="TELEGRAM_STATUS_READY" xml:space="preserve"><value>Configured</value></data>
+  <data name="TELEGRAM_STATUS_INCOMPLETE" xml:space="preserve"><value>Configuration required</value></data>
+  <data name="TELEGRAM_SAVE_SETTINGS" xml:space="preserve"><value>Save Telegram settings</value></data>
+  <data name="TELEGRAM_TEST_CONNECTION" xml:space="preserve"><value>Test connection</value></data>
+  <data name="TELEGRAM_SEND_TEST_MESSAGE" xml:space="preserve"><value>Send test message</value></data>
+  <data name="TELEGRAM_SEND_DAILY_SUMMARY" xml:space="preserve"><value>Send daily summary</value></data>
+  <data name="TELEGRAM_SETTINGS_SAVED" xml:space="preserve"><value>Telegram settings saved.</value></data>
+  <data name="TELEGRAM_SETTINGS_INVALID" xml:space="preserve"><value>Telegram settings are invalid or incomplete.</value></data>
+  <data name="TELEGRAM_CONNECTION_OK" xml:space="preserve"><value>Telegram bot connection succeeded.</value></data>
+  <data name="TELEGRAM_CONNECTION_FAILED" xml:space="preserve"><value>Telegram connection failed. Check the saved token and network settings.</value></data>
+  <data name="TELEGRAM_TEST_MESSAGE_SENT" xml:space="preserve"><value>Telegram test message sent.</value></data>
+  <data name="TELEGRAM_TEST_MESSAGE_FAILED" xml:space="preserve"><value>Telegram test message could not be sent. Check the saved settings.</value></data>
+  <data name="TELEGRAM_CONNECTION_SETTINGS_ERROR" xml:space="preserve"><value>No usable bot token is available. Verify the saved or server-managed token; if it cannot be decrypted, enter it again and save.</value></data>
+  <data name="TELEGRAM_TEST_MESSAGE_SETTINGS_ERROR" xml:space="preserve"><value>No usable bot token or chat ID is available. Verify the values and save the settings; if the saved token cannot be decrypted, enter it again and save.</value></data>
+  <data name="TELEGRAM_NETWORK_ERROR" xml:space="preserve"><value>The application could not reach api.telegram.org over HTTPS. Check DNS, outbound firewall or proxy settings, then retry.</value></data>
+  <data name="TELEGRAM_API_ERROR" xml:space="preserve"><value>Telegram rejected the request: {0}</value></data>
+  <data name="TELEGRAM_RESPONSE_ERROR" xml:space="preserve"><value>api.telegram.org responded, but its response could not be read. Check the application logs and retry.</value></data>
+  <data name="TELEGRAM_DAILY_SUMMARY_QUEUED" xml:space="preserve"><value>Daily summary queued for delivery.</value></data>
+  <data name="TELEGRAM_DAILY_SUMMARY_ALREADY_QUEUED" xml:space="preserve"><value>Today's daily summary has already been queued.</value></data>
+  <data name="TELEGRAM_DAILY_SUMMARY_FAILED" xml:space="preserve"><value>Daily summary could not be queued. Check Telegram settings.</value></data>
+  <data name="TELEGRAM_TEST_MESSAGE" xml:space="preserve"><value>✅ This is a test message from your Library Management System.</value></data>
+  <data name="TELEGRAM_BORROWED_MESSAGE" xml:space="preserve"><value>📚 &lt;b&gt;Book Borrowed&lt;/b&gt;&#10;&lt;b&gt;Member:&lt;/b&gt; {0}&#10;&lt;b&gt;Book:&lt;/b&gt; {1}&#10;&lt;b&gt;Borrow Date:&lt;/b&gt; {2}&#10;&lt;b&gt;Due Date:&lt;/b&gt; {3}</value></data>
+  <data name="TELEGRAM_RETURNED_MESSAGE" xml:space="preserve"><value>✅ &lt;b&gt;Book Returned&lt;/b&gt;&#10;&lt;b&gt;Member:&lt;/b&gt; {0}&#10;&lt;b&gt;Book:&lt;/b&gt; {1}&#10;&lt;b&gt;Return Date:&lt;/b&gt; {2}&#10;&lt;b&gt;Borrow Status:&lt;/b&gt; {3}</value></data>
+  <data name="TELEGRAM_OVERDUE_MESSAGE" xml:space="preserve"><value>⚠️ &lt;b&gt;Book Overdue&lt;/b&gt;&#10;&lt;b&gt;Member:&lt;/b&gt; {0}&#10;&lt;b&gt;Book:&lt;/b&gt; {1}&#10;&lt;b&gt;Due Date:&lt;/b&gt; {2}&#10;&lt;b&gt;Overdue Days:&lt;/b&gt; {3}</value></data>
+  <data name="TELEGRAM_FINE_MESSAGE" xml:space="preserve"><value>💰 &lt;b&gt;Fine Created&lt;/b&gt;&#10;&lt;b&gt;Member:&lt;/b&gt; {0}&#10;&lt;b&gt;Book:&lt;/b&gt; {1}&#10;&lt;b&gt;Fine Amount:&lt;/b&gt; {2}&#10;&lt;b&gt;Fine Status:&lt;/b&gt; {3}</value></data>
+  <data name="TELEGRAM_MEMBER_REGISTERED_MESSAGE" xml:space="preserve"><value>👤 &lt;b&gt;New Member Registered&lt;/b&gt;&#10;&lt;b&gt;Member:&lt;/b&gt; {0}&#10;&lt;b&gt;Member ID:&lt;/b&gt; {1}&#10;&lt;b&gt;Registration Date:&lt;/b&gt; {2}</value></data>
+  <data name="TELEGRAM_RESERVATION_READY_MESSAGE" xml:space="preserve"><value>📖 &lt;b&gt;Reservation Ready for Pickup&lt;/b&gt;&#10;&lt;b&gt;Member:&lt;/b&gt; {0}&#10;&lt;b&gt;Book:&lt;/b&gt; {1}&#10;&lt;b&gt;Ready Date:&lt;/b&gt; {2}</value></data>
+  <data name="RESERVATION_APPROVAL_FAILED" xml:space="preserve"><value>Reservation approval failed. Check its current status and application logs before retrying.</value></data>
+  <data name="RESERVATION_REJECTION_FAILED" xml:space="preserve"><value>Reservation rejection failed. Check its current status and application logs before retrying.</value></data>
+  <data name="TELEGRAM_DAILY_SUMMARY_MESSAGE" xml:space="preserve"><value>📊 &lt;b&gt;Daily Summary — {0}&lt;/b&gt;&#10;&lt;b&gt;Books Borrowed:&lt;/b&gt; {1}&#10;&lt;b&gt;Books Returned:&lt;/b&gt; {2}&#10;&lt;b&gt;Overdue Books:&lt;/b&gt; {3}&#10;&lt;b&gt;New Members:&lt;/b&gt; {4}&#10;&lt;b&gt;Total Fines:&lt;/b&gt; {5}</value></data>
+  <data name="TELEGRAM_BORROW_STATUS_RETURNED" xml:space="preserve"><value>Returned</value></data>
+  <data name="TELEGRAM_BORROW_STATUS_ACTIVE" xml:space="preserve"><value>Other borrowed items remain active</value></data>
+  <data name="TELEGRAM_FINE_STATUS_PAID" xml:space="preserve"><value>Paid</value></data>
+  <data name="TELEGRAM_FINE_STATUS_PARTIAL" xml:space="preserve"><value>Partially paid</value></data>
+  <data name="TELEGRAM_FINE_STATUS_UNPAID" xml:space="preserve"><value>Unpaid</value></data>
+  <data name="LIBRARY_WORKSPACE" xml:space="preserve"><value>Library workspace</value></data>
+  <data name="LIBRARY_WORKSPACE_FOOTER" xml:space="preserve"><value>Library workspace</value></data>
+  <data name="ACCOUNT_MENU_FOR" xml:space="preserve"><value>Account menu for {0}</value></data>
+  <data name="BACK_TO_AUTHORS" xml:space="preserve"><value>Back to authors</value></data>
+  <data name="AUTHOR_PROFILE_HELP" xml:space="preserve"><value>Author profile and catalog associations.</value></data>
+  <data name="EDIT_AUTHOR" xml:space="preserve"><value>Edit author</value></data>
+  <data name="DELETE_AUTHOR" xml:space="preserve"><value>Delete author</value></data>
+  <data name="NO_BIOGRAPHY" xml:space="preserve"><value>No biography has been added.</value></data>
+  <data name="BOOKS_BY_AUTHOR" xml:space="preserve"><value>Books by this author</value></data>
+  <data name="AUTHOR_BOOK_COUNT" xml:space="preserve"><value>{0} title(s) associated with this profile.</value></data>
+  <data name="NO_BOOKS_FOR_AUTHOR" xml:space="preserve"><value>No books are linked to this author yet.</value></data>
+  <data name="CREATE_AUTHOR" xml:space="preserve"><value>Create author</value></data>
+  <data name="CREATE_AUTHOR_HELP" xml:space="preserve"><value>Create a profile that can be assigned to books.</value></data>
+  <data name="BACK_TO_AUTHOR" xml:space="preserve"><value>Back to author</value></data>
+  <data name="EDIT_AUTHOR_HELP" xml:space="preserve"><value>Update this contributor profile.</value></data>
+  <data name="DELETE_AUTHOR_CONFIRM" xml:space="preserve"><value>Delete “{0}”?</value></data>
+  <data name="REMOVE_AUTHOR_PROFILE" xml:space="preserve"><value>REMOVE AUTHOR PROFILE</value></data>
+  <data name="AUTHOR_DELETE_WARNING" xml:space="preserve"><value>An author assigned to any book cannot be deleted. Book and borrowing records will not be changed.</value></data>
+  <data name="BACK_TO_CATEGORIES" xml:space="preserve"><value>Back to categories</value></data>
+  <data name="CREATE_CATEGORY" xml:space="preserve"><value>Create category</value></data>
+  <data name="CREATE_CATEGORY_HELP" xml:space="preserve"><value>Create a reusable category for library titles.</value></data>
+  <data name="EDIT_CATEGORY" xml:space="preserve"><value>Edit category</value></data>
+  <data name="EDIT_CATEGORY_HELP" xml:space="preserve"><value>Update the category label and description.</value></data>
+  <data name="DELETE_CATEGORY" xml:space="preserve"><value>Delete category</value></data>
+  <data name="DELETE_CATEGORY_CONFIRM" xml:space="preserve"><value>Delete “{0}”?</value></data>
+  <data name="REMOVE_CATEGORY" xml:space="preserve"><value>REMOVE CATEGORY</value></data>
+  <data name="CATEGORY_DELETE_WARNING" xml:space="preserve"><value>A category currently assigned to any book cannot be deleted. Books and circulation history are never removed as a side effect.</value></data>
+  <data name="CREATE_MEMBER" xml:space="preserve"><value>Create member</value></data>
+  <data name="CREATE_MEMBER_HELP" xml:space="preserve"><value>Create a library member profile.</value></data>
+  <data name="EDIT_MEMBER_HELP" xml:space="preserve"><value>Update member details, borrowing limit, or active status.</value></data>
+  <data name="DELETE_MEMBER" xml:space="preserve"><value>Delete member</value></data>
+  <data name="DELETE_MEMBER_CONFIRM" xml:space="preserve"><value>Delete “{0}”?</value></data>
+  <data name="REMOVE_MEMBER_RECORD" xml:space="preserve"><value>REMOVE MEMBER RECORD</value></data>
+  <data name="MEMBER_DELETE_WARNING" xml:space="preserve"><value>Members with borrowing or reservation history cannot be deleted. Deactivate the member to preserve records and prevent new checkouts.</value></data>
+  <data name="RESERVATION_DETAILS" xml:space="preserve"><value>Reservation details</value></data>
+  <data name="RESERVATION_NUMBER" xml:space="preserve"><value>Reservation #{0}</value></data>
+  <data name="READY_COPY" xml:space="preserve"><value>Ready copy</value></data>
+  <data name="WAITING_FOR_COPY" xml:space="preserve"><value>Waiting for a copy</value></data>
+  <data name="NO_PICKUP_NOTIFICATION" xml:space="preserve"><value>No pickup notification yet.</value></data>
+  <data name="BOOK_INVENTORY" xml:space="preserve"><value>Book inventory</value></data>
+  <data name="TOTAL_COPIES" xml:space="preserve"><value>Total copies</value></data>
+  <data name="BORROWED_COPIES" xml:space="preserve"><value>Borrowed copies</value></data>
+  <data name="UNAVAILABLE_COPIES" xml:space="preserve"><value>Unavailable copies</value></data>
+  <data name="BOOK_HAS_NO_PHYSICAL_COPIES" xml:space="preserve"><value>This book has no physical copies recorded. An Admin can add copies from</value></data>
+  <data name="BOOK_MANAGEMENT" xml:space="preserve"><value>Book Management</value></data>
+  <data name="NO_COPY_AVAILABLE_FOR_APPROVAL" xml:space="preserve"><value>No copy is currently available for approval. Borrowed: {0}; reserved or otherwise unavailable: {1}.</value></data>
+  <data name="APPROVE_RESERVATION" xml:space="preserve"><value>Approve reservation</value></data>
+  <data name="REJECT_RESERVATION" xml:space="preserve"><value>Reject reservation</value></data>
+  <data name="REJECT_RESERVATION_CONFIRM" xml:space="preserve"><value>Reject this reservation? The member will be notified.</value></data>
+  <data name="CANCEL_RESERVATION" xml:space="preserve"><value>Cancel reservation</value></data>
+  <data name="CHART_UNAVAILABLE" xml:space="preserve"><value>Chart unavailable; the data is shown in this table instead.</value></data>
+  <data name="CHART_VALUE" xml:space="preserve"><value>Value</value></data>
+  <data name="AUTHOR_PROFILE" xml:space="preserve"><value>Author details</value></data>
+  <data name="BACK_TO_MEMBER" xml:space="preserve"><value>Back to member</value></data>
+  <data name="TITLES" xml:space="preserve"><value>Titles</value></data>
+  <data name="DIGITAL_LIBRARY" xml:space="preserve"><value>Digital Library</value></data>
+  <data name="DIGITAL_COLLECTION" xml:space="preserve"><value>READ ONLINE</value></data>
+  <data name="DIGITAL_LIBRARY_INTRO" xml:space="preserve"><value>Find library titles and read available PDF editions in your member account.</value></data>
+  <data name="DIGITAL_SEARCH_LABEL" xml:space="preserve"><value>Search digital library</value></data>
+  <data name="DIGITAL_SEARCH_PLACEHOLDER" xml:space="preserve"><value>Title, author, ISBN, or category</value></data>
+  <data name="DIGITAL_BOOK_COUNT" xml:space="preserve"><value>{0} book(s)</value></data>
+  <data name="NO_DIGITAL_BOOKS" xml:space="preserve"><value>No books match your search</value></data>
+  <data name="NO_DIGITAL_BOOKS_HELP" xml:space="preserve"><value>Try another title, author, ISBN, or category.</value></data>
+  <data name="DIGITAL_READ_TITLE" xml:space="preserve"><value>Read {0} online</value></data>
+  <data name="DIGITAL_EDITION_AVAILABLE" xml:space="preserve"><value>Digital edition available</value></data>
+  <data name="DIGITAL_PDF_FILE_MISSING" xml:space="preserve"><value>The PDF file is missing from secure storage. Upload a replacement to restore online reading.</value></data>
+  <data name="DIGITAL_PDF_ADMIN_ONLY" xml:space="preserve"><value>Only Admin users can upload, replace, or remove the digital PDF.</value></data>
+  <data name="DIGITAL_PDF_AVAILABLE" xml:space="preserve"><value>PDF available</value></data>
+  <data name="DIGITAL_PDF_UNAVAILABLE" xml:space="preserve"><value>No PDF</value></data>
+  <data name="DIGITAL_NOT_AVAILABLE" xml:space="preserve"><value>An online edition is not available for this title.</value></data>
+  <data name="DIGITAL_CONTINUE" xml:space="preserve"><value>Continue reading</value></data>
+  <data name="DIGITAL_LAST_READ" xml:space="preserve"><value>Last read {0}</value></data>
+  <data name="DIGITAL_RESUME_PAGE" xml:space="preserve"><value>Page {0}</value></data>
+  <data name="DIGITAL_READ_ONLINE" xml:space="preserve"><value>Read online</value></data>
+  <data name="DIGITAL_READING" xml:space="preserve"><value>DIGITAL READING</value></data>
+  <data name="CONTINUE_READING" xml:space="preserve"><value>Continue reading</value></data>
+  <data name="OPEN_DIGITAL_LIBRARY" xml:space="preserve"><value>Open Digital Library</value></data>
+  <data name="NO_DIGITAL_PROGRESS" xml:space="preserve"><value>Your recently read digital books will appear here.</value></data>
+  <data name="BROWSE_DIGITAL_BOOKS" xml:space="preserve"><value>Browse digital books</value></data>
+  <data name="DIGITAL_EDITION" xml:space="preserve"><value>Digital edition</value></data>
+  <data name="DIGITAL_BOOK_PDF_SECTION" xml:space="preserve"><value>Digital Book PDF (Upload PDF for Online Reading)</value></data>
+  <data name="DIGITAL_EDITION_HELP" xml:space="preserve"><value>Manage the private PDF edition linked to this book record.</value></data>
+  <data name="DIGITAL_PDF_FILENAME" xml:space="preserve"><value>Current PDF filename: {0}</value></data>
+  <data name="DIGITAL_PDF_REMOVE_CURRENT" xml:space="preserve"><value>Remove current PDF</value></data>
+  <data name="DIGITAL_PDF_STATUS_AVAILABLE" xml:space="preserve"><value>PDF available</value></data>
+  <data name="DIGITAL_PDF_STATUS_MISSING" xml:space="preserve"><value>No digital file</value></data>
+  <data name="DIGITAL_PDF_SIZE" xml:space="preserve"><value>File size: {0} MB</value></data>
+  <data name="DIGITAL_PDF_REPLACE" xml:space="preserve"><value>Replace PDF file</value></data>
+  <data name="DIGITAL_PDF_UPLOAD" xml:space="preserve"><value>Choose PDF file</value></data>
+  <data name="DIGITAL_PDF_UPLOAD_HELP" xml:space="preserve"><value>PDF only; maximum file size 50 MB. Files are stored outside the public web directory.</value></data>
+  <data name="DIGITAL_PDF_SAVE" xml:space="preserve"><value>Save digital edition</value></data>
+  <data name="DIGITAL_PDF_REMOVE" xml:space="preserve"><value>Remove digital edition</value></data>
+  <data name="DIGITAL_PDF_REMOVE_CONFIRM" xml:space="preserve"><value>Remove this PDF edition? The book and its circulation history will remain.</value></data>
+  <data name="DIGITAL_PDF_REQUIRED" xml:space="preserve"><value>Select a PDF file to upload.</value></data>
+  <data name="DIGITAL_PDF_TOO_LARGE" xml:space="preserve"><value>The PDF exceeds the 50 MB upload limit.</value></data>
+  <data name="DIGITAL_PDF_INVALID_TYPE" xml:space="preserve"><value>The file must be a valid PDF with a PDF MIME type and signature.</value></data>
+  <data name="DIGITAL_PDF_UPLOAD_FAILED" xml:space="preserve"><value>The PDF could not be saved. Check server storage permissions and try again.</value></data>
+  <data name="DIGITAL_PDF_SAVED" xml:space="preserve"><value>Digital edition saved.</value></data>
+  <data name="DIGITAL_PDF_REMOVED" xml:space="preserve"><value>Digital edition removed; the book record and history were preserved.</value></data>
+  <data name="BACK_TO_DIGITAL_LIBRARY" xml:space="preserve"><value>Back to Digital Library</value></data>
+  <data name="PDF_READER_CONTROLS" xml:space="preserve"><value>PDF reader controls</value></data>
+  <data name="PDF_PREVIOUS_PAGE" xml:space="preserve"><value>Previous page</value></data>
+  <data name="PDF_NEXT_PAGE" xml:space="preserve"><value>Next page</value></data>
+  <data name="PDF_PAGE" xml:space="preserve"><value>Page</value></data>
+  <data name="PDF_PAGE_NUMBER" xml:space="preserve"><value>PDF page number</value></data>
+  <data name="PDF_ZOOM_OUT" xml:space="preserve"><value>Zoom out</value></data>
+  <data name="PDF_ZOOM_IN" xml:space="preserve"><value>Zoom in</value></data>
+  <data name="PDF_FIT_WIDTH" xml:space="preserve"><value>Fit width</value></data>
+  <data name="PDF_FIT_PAGE" xml:space="preserve"><value>Fit page</value></data>
+  <data name="PDF_SEARCH_LABEL" xml:space="preserve"><value>Search in PDF</value></data>
+  <data name="PDF_SEARCH_PLACEHOLDER" xml:space="preserve"><value>Search in this book</value></data>
+  <data name="PDF_SEARCH" xml:space="preserve"><value>Search PDF</value></data>
+  <data name="PDF_FULLSCREEN" xml:space="preserve"><value>Toggle fullscreen</value></data>
+  <data name="PDF_LOADING" xml:space="preserve"><value>Loading PDF…</value></data>
+  <data name="PDF_LOAD_ERROR" xml:space="preserve"><value>This PDF could not be loaded. Please try again later.</value></data>
+  <data name="PDF_RENDER_ERROR" xml:space="preserve"><value>This page could not be rendered.</value></data>
+  <data name="PDF_SEARCH_FOUND" xml:space="preserve"><value>Search match on page {0}.</value></data>
+  <data name="PDF_SEARCH_NONE" xml:space="preserve"><value>No matching text was found in this PDF.</value></data>
+  <data name="PDF_PROGRESS_ERROR" xml:space="preserve"><value>Reading progress could not be saved. Your page may not resume next time.</value></data>
+  <data name="PDF_PAGE_READER" xml:space="preserve"><value>PDF page; use the page controls or arrow keys to navigate.</value></data>
+  <data name="PDFJS_ATTRIBUTION" xml:space="preserve"><value>PDF viewing powered by Mozilla PDF.js.</value></data>
+  <data name="PDFJS_LICENSE" xml:space="preserve"><value>Apache License 2.0</value></data>
+</root>

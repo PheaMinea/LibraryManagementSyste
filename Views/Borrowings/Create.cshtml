@@ -1,0 +1,7 @@
+@model BorrowingCreateViewModel
+@{
+    ViewData["Title"] = T["NEW_CHECKOUT"];
+}
+<div class="page-heading"><div><a asp-action="Index" class="back-link"><i class="bi bi-arrow-left"></i> @T["BACK_TO_BORROWINGS"]</a><h1 class="mt-2">@T["NEW_CHECKOUT"]</h1><p>@T["BORROWING_CREATE_HELP"]</p></div></div>
+<section class="content-card form-card"><form asp-action="Create" method="post"><div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div><div class="mb-3"><label asp-for="MemberId" class="form-label">@T["MEMBER"]</label><select asp-for="MemberId" asp-items="Model.Members" class="form-select"><option value="0">@T["SELECT_MEMBER"]</option></select><span asp-validation-for="MemberId" class="text-danger"></span></div><div class="mb-3"><label asp-for="BookCopyIds" class="form-label">@T["AVAILABLE_COPIES_LABEL"]</label><select asp-for="BookCopyIds" asp-items="Model.AvailableCopies" class="form-select" size="10"></select><div class="form-text">@T["AVAILABLE_COPY_HELP"]</div><span asp-validation-for="BookCopyIds" class="text-danger"></span></div><div class="form-actions"><a asp-action="Index" class="btn btn-light">@T["CANCEL"]</a><button type="submit" class="btn btn-primary">@T["RECORD_CHECKOUT"]</button></div></form></section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

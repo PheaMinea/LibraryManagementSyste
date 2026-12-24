@@ -1,0 +1,40 @@
+@model PageViewModel<BookListItemViewModel>
+@{
+    ViewData["Title"] = T["BOOKS_PAGE"];
+}
+<div class="page-heading"><div><span class="eyebrow">@T["COLLECTION"]</span><h1>@T["BOOKS_PAGE"]</h1><p>@T["BOOKS_INTRO"]</p></div><a asp-action="Create" class="btn btn-primary"><i class="bi bi-plus-lg me-2"></i>@T["ADD_BOOK_SHORT"]</a></div>
+<section class="content-card">
+    <form method="get" class="filter-bar mb-4"><div class="search-field"><i class="bi bi-search"></i><input name="search" value="@Model.Search" class="form-control" placeholder="@T["SEARCH_BOOK_FIELDS"]" /></div><select class="form-select filter-select" name="categoryId"><option value="">@T["ALL_CATEGORIES"]</option>@foreach (var category in (IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>)ViewBag.Categories){if(category.Selected){<option value="@category.Value" selected>@category.Text</option>}else{<option value="@category.Value">@category.Text</option>}}</select><button class="btn btn-outline-primary" type="submit">@T["FILTER"]</button><a asp-action="Index" class="btn btn-light">@T["RESET"]</a></form>
+    @if (Model.Items.Count == 0)
+    {
+        <div class="empty-inline"><i class="bi bi-book"></i><span>@T["NO_BOOKS_FOUND"]</span></div>
+    }
+    else
+    {
+        <div class="table-responsive"><table class="table data-table align-middle"><thead><tr><th>@T["BOOK"]</th><th>@T["ISBN"]</th><th>@T["CATEGORY"]</th><th>@T["PUBLISHER"]</th><th>@T["AUTHORS"]</th><th>@T["COPIES"]</th><th></th></tr></thead><tbody>
+        @foreach (var book in Model.Items)
+        {
+            <tr>
+                <td><div class="book-cell">
+                    @if (!string.IsNullOrWhiteSpace(book.CoverImagePath))
+                    {
+                        <img class="book-thumb" src="@book.CoverImagePath" alt="@T["BOOK_COVER", book.Title]" loading="lazy" />
+                    }
+                    else
+                    {
+                        <span class="book-thumb book-thumb-placeholder" aria-hidden="true"><i class="bi bi-book"></i></span>
+                    }
+                    <span><a asp-action="Details" asp-route-id="@book.Id" class="table-primary-link">@book.Title</a><small class="d-block text-secondary">@(book.PublicationYear?.ToString() ?? T["PUBLICATION_YEAR_UNKNOWN"].Value)</small></span>
+                </div></td>
+                <td class="text-secondary">@book.Isbn</td>
+                <td><span class="category-tag">@book.CategoryName</span></td>
+                <td>@(book.Publisher ?? "—")</td>
+                <td>@(string.IsNullOrWhiteSpace(book.Authors) ? "—" : book.Authors)</td>
+                <td><span class="fw-semibold">@book.AvailableCopies</span><span class="text-secondary"> / @book.TotalCopies</span><small class="d-block"><span class="status-pill @(book.AvailableCopies > 0 ? "status-success" : "status-danger")">@(book.AvailableCopies > 0 ? T["AVAILABLE"].Value : T["UNAVAILABLE"].Value)</span></small></td>
+                <td class="text-end text-nowrap"><a asp-action="Details" asp-route-id="@book.Id" class="btn btn-sm btn-light" aria-label="@T["VIEW_ITEM", book.Title]"><i class="bi bi-eye"></i></a><a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-light ms-1" aria-label="@T["EDIT_ITEM", book.Title]"><i class="bi bi-pencil"></i></a>@if (User.IsInRole("Admin") || User.IsInRole("Librarian")){<a asp-action="Delete" asp-route-id="@book.Id" class="btn btn-sm btn-light text-danger ms-1" aria-label="@T["DELETE_ITEM", book.Title]"><i class="bi bi-trash"></i></a>}</td>
+            </tr>
+        }
+        </tbody></table></div>
+        <div class="d-flex justify-content-between align-items-center mt-3"><span class="small text-secondary">@T["TITLE_COUNT", Model.TotalItems]</span>@await Html.PartialAsync("_Pagination", new PageLinkViewModel { Page = Model.Page, TotalPages = Model.TotalPages, Search = Model.Search, Controller = "Books", CategoryId = ViewBag.CategoryId })</div>
+    }
+</section>

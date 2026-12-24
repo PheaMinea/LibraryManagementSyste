@@ -1,0 +1,25 @@
+@model MemberHistoryViewModel
+@{
+    Layout = "_MemberLayout";
+    ViewData["Title"] = T["BORROWING_HISTORY"];
+}
+
+<section class="member-welcome member-history-welcome">
+    <div><span class="member-kicker">@T["YOUR_READING_JOURNEY"]</span><h1>@T["BORROWING_HISTORY"]</h1><p>@T["BORROWING_HISTORY_FOR", Model.FullName]</p></div>
+    <a class="member-secondary-link" asp-action="Index"><i class="bi bi-arrow-left" aria-hidden="true"></i> @T["MY_OVERVIEW"]</a>
+</section>
+<section class="member-panel member-history-panel">
+    @if (Model.Borrowings.Count == 0)
+    {
+        <div class="member-empty"><i class="bi bi-journal-bookmark" aria-hidden="true"></i><p>@T["NO_BORROWING_HISTORY"]</p><a asp-controller="Catalog" asp-action="Index">@T["BROWSE_BOOKS"]</a></div>
+    }
+    else
+    {
+        <div class="table-responsive"><table class="table member-table"><thead><tr><th>@T["BOOK"]</th><th>@T["COPY"]</th><th>@T["BORROWED"]</th><th>@T["DUE_DATE"]</th><th>@T["RETURNED"]</th><th>@T["STATUS"]</th></tr></thead><tbody>
+            @foreach (var borrowing in Model.Borrowings)
+            {
+                <tr><td><strong>@borrowing.BookTitle</strong></td><td>@borrowing.CopyCode</td><td>@borrowing.BorrowedAtUtc.ToLocalTime().ToString("MMM d, yyyy")</td><td>@borrowing.DueAtUtc.ToLocalTime().ToString("MMM d, yyyy")</td><td>@(borrowing.ReturnedAtUtc?.ToLocalTime().ToString("MMM d, yyyy") ?? "—")</td><td><span class="member-status status-@borrowing.Status.ToLowerInvariant()">@T[borrowing.Status.ToUpperInvariant()]</span></td></tr>
+            }
+        </tbody></table></div>
+    }
+</section>

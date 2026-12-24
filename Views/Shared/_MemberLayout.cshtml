@@ -1,0 +1,75 @@
+@inject LibraryManagementSystem.Services.ISystemSettingsService SystemSettingsService
+@{
+    var librarySettings = await SystemSettingsService.GetLibrarySettingsAsync();
+    var libraryLogoPath = librarySettings.LibraryLogoPath;
+    var hasLibraryLogo = !string.IsNullOrWhiteSpace(libraryLogoPath)
+        && libraryLogoPath.StartsWith("/uploads/system-settings/", StringComparison.Ordinal)
+        && !libraryLogoPath.Contains("..", StringComparison.Ordinal);
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    string ActiveNav(string controller, string? action = null) =>
+        string.Equals(currentController, controller, StringComparison.OrdinalIgnoreCase)
+        && (action == null || string.Equals(currentAction, action, StringComparison.OrdinalIgnoreCase))
+            ? "active"
+            : string.Empty;
+}
+<!DOCTYPE html>
+<html lang="@System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName" data-theme="light">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f2137" />
+    <script>(function(){try{var t=localStorage.getItem('lms-theme');if(t!=='dark'&&t!=='light'){t='light';}document.documentElement.setAttribute('data-theme',t);document.documentElement.setAttribute('data-bs-theme',t);}catch(e){}})();</script>
+    <title>@ViewData["Title"] - @librarySettings.LibraryName @T["MEMBERS"]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" />
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/design-system.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/member-portal.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/digital-library.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/khmer-font.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body class="member-portal-body">
+<header class="member-topbar">
+    <div class="container member-container">
+        <a class="member-brand" asp-controller="MemberPortal" asp-action="Index">
+            <span class="member-brand-mark">
+                @if (hasLibraryLogo)
+                {
+                    <img src="@libraryLogoPath" alt="" />
+                }
+                else
+                {
+                    <i class="bi bi-book-half" aria-hidden="true"></i>
+                }
+            </span>
+            <span>@librarySettings.LibraryName <small>@T["MEMBER_SPACE"]</small></span>
+        </a>
+        <nav class="member-navigation" aria-label="@T["MEMBER_NAVIGATION"]">
+            <a class="@ActiveNav("MemberPortal", "Index")" asp-controller="MemberPortal" asp-action="Index">@T["MEMBER_OVERVIEW"]</a>
+            <a class="@ActiveNav("MemberPortal", "History")" asp-controller="MemberPortal" asp-action="History">@T["BORROWING_HISTORY"]</a>
+            <a class="@ActiveNav("Catalog")" asp-controller="Catalog" asp-action="Index">@T["BROWSE_BOOKS"]</a>
+            <a class="@ActiveNav("DigitalLibrary")" asp-controller="DigitalLibrary" asp-action="Index">@T["DIGITAL_LIBRARY"]</a>
+        </nav>
+        <div class="member-user-actions">
+            <button type="button" class="theme-toggle-btn" data-theme-toggle aria-label="Switch to Dark Mode" aria-pressed="false" title="Current: Light Mode (Switch to Dark)"><i class="bi bi-moon-stars-fill" aria-hidden="true"></i></button>
+            <span><i class="bi bi-person-circle" aria-hidden="true"></i> @User.Identity?.Name</span>
+            <form asp-controller="Account" asp-action="Logout" method="post"><button type="submit" class="member-logout"><i class="bi bi-box-arrow-right" aria-hidden="true"></i><span>@T["SIGN_OUT"]</span></button></form>
+        </div>
+    </div>
+</header>
+<main class="container member-container member-main">
+    @if (TempData["Success"] is string success){<div class="alert alert-success alert-dismissible fade show" role="alert">@T[success]<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@T["CLOSE"]"></button></div>}
+    @if (TempData["Error"] is string error){<div class="alert alert-warning alert-dismissible fade show" role="alert">@T[error]<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="@T["CLOSE"]"></button></div>}
+    @RenderBody()
+</main>
+<footer class="member-footer"><div class="container member-container"><span>@librarySettings.LibraryName</span><a asp-controller="Catalog" asp-action="Index">@T["EXPLORE_COLLECTION"]</a></div></footer>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/theme.js" asp-append-version="true"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

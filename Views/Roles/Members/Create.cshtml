@@ -1,0 +1,7 @@
+@model MemberFormViewModel
+@{
+    ViewData["Title"] = T["ADD_MEMBER"];
+}
+<div class="page-heading"><div><a asp-action="Index" class="back-link"><i class="bi bi-arrow-left"></i> @T["BACK_TO_MEMBERS"]</a><h1 class="mt-2">@T["ADD_MEMBER"]</h1><p>@T["CREATE_MEMBER_HELP"]</p></div></div>
+<section class="content-card form-card"><form asp-action="Create" method="post"><partial name="~/Views/Roles/Members/_MemberForm.cshtml" model="Model" /><div class="form-actions"><a asp-action="Index" class="btn btn-light">@T["CANCEL"]</a><button type="submit" class="btn btn-primary">@T["CREATE_MEMBER"]</button></div></form></section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

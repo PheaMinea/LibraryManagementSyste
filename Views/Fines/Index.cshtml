@@ -1,0 +1,26 @@
+@model PageViewModel<FineListItemViewModel>
+@{
+    ViewData["Title"] = T["FINE_AND_PAYMENTS"];
+    var unpaid = (bool)ViewBag.Unpaid;
+}
+<div class="page-heading"><div><span class="eyebrow">@T["ACCOUNTS"]</span><h1>@T["FINE_AND_PAYMENTS"]</h1><p>@T["FINE_INTRO"]</p></div></div>
+<section class="content-card">
+    <div class="filter-bar mb-4"><a asp-action="Index" asp-route-unpaid="false" class="btn @(unpaid ? "btn-light" : "btn-primary")">@T["ALL_FINES"]</a><a asp-action="Index" asp-route-unpaid="true" class="btn @(unpaid ? "btn-primary" : "btn-light")">@T["OUTSTANDING_ONLY"]</a></div>
+    @if (Model.Items.Count == 0)
+    {
+        <div class="empty-inline"><i class="bi bi-receipt"></i><span>@T["NO_FINES_MATCH"]</span></div>
+    }
+    else
+    {
+        <div class="table-responsive"><table class="table data-table align-middle"><thead><tr><th>@T["MEMBER"]</th><th>@T["BOOK_COPY"]</th><th>@T["ASSESSED"]</th><th>@T["FINE"]</th><th>@T["PAID"]</th><th>@T["BALANCE"]</th><th>@T["PAYMENT_STATUS"]</th><th></th></tr></thead><tbody>
+        @foreach (var fine in Model.Items)
+        {
+            var balance = fine.Amount - fine.AmountPaid;
+            var paymentStatusKey = balance <= 0 ? "PAID" : fine.AmountPaid > 0 ? "PARTIALLY_PAID" : "UNPAID";
+            var paymentClass = balance <= 0 ? "status-success" : fine.AmountPaid > 0 ? "status-warning" : "status-danger";
+            <tr><td class="fw-semibold">@fine.MemberName</td><td>@fine.BookTitle<small class="d-block text-secondary">@fine.CopyCode</small></td><td>@fine.AssessedAtUtc.ToLocalTime().ToString("MMM d, yyyy")</td><td>@fine.Amount.ToString("C")</td><td>@fine.AmountPaid.ToString("C")</td><td class="fw-semibold">@balance.ToString("C")</td><td><span class="status-pill @paymentClass">@T[paymentStatusKey]</span></td><td class="text-end"><a asp-action="Details" asp-route-id="@fine.Id" class="btn btn-sm btn-light">@T["DETAILS"]</a></td></tr>
+        }
+        </tbody></table></div>
+        <div class="d-flex justify-content-between align-items-center mt-3"><span class="small text-secondary">@T["FINE_RECORD_COUNT", Model.TotalItems]</span>@await Html.PartialAsync("_Pagination", new PageLinkViewModel { Page = Model.Page, TotalPages = Model.TotalPages, Controller = "Fines", Unpaid = unpaid })</div>
+    }
+</section>

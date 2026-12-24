@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="NAV_OVERVIEW" xml:space="preserve"><value>ទិដ្ឋភាពទូទៅ</value></data>
+  <data name="NAV_DASHBOARD" xml:space="preserve"><value>ផ្ទាំងគ្រប់គ្រង</value></data>
+  <data name="NAV_CATALOG" xml:space="preserve"><value>កាតាឡុក</value></data>
+  <data name="NAV_BOOKS" xml:space="preserve"><value>សៀវភៅ និងច្បាប់ចម្លង</value></data>
+  <data name="NAV_CATEGORIES" xml:space="preserve"><value>ប្រភេទ</value></data>
+  <data name="NAV_AUTHORS" xml:space="preserve"><value>អ្នកនិពន្ធ</value></data>
+  <data name="NAV_CIRCULATION" xml:space="preserve"><value>ការខ្ចីសង</value></data>
+  <data name="NAV_MEMBERS" xml:space="preserve"><value>សមាជិក</value></data>
+  <data name="NAV_BORROWINGS" xml:space="preserve"><value>ប្រតិបត្តិការខ្ចី</value></data>
+  <data name="NAV_RESERVATIONS" xml:space="preserve"><value>ការកក់</value></data>
+  <data name="NAV_FINANCE" xml:space="preserve"><value>ហិរញ្ញវត្ថុ និងការវិភាគ</value></data>
+  <data name="NAV_FINES" xml:space="preserve"><value>ប្រាក់ពិន័យ និងការទូទាត់</value></data>
+  <data name="NAV_REPORTS" xml:space="preserve"><value>របាយការណ៍</value></data>
+  <data name="NAV_ADMINISTRATION" xml:space="preserve"><value>ការគ្រប់គ្រងប្រព័ន្ធ</value></data>
+  <data name="NAV_USERS" xml:space="preserve"><value>អ្នកប្រើប្រាស់</value></data>
+  <data name="NAV_ROLES" xml:space="preserve"><value>តួនាទី</value></data>
+  <data name="NAV_SETTINGS" xml:space="preserve"><value>ការកំណត់ប្រព័ន្ធ</value></data>
+  <data name="SIGN_OUT" xml:space="preserve"><value>ចាកចេញ</value></data>
+  <data name="STAFF_WORKSPACE" xml:space="preserve"><value>តំបន់ការងារបុគ្គលិកបណ្ណាល័យ</value></data>
+  <data name="LIBRARY_MANAGEMENT" xml:space="preserve"><value>ការគ្រប់គ្រងបណ្ណាល័យ</value></data>
+  <data name="SEARCH_CATALOG" xml:space="preserve"><value>ស្វែងរកក្នុងកាតាឡុក</value></data>
+  <data name="SEARCH_BOOKS" xml:space="preserve"><value>ស្វែងរកសៀវភៅ</value></data>
+  <data name="VIEW_RESERVATIONS" xml:space="preserve"><value>មើលការកក់</value></data>
+  <data name="RESERVATIONS" xml:space="preserve"><value>ការកក់</value></data>
+  <data name="SIGNED_IN_AS" xml:space="preserve"><value>បានចូលជា {0}</value></data>
+  <data name="MANAGE_STAFF" xml:space="preserve"><value>គ្រប់គ្រងបុគ្គលិក</value></data>
+  <data name="STAFF_SIGN_IN" xml:space="preserve"><value>ចូលសម្រាប់បុគ្គលិក</value></data>
+  <data name="MAIN_NAVIGATION" xml:space="preserve"><value>ការរុករកចម្បង</value></data>
+  <data name="CLOSE_NAVIGATION" xml:space="preserve"><value>បិទការរុករក</value></data>
+  <data name="OPEN_NAVIGATION" xml:space="preserve"><value>បើកការរុករក</value></data>
+  <data name="COLLAPSE_NAVIGATION" xml:space="preserve"><value>បង្រួមការរុករក</value></data>
+  <data name="STAFF_WORKSPACE_FOOTER" xml:space="preserve"><value>តំបន់ការងារបុគ្គលិក</value></data>
+  <data name="DASHBOARD" xml:space="preserve"><value>ផ្ទាំងគ្រប់គ្រង</value></data>
+  <data name="GOOD_DAY" xml:space="preserve"><value>សូមស្វាគមន៍, {0}</value></data>
+  <data name="DASHBOARD_SUMMARY" xml:space="preserve"><value>សេចក្ដីសង្ខេបបច្ចុប្បន្នអំពីបណ្ណសារ និងការខ្ចីសង។</value></data>
+  <data name="ADD_BOOK" xml:space="preserve"><value>បន្ថែមសៀវភៅ</value></data>
+  <data name="TOTAL_TITLES" xml:space="preserve"><value>ចំណងជើងសរុប</value></data>
+  <data name="CATALOG_RECORDS" xml:space="preserve"><value>កំណត់ត្រាកាតាឡុក</value></data>
+  <data name="BOOK_COPIES" xml:space="preserve"><value>ច្បាប់ចម្លងសៀវភៅ</value></data>
+  <data name="CURRENTLY_AVAILABLE" xml:space="preserve"><value>មាន {0} ច្បាប់ចម្លង</value></data>
+  <data name="MEMBERS" xml:space="preserve"><value>សមាជិក</value></data>
+  <data name="ACTIVE_COUNT" xml:space="preserve"><value>សកម្ម {0} នាក់</value></data>
+  <data name="CURRENTLY_BORROWED" xml:space="preserve"><value>កំពុងខ្ចី</value></data>
+  <data name="COPIES_ON_LOAN" xml:space="preserve"><value>ច្បាប់ចម្លងកំពុងខ្ចី</value></data>
+  <data name="OVERDUE_BOOKS" xml:space="preserve"><value>សៀវភៅហួសកាលកំណត់</value></data>
+  <data name="UNRETURNED_PAST_DUE" xml:space="preserve"><value>មិនទាន់ប្រគល់ក្រោយថ្ងៃកំណត់</value></data>
+  <data name="PENDING_RESERVATIONS" xml:space="preserve"><value>ការកក់កំពុងរង់ចាំ</value></data>
+  <data name="WAITING_IN_QUEUE" xml:space="preserve"><value>កំពុងរង់ចាំក្នុងជួរ</value></data>
+  <data name="UNPAID_FINES" xml:space="preserve"><value>ប្រាក់ពិន័យមិនទាន់បង់</value></data>
+  <data name="OUTSTANDING_BALANCE" xml:space="preserve"><value>សមតុល្យនៅសល់</value></data>
+  <data name="FINE_PAYMENTS" xml:space="preserve"><value>ការទូទាត់ប្រាក់ពិន័យ</value></data>
+  <data name="COLLECTED_AMOUNT" xml:space="preserve"><value>បានប្រមូល {0}</value></data>
+  <data name="MONTHLY_BORROWING_STATS" xml:space="preserve"><value>ស្ថិតិការខ្ចីប្រចាំខែ</value></data>
+  <data name="BORROWINGS_LAST_12_MONTHS" xml:space="preserve"><value>ការខ្ចីដែលបានកត់ត្រាក្នុងរយៈពេល ១២ ខែចុងក្រោយ។</value></data>
+  <data name="TWELVE_MONTHS" xml:space="preserve"><value>១២ ខែ</value></data>
+  <data name="BORROWINGS_BY_MONTH" xml:space="preserve"><value>ការខ្ចីតាមខែ</value></data>
+  <data name="BOOK_CATEGORIES" xml:space="preserve"><value>ប្រភេទសៀវភៅ</value></data>
+  <data name="TITLES_BY_CATEGORY" xml:space="preserve"><value>ចំណងជើងបែងចែកតាមប្រភេទ។</value></data>
+  <data name="NO_CATEGORIES" xml:space="preserve"><value>មិនមានប្រភេទសម្រាប់បង្ហាញទេ។</value></data>
+  <data name="BOOKS_BY_CATEGORY" xml:space="preserve"><value>សៀវភៅតាមប្រភេទ</value></data>
+  <data name="COPY_STATUS_OVERVIEW" xml:space="preserve"><value>ស្ថានភាពច្បាប់ចម្លង</value></data>
+  <data name="COPY_AVAILABILITY" xml:space="preserve"><value>ភាពអាចរកបាននៃច្បាប់ចម្លងបច្ចុប្បន្ន។</value></data>
+  <data name="CATALOG" xml:space="preserve"><value>កាតាឡុក</value></data>
+  <data name="BOOK_COPIES_BY_STATUS" xml:space="preserve"><value>ច្បាប់ចម្លងសៀវភៅតាមស្ថានភាព</value></data>
+  <data name="RECENT_CIRCULATION" xml:space="preserve"><value>ប្រតិបត្តិការខ្ចីសងថ្មីៗ</value></data>
+  <data name="LATEST_CHECKOUTS" xml:space="preserve"><value>ការខ្ចីសៀវភៅថ្មីៗដែលបានកត់ត្រាក្នុងប្រព័ន្ធ។</value></data>
+  <data name="ALL_BORROWINGS" xml:space="preserve"><value>ប្រតិបត្តិការខ្ចីទាំងអស់</value></data>
+  <data name="NO_BORROWING_ACTIVITY" xml:space="preserve"><value>មិនទាន់មានសកម្មភាពខ្ចីសៀវភៅទេ។</value></data>
+  <data name="MEMBER" xml:space="preserve"><value>សមាជិក</value></data>
+  <data name="BOOK" xml:space="preserve"><value>សៀវភៅ</value></data>
+  <data name="BORROWED" xml:space="preserve"><value>បានខ្ចី</value></data>
+  <data name="DUE" xml:space="preserve"><value>កាលកំណត់</value></data>
+  <data name="STATUS" xml:space="preserve"><value>ស្ថានភាព</value></data>
+  <data name="BOOKS_PAGE" xml:space="preserve"><value>សៀវភៅ</value></data>
+  <data name="COLLECTION" xml:space="preserve"><value>បណ្ណសារ</value></data>
+  <data name="BOOKS_INTRO" xml:space="preserve"><value>ស្វែងរក និងគ្រប់គ្រងចំណងជើងក្នុងកាតាឡុកបណ្ណាល័យ។</value></data>
+  <data name="ADD_BOOK_SHORT" xml:space="preserve"><value>បន្ថែមសៀវភៅ</value></data>
+  <data name="SEARCH_BOOK_FIELDS" xml:space="preserve"><value>ស្វែងរកតាមចំណងជើង លេខ ISBN ឬអ្នកនិពន្ធ</value></data>
+  <data name="ALL_CATEGORIES" xml:space="preserve"><value>គ្រប់ប្រភេទ</value></data>
+  <data name="FILTER" xml:space="preserve"><value>ត្រង</value></data>
+  <data name="RESET" xml:space="preserve"><value>កំណត់ឡើងវិញ</value></data>
+  <data name="NO_BOOKS_FOUND" xml:space="preserve"><value>រកមិនឃើញសៀវភៅទេ។ បន្ថែមចំណងជើងដំបូង ឬកែតម្រូវការស្វែងរក។</value></data>
+  <data name="ISBN" xml:space="preserve"><value>ISBN</value></data>
+  <data name="CATEGORY" xml:space="preserve"><value>ប្រភេទ</value></data>
+  <data name="PUBLISHER" xml:space="preserve"><value>អ្នកបោះពុម្ពផ្សាយ</value></data>
+  <data name="AUTHORS" xml:space="preserve"><value>អ្នកនិពន្ធ</value></data>
+  <data name="COPIES" xml:space="preserve"><value>ច្បាប់ចម្លង</value></data>
+  <data name="PUBLICATION_YEAR_UNKNOWN" xml:space="preserve"><value>មិនស្គាល់ឆ្នាំបោះពុម្ព</value></data>
+  <data name="AVAILABLE" xml:space="preserve"><value>មាន</value></data>
+  <data name="UNAVAILABLE" xml:space="preserve"><value>មិនមាន</value></data>
+  <data name="VIEW_ITEM" xml:space="preserve"><value>មើល {0}</value></data>
+  <data name="EDIT_ITEM" xml:space="preserve"><value>កែសម្រួល {0}</value></data>
+  <data name="DELETE_ITEM" xml:space="preserve"><value>លុប {0}</value></data>
+  <data name="TITLE_COUNT" xml:space="preserve"><value>ចំណងជើង {0}</value></data>
+  <data name="CATEGORIES_PAGE" xml:space="preserve"><value>ប្រភេទ</value></data>
+  <data name="CATALOG_ORGANIZATION" xml:space="preserve"><value>ការរៀបចំកាតាឡុក</value></data>
+  <data name="CATEGORIES_INTRO" xml:space="preserve"><value>រៀបចំសៀវភៅជាបណ្ដុំដែលងាយស្វែងរក។</value></data>
+  <data name="ADD_CATEGORY" xml:space="preserve"><value>បន្ថែមប្រភេទ</value></data>
+  <data name="SEARCH_CATEGORIES" xml:space="preserve"><value>ស្វែងរកប្រភេទ</value></data>
+  <data name="SEARCH" xml:space="preserve"><value>ស្វែងរក</value></data>
+  <data name="NO_CATEGORIES_FOUND" xml:space="preserve"><value>រកមិនឃើញប្រភេទទេ។ បង្កើតប្រភេទដើម្បីរៀបចំកាតាឡុក។</value></data>
+  <data name="CATEGORY_NAME" xml:space="preserve"><value>ប្រភេទ</value></data>
+  <data name="DESCRIPTION" xml:space="preserve"><value>ការពិពណ៌នា</value></data>
+  <data name="BOOKS" xml:space="preserve"><value>សៀវភៅ</value></data>
+  <data name="CATEGORY_COUNT" xml:space="preserve"><value>ប្រភេទ {0}</value></data>
+  <data name="AUTHORS_PAGE" xml:space="preserve"><value>អ្នកនិពន្ធ</value></data>
+  <data name="CONTRIBUTORS" xml:space="preserve"><value>អ្នកចូលរួមបង្កើតស្នាដៃ</value></data>
+  <data name="AUTHORS_INTRO" xml:space="preserve"><value>គ្រប់គ្រងប្រវត្តិរូបអ្នកនិពន្ធ និងភ្ជាប់ពួកគេទៅសៀវភៅ។</value></data>
+  <data name="ADD_AUTHOR" xml:space="preserve"><value>បន្ថែមអ្នកនិពន្ធ</value></data>
+  <data name="SEARCH_AUTHORS" xml:space="preserve"><value>ស្វែងរកអ្នកនិពន្ធ</value></data>
+  <data name="NO_AUTHORS_FOUND" xml:space="preserve"><value>រកមិនឃើញអ្នកនិពន្ធទេ។ បន្ថែមអ្នកនិពន្ធដើម្បីភ្ជាប់ទៅសៀវភៅ។</value></data>
+  <data name="AUTHOR" xml:space="preserve"><value>អ្នកនិពន្ធ</value></data>
+  <data name="BIOGRAPHY" xml:space="preserve"><value>ជីវប្រវត្តិ</value></data>
+  <data name="AUTHOR_COUNT" xml:space="preserve"><value>អ្នកនិពន្ធ {0} នាក់</value></data>
+  <data name="MEMBERS_PAGE" xml:space="preserve"><value>សមាជិក</value></data>
+  <data name="COMMUNITY" xml:space="preserve"><value>សហគមន៍</value></data>
+  <data name="MEMBERS_INTRO" xml:space="preserve"><value>គ្រប់គ្រងប្រវត្តិរូបសមាជិក និងសិទ្ធិខ្ចីសៀវភៅ។</value></data>
+  <data name="ADD_MEMBER" xml:space="preserve"><value>បន្ថែមសមាជិក</value></data>
+  <data name="SEARCH_MEMBERS" xml:space="preserve"><value>ស្វែងរកឈ្មោះ លេខសមាជិក ឬអ៊ីមែល</value></data>
+  <data name="NO_MEMBERS_FOUND" xml:space="preserve"><value>រកមិនឃើញកំណត់ត្រាសមាជិកទេ។</value></data>
+  <data name="MEMBER_NUMBER" xml:space="preserve"><value>លេខសមាជិក</value></data>
+  <data name="CURRENT_LOANS" xml:space="preserve"><value>ការខ្ចីបច្ចុប្បន្ន</value></data>
+  <data name="ACTIVE" xml:space="preserve"><value>សកម្ម</value></data>
+  <data name="INACTIVE" xml:space="preserve"><value>អសកម្ម</value></data>
+  <data name="MEMBER_COUNT" xml:space="preserve"><value>សមាជិក {0} នាក់</value></data>
+  <data name="USERS_AND_ROLES" xml:space="preserve"><value>អ្នកប្រើប្រាស់ និងតួនាទី</value></data>
+  <data name="ACCESS_CONTROL" xml:space="preserve"><value>ការគ្រប់គ្រងសិទ្ធិចូលប្រើ</value></data>
+  <data name="USERS_ROLES" xml:space="preserve"><value>អ្នកប្រើប្រាស់ និងតួនាទី</value></data>
+  <data name="USERS_INTRO" xml:space="preserve"><value>បង្កើតគណនីបុគ្គលិក កំណត់តួនាទី និងគ្រប់គ្រងសិទ្ធិចូលប្រើ។</value></data>
+  <data name="ROLE_OVERVIEW" xml:space="preserve"><value>ទិដ្ឋភាពទូទៅនៃតួនាទី</value></data>
+  <data name="CREATE_USER" xml:space="preserve"><value>បង្កើតអ្នកប្រើប្រាស់</value></data>
+  <data name="SEARCH_NAME_EMAIL" xml:space="preserve"><value>ស្វែងរកឈ្មោះ ឬអ៊ីមែល</value></data>
+  <data name="NO_STAFF_FOUND" xml:space="preserve"><value>រកមិនឃើញគណនីបុគ្គលិកទេ។</value></data>
+  <data name="STAFF_MEMBER" xml:space="preserve"><value>បុគ្គលិក</value></data>
+  <data name="EMAIL" xml:space="preserve"><value>អ៊ីមែល</value></data>
+  <data name="ROLE" xml:space="preserve"><value>តួនាទី</value></data>
+  <data name="ACCOUNT_STATUS" xml:space="preserve"><value>ស្ថានភាពគណនី</value></data>
+  <data name="EDIT" xml:space="preserve"><value>កែសម្រួល</value></data>
+  <data name="DEACTIVATE" xml:space="preserve"><value>បិទដំណើរការ</value></data>
+  <data name="ACTIVATE" xml:space="preserve"><value>បើកដំណើរការ</value></data>
+  <data name="ACCOUNT_COUNT" xml:space="preserve"><value>គណនី {0}</value></data>
+  <data name="BORROWINGS_PAGE" xml:space="preserve"><value>ប្រតិបត្តិការខ្ចី</value></data>
+  <data name="CIRCULATION" xml:space="preserve"><value>ការខ្ចីសង</value></data>
+  <data name="BORROWINGS_INTRO" xml:space="preserve"><value>តាមដានការខ្ចី កាលបរិច្ឆេទកំណត់ និងការប្រគល់ត្រឡប់។</value></data>
+  <data name="NEW_CHECKOUT" xml:space="preserve"><value>កត់ត្រាការខ្ចីថ្មី</value></data>
+  <data name="SEARCH_MEMBER_NUMBER" xml:space="preserve"><value>ស្វែងរកឈ្មោះ ឬលេខសមាជិក</value></data>
+  <data name="NO_BORROWINGS" xml:space="preserve"><value>មិនទាន់មានកំណត់ត្រាខ្ចីទេ។ ចាប់ផ្ដើមខ្ចីនៅពេលមានច្បាប់ចម្លងទំនេរ។</value></data>
+  <data name="CHECKED_OUT" xml:space="preserve"><value>បានខ្ចី</value></data>
+  <data name="DUE_DATE" xml:space="preserve"><value>ថ្ងៃកំណត់ប្រគល់</value></data>
+  <data name="ITEMS" xml:space="preserve"><value>ធាតុ</value></data>
+  <data name="OPEN_ITEMS" xml:space="preserve"><value>ធាតុមិនទាន់ប្រគល់</value></data>
+  <data name="OVERDUE" xml:space="preserve"><value>ហួសកាលកំណត់</value></data>
+  <data name="DETAILS" xml:space="preserve"><value>ព័ត៌មានលម្អិត</value></data>
+  <data name="BORROWING_COUNT" xml:space="preserve"><value>កំណត់ត្រាខ្ចី {0}</value></data>
+  <data name="RESERVATIONS_PAGE" xml:space="preserve"><value>ការកក់</value></data>
+  <data name="BOOK_QUEUE" xml:space="preserve"><value>ជួរសៀវភៅ</value></data>
+  <data name="RESERVATIONS_INTRO" xml:space="preserve"><value>គ្រប់គ្រងសំណើសមាជិក និងសៀវភៅដែលត្រៀមសម្រាប់មកយក។</value></data>
+  <data name="NEW_RESERVATION" xml:space="preserve"><value>កក់សៀវភៅថ្មី</value></data>
+  <data name="SEARCH_MEMBER_BOOK" xml:space="preserve"><value>ស្វែងរកសមាជិក ឬចំណងជើងសៀវភៅ</value></data>
+  <data name="NO_RESERVATIONS" xml:space="preserve"><value>បច្ចុប្បន្នមិនមានកំណត់ត្រាកក់ទេ។</value></data>
+  <data name="REQUESTED" xml:space="preserve"><value>បានស្នើសុំ</value></data>
+  <data name="RESERVATION_COUNT" xml:space="preserve"><value>ការកក់ {0}</value></data>
+  <data name="PREVIOUS" xml:space="preserve"><value>មុន</value></data>
+  <data name="PAGE_OF" xml:space="preserve"><value>ទំព័រ {0} នៃ {1}</value></data>
+  <data name="NEXT" xml:space="preserve"><value>បន្ទាប់</value></data>
+  <data name="SYSTEM_SETTINGS" xml:space="preserve"><value>ការកំណត់បណ្ណាល័យ</value></data>
+  <data name="ADMINISTRATION" xml:space="preserve"><value>ការគ្រប់គ្រងប្រព័ន្ធ</value></data>
+  <data name="SETTINGS_INTRO" xml:space="preserve"><value>គ្រប់គ្រងព័ត៌មានបណ្ណាល័យ ច្បាប់ខ្ចី ការជូនដំណឹង និងចំណូលចិត្តប្រព័ន្ធ។</value></data>
+  <data name="RESET_DEFAULTS" xml:space="preserve"><value>កំណត់ទៅតម្លៃដើម</value></data>
+  <data name="RESTORE_CONFIRM" xml:space="preserve"><value>ស្ដារការកំណត់បណ្ណាល័យទាំងអស់ទៅតម្លៃដើមឬ?</value></data>
+  <data name="GENERAL" xml:space="preserve"><value>ទូទៅ</value></data>
+  <data name="BORROWING" xml:space="preserve"><value>ការខ្ចី</value></data>
+  <data name="NOTIFICATIONS" xml:space="preserve"><value>ការជូនដំណឹង</value></data>
+  <data name="PREFERENCES" xml:space="preserve"><value>ចំណូលចិត្ត</value></data>
+  <data name="SECURITY" xml:space="preserve"><value>សុវត្ថិភាព</value></data>
+  <data name="GENERAL_SETTINGS" xml:space="preserve"><value>ការកំណត់ទូទៅរបស់បណ្ណាល័យ</value></data>
+  <data name="PUBLIC_IDENTITY" xml:space="preserve"><value>អត្តសញ្ញាណសាធារណៈ និងព័ត៌មានទំនាក់ទំនង។</value></data>
+  <data name="LIBRARY_LOGO" xml:space="preserve"><value>និមិត្តសញ្ញាបណ្ណាល័យ</value></data>
+  <data name="LOGO_FORMATS" xml:space="preserve"><value>PNG, JPEG ឬ WebP; ទំហំអតិបរមា ២ មេកាបៃ។</value></data>
+  <data name="CURRENT_LOGO_ALT" xml:space="preserve"><value>និមិត្តសញ្ញាបណ្ណាល័យបច្ចុប្បន្ន</value></data>
+  <data name="REMOVE_LOGO" xml:space="preserve"><value>លុបនិមិត្តសញ្ញាបច្ចុប្បន្ន</value></data>
+  <data name="BORROWING_RULES" xml:space="preserve"><value>ច្បាប់ខ្ចីសៀវភៅ</value></data>
+  <data name="BORROWING_RULES_HELP" xml:space="preserve"><value>កំណត់ចំនួនដែលប្រើដោយដំណើរការខ្ចី និងប្រាក់ពិន័យបច្ចុប្បន្ន។</value></data>
+  <data name="BOOK_RENEWALS" xml:space="preserve"><value>ការបន្តខ្ចីសៀវភៅ</value></data>
+  <data name="ALLOW_RENEWALS" xml:space="preserve"><value>អនុញ្ញាតឱ្យបន្តការខ្ចីដែលមានសិទ្ធិ។</value></data>
+  <data name="BOOK_RESERVATIONS" xml:space="preserve"><value>ការកក់សៀវភៅ</value></data>
+  <data name="ALLOW_RESERVATIONS" xml:space="preserve"><value>អនុញ្ញាតឱ្យសមាជិក និងបុគ្គលិកកក់សៀវភៅ។</value></data>
+  <data name="NOTIFICATION_SETTINGS" xml:space="preserve"><value>ការកំណត់ការជូនដំណឹង</value></data>
+  <data name="NOTIFICATION_PROVIDER_HELP" xml:space="preserve"><value>ចំណូលចិត្តការជូនដំណឹងត្រូវបានរក្សាទុកសម្រាប់ភ្ជាប់ទៅសេវាផ្ញើ។</value></data>
+  <data name="OVERDUE_NOTIFICATIONS" xml:space="preserve"><value>ការជូនដំណឹងសៀវភៅហួសកំណត់</value></data>
+  <data name="NOTIFY_OVERDUE" xml:space="preserve"><value>ជូនដំណឹងសមាជិកនៅពេលសៀវភៅហួសកាលកំណត់។</value></data>
+  <data name="BORROWING_REMINDERS" xml:space="preserve"><value>ការរំលឹកការខ្ចី</value></data>
+  <data name="REMIND_BEFORE_DUE" xml:space="preserve"><value>ផ្ញើការរំលឹកមុនថ្ងៃកំណត់ប្រគល់។</value></data>
+  <data name="SYSTEM_PREFERENCES" xml:space="preserve"><value>ចំណូលចិត្តប្រព័ន្ធ</value></data>
+  <data name="PREFERENCES_HELP" xml:space="preserve"><value>តម្លៃដើមសម្រាប់ការបង្ហាញ និងទម្រង់នាពេលអនាគត។</value></data>
+  <data name="ENGLISH" xml:space="preserve"><value>អង់គ្លេស</value></data>
+  <data name="KHMER" xml:space="preserve"><value>ខ្មែរ (ភាសាខ្មែរ)</value></data>
+  <data name="CURRENCY_HELP" xml:space="preserve"><value>ប្រើកូដរូបិយប័ណ្ណ ISO ដែលមានបីតួអក្សរ។</value></data>
+  <data name="TIMEZONE_HELP" xml:space="preserve"><value>ប្រើលេខសម្គាល់តំបន់ពេលវេលា .NET ត្រឹមត្រូវ ឧទាហរណ៍ UTC ឬ Europe/London។</value></data>
+  <data name="SECURITY_PROFILE" xml:space="preserve"><value>សុវត្ថិភាព និងប្រវត្តិរូបអ្នកគ្រប់គ្រង</value></data>
+  <data name="IDENTITY_HELP" xml:space="preserve"><value>ព័ត៌មានគណនី Identity និងការគ្រប់គ្រងសិទ្ធិចូលប្រើ។</value></data>
+  <data name="CHANGE_PASSWORD" xml:space="preserve"><value>ប្ដូរពាក្យសម្ងាត់</value></data>
+  <data name="ADMIN_ONLY" xml:space="preserve"><value>មានតែគណនីដែលមានតួនាទី Admin ប៉ុណ្ណោះដែលអាចចូលការកំណត់នេះបាន។</value></data>
+  <data name="SAVED_PERMANENTLY" xml:space="preserve"><value>ការកំណត់ត្រូវបានរក្សាទុកជាអចិន្ត្រៃយ៍ក្នុងមូលដ្ឋានទិន្នន័យបណ្ណាល័យ។</value></data>
+  <data name="SAVE_CHANGES" xml:space="preserve"><value>រក្សាទុកការផ្លាស់ប្ដូរ</value></data>
+  <data name="LIBRARY_SETTINGS_SAVED" xml:space="preserve"><value>បានរក្សាទុកការកំណត់បណ្ណាល័យ។</value></data>
+  <data name="LANGUAGE_LABEL" xml:space="preserve"><value>ភាសាលំនាំដើម</value></data>
+  <data name="LANGUAGE_ENGLISH" xml:space="preserve"><value>អង់គ្លេស</value></data>
+  <data name="LANGUAGE_KHMER" xml:space="preserve"><value>ខ្មែរ (ភាសាខ្មែរ)</value></data>
+  <data name="ROLE_ADMIN" xml:space="preserve"><value>អ្នកគ្រប់គ្រង</value></data>
+  <data name="ROLE_LIBRARIAN" xml:space="preserve"><value>បណ្ណារក្ស</value></data>
+  <data name="ROLE_STAFF" xml:space="preserve"><value>បុគ្គលិក</value></data>
+  <data name="CLOSE" xml:space="preserve"><value>បិទ</value></data>
+  <data name="BOOK_COVER" xml:space="preserve"><value>គម្របសៀវភៅ {0}</value></data>
+  <data name="PAGE_NAVIGATION" xml:space="preserve"><value>ការរុករកទំព័រ</value></data>
+  <data name="FULL_NAME" xml:space="preserve"><value>ឈ្មោះពេញ</value></data>
+  <data name="PHONE_NUMBER" xml:space="preserve"><value>លេខទូរស័ព្ទ</value></data>
+  <data name="BORROWING_LIMIT" xml:space="preserve"><value>កម្រិតខ្ចីសៀវភៅ</value></data>
+  <data name="ADDRESS" xml:space="preserve"><value>អាសយដ្ឋាន</value></data>
+  <data name="READYFORPICKUP" xml:space="preserve"><value>ត្រៀមសម្រាប់មកយក</value></data>
+  <data name="WAITING" xml:space="preserve"><value>កំពុងរង់ចាំ</value></data>
+  <data name="CANCELLED" xml:space="preserve"><value>បានលុបចោល</value></data>
+  <data name="LIBRARY_NAME" xml:space="preserve"><value>ឈ្មោះបណ្ណាល័យ</value></data>
+  <data name="LIBRARY_ADDRESS" xml:space="preserve"><value>អាសយដ្ឋានបណ្ណាល័យ</value></data>
+  <data name="CONTACT_PHONE" xml:space="preserve"><value>លេខទូរស័ព្ទ</value></data>
+  <data name="CONTACT_EMAIL" xml:space="preserve"><value>អ៊ីមែលទំនាក់ទំនង</value></data>
+  <data name="WEBSITE" xml:space="preserve"><value>គេហទំព័រ</value></data>
+  <data name="OPENING_HOURS" xml:space="preserve"><value>ម៉ោងបើក</value></data>
+  <data name="MAX_BOOKS_PER_MEMBER" xml:space="preserve"><value>ចំនួនសៀវភៅអតិបរមាក្នុងម្នាក់</value></data>
+  <data name="BORROWING_DURATION" xml:space="preserve"><value>រយៈពេលខ្ចី (ថ្ងៃ)</value></data>
+  <data name="FINE_PER_DAY" xml:space="preserve"><value>ប្រាក់ពិន័យក្នុងមួយថ្ងៃហួសកំណត់</value></data>
+  <data name="MAX_RENEWALS" xml:space="preserve"><value>ចំនួនបន្តខ្ចីអតិបរមា</value></data>
+  <data name="OVERDUE_NOTIFICATION_ENABLED" xml:space="preserve"><value>បើកការជូនដំណឹងសៀវភៅហួសកំណត់</value></data>
+  <data name="BORROWING_REMINDERS_ENABLED" xml:space="preserve"><value>បើកការរំលឹកការខ្ចី</value></data>
+  <data name="REMINDER_DAYS" xml:space="preserve"><value>ថ្ងៃរំលឹកមុនថ្ងៃកំណត់</value></data>
+  <data name="CURRENCY_CODE" xml:space="preserve"><value>កូដរូបិយប័ណ្ណ</value></data>
+  <data name="DATE_FORMAT" xml:space="preserve"><value>ទម្រង់កាលបរិច្ឆេទ</value></data>
+  <data name="TIME_ZONE" xml:space="preserve"><value>តំបន់ពេលវេលា</value></data>
+  <data name="CURRENT_PASSWORD" xml:space="preserve"><value>ពាក្យសម្ងាត់បច្ចុប្បន្ន</value></data>
+  <data name="NEW_PASSWORD" xml:space="preserve"><value>ពាក្យសម្ងាត់ថ្មី</value></data>
+  <data name="CONFIRM_PASSWORD" xml:space="preserve"><value>បញ្ជាក់ពាក្យសម្ងាត់ថ្មី</value></data>
+  <data name="The {0} field is required." xml:space="preserve"><value>ត្រូវបំពេញវាល {0}។</value></data>
+  <data name="The field {0} must be a string with a maximum length of {1}." xml:space="preserve"><value>វាល {0} ត្រូវមានអក្សរមិនលើសពី {1} តួ។</value></data>
+  <data name="The field {0} must be a number between {1} and {2}." xml:space="preserve"><value>វាល {0} ត្រូវជាលេខចន្លោះពី {1} ដល់ {2}។</value></data>
+  <data name="The field {0} must be between {1} and {2}." xml:space="preserve"><value>វាល {0} ត្រូវមានតម្លៃចន្លោះពី {1} ដល់ {2}។</value></data>
+  <data name="The {0} field is not a valid e-mail address." xml:space="preserve"><value>វាល {0} មិនមែនជាអាសយដ្ឋានអ៊ីមែលត្រឹមត្រូវទេ។</value></data>
+  <data name="The {0} field is not a valid phone number." xml:space="preserve"><value>វាល {0} មិនមែនជាលេខទូរស័ព្ទត្រឹមត្រូវទេ។</value></data>
+  <data name="The {0} field is not a valid URL." xml:space="preserve"><value>វាល {0} មិនមែនជា URL ត្រឹមត្រូវទេ។</value></data>
+  <data name="The field {0} must match the regular expression '{1}'." xml:space="preserve"><value>វាល {0} ត្រូវតែត្រូវនឹងទម្រង់ '{1}'។</value></data>
+  <data name="The field {0} must be a string or array type with a minimum length of '{1}'." xml:space="preserve"><value>វាល {0} ត្រូវមានប្រវែងយ៉ាងតិច {1} តួ ឬធាតុ។</value></data>
+  <data name="The field {0} must be a string with a minimum length of {1} and maximum length of {2}." xml:space="preserve"><value>វាល {0} ត្រូវមានប្រវែងចន្លោះពី {1} ដល់ {2} តួ។</value></data>
+  <data name="The {0} and {1} do not match." xml:space="preserve"><value>{0} និង {1} មិនត្រូវគ្នាទេ។</value></data>
+  <data name="The password and confirmation do not match." xml:space="preserve"><value>ពាក្យសម្ងាត់ និងការបញ្ជាក់មិនត្រូវគ្នាទេ។</value></data>
+  <data name="Select a category." xml:space="preserve"><value>សូមជ្រើសរើសប្រភេទ។</value></data>
+  <data name="Select a member." xml:space="preserve"><value>សូមជ្រើសរើសសមាជិក។</value></data>
+  <data name="Select a book." xml:space="preserve"><value>សូមជ្រើសរើសសៀវភៅ។</value></data>
+  <data name="Select at least one available book copy." xml:space="preserve"><value>សូមជ្រើសរើសច្បាប់ចម្លងសៀវភៅដែលមានយ៉ាងតិចមួយ។</value></data>
+  <data name="Enter a payment greater than zero." xml:space="preserve"><value>សូមបញ្ចូលចំនួនទូទាត់ធំជាងសូន្យ។</value></data>
+  <data name="Enter a valid .NET date format string." xml:space="preserve"><value>សូមបញ្ចូលខ្សែអក្សរទម្រង់កាលបរិច្ឆេទ .NET ត្រឹមត្រូវ។</value></data>
+  <data name="Select a valid system time zone." xml:space="preserve"><value>សូមជ្រើសរើសតំបន់ពេលវេលាប្រព័ន្ធត្រឹមត្រូវ។</value></data>
+  <data name="Publication year" xml:space="preserve"><value>ឆ្នាំបោះពុម្ព</value></data>
+  <data name="Cover image URL" xml:space="preserve"><value>URL រូបភាពគម្រប</value></data>
+  <data name="Category name" xml:space="preserve"><value>ឈ្មោះប្រភេទ</value></data>
+  <data name="Full name" xml:space="preserve"><value>ឈ្មោះពេញ</value></data>
+  <data name="Remember me" xml:space="preserve"><value>ចងចាំខ្ញុំ</value></data>
+  <data name="Member number" xml:space="preserve"><value>លេខសមាជិក</value></data>
+  <data name="Phone number" xml:space="preserve"><value>លេខទូរស័ព្ទ</value></data>
+  <data name="Borrowing limit" xml:space="preserve"><value>កម្រិតខ្ចីសៀវភៅ</value></data>
+  <data name="Active member" xml:space="preserve"><value>សមាជិកសកម្ម</value></data>
+  <data name="Available copies" xml:space="preserve"><value>ច្បាប់ចម្លងដែលមាន</value></data>
+  <data name="Amount received" xml:space="preserve"><value>ចំនួនទឹកប្រាក់ទទួលបាន</value></data>
+  <data name="Receipt/reference" xml:space="preserve"><value>បង្កាន់ដៃ/លេខយោង</value></data>
+  <data name="Library name" xml:space="preserve"><value>ឈ្មោះបណ្ណាល័យ</value></data>
+  <data name="Library address" xml:space="preserve"><value>អាសយដ្ឋានបណ្ណាល័យ</value></data>
+  <data name="Contact email" xml:space="preserve"><value>អ៊ីមែលទំនាក់ទំនង</value></data>
+  <data name="Opening hours" xml:space="preserve"><value>ម៉ោងបើក</value></data>
+  <data name="Borrowing duration (days)" xml:space="preserve"><value>រយៈពេលខ្ចី (ថ្ងៃ)</value></data>
+  <data name="Maximum books per member" xml:space="preserve"><value>ចំនួនសៀវភៅអតិបរមាក្នុងម្នាក់</value></data>
+  <data name="Fine per overdue day" xml:space="preserve"><value>ប្រាក់ពិន័យក្នុងមួយថ្ងៃហួសកំណត់</value></data>
+  <data name="Maximum renewal count" xml:space="preserve"><value>ចំនួនបន្តខ្ចីអតិបរមា</value></data>
+  <data name="Enable book renewal" xml:space="preserve"><value>បើកការបន្តខ្ចីសៀវភៅ</value></data>
+  <data name="Enable book reservation" xml:space="preserve"><value>បើកការកក់សៀវភៅ</value></data>
+  <data name="Enable overdue notifications" xml:space="preserve"><value>បើកការជូនដំណឹងសៀវភៅហួសកំណត់</value></data>
+  <data name="Enable borrowing reminders" xml:space="preserve"><value>បើកការរំលឹកការខ្ចី</value></data>
+  <data name="Reminder days before due date" xml:space="preserve"><value>ថ្ងៃរំលឹកមុនថ្ងៃកំណត់</value></data>
+  <data name="Default language" xml:space="preserve"><value>ភាសាលំនាំដើម</value></data>
+  <data name="Currency code" xml:space="preserve"><value>កូដរូបិយប័ណ្ណ</value></data>
+  <data name="Date format" xml:space="preserve"><value>ទម្រង់កាលបរិច្ឆេទ</value></data>
+  <data name="Time zone" xml:space="preserve"><value>តំបន់ពេលវេលា</value></data>
+  <data name="Display name" xml:space="preserve"><value>ឈ្មោះបង្ហាញ</value></data>
+  <data name="Library role" xml:space="preserve"><value>តួនាទីបណ្ណាល័យ</value></data>
+  <data name="Current password" xml:space="preserve"><value>ពាក្យសម្ងាត់បច្ចុប្បន្ន</value></data>
+  <data name="New password" xml:space="preserve"><value>ពាក្យសម្ងាត់ថ្មី</value></data>
+  <data name="Confirm new password" xml:space="preserve"><value>បញ្ជាក់ពាក្យសម្ងាត់ថ្មី</value></data>
+  <data name="Confirm password" xml:space="preserve"><value>បញ្ជាក់ពាក្យសម្ងាត់</value></data>
+  <data name="Admin" xml:space="preserve"><value>អ្នកគ្រប់គ្រង</value></data>
+  <data name="Librarian" xml:space="preserve"><value>បណ្ណារក្ស</value></data>
+  <data name="Staff" xml:space="preserve"><value>បុគ្គលិក</value></data>
+  <data name="SELECT_MEMBER" xml:space="preserve"><value>ជ្រើសរើសសមាជិក</value></data>
+  <data name="SELECT_BOOK" xml:space="preserve"><value>ជ្រើសរើសសៀវភៅ</value></data>
+  <data name="BORROWING_CREATE_HELP" xml:space="preserve"><value>ជ្រើសរើសសមាជិកសកម្ម និងច្បាប់ចម្លងដែលមានមួយ ឬច្រើន។</value></data>
+  <data name="AVAILABLE_COPY_HELP" xml:space="preserve"><value>បង្ហាញតែច្បាប់ចម្លងដែលមានប៉ុណ្ណោះ។ ប្រើ Ctrl ឬ Command ដើម្បីជ្រើសច្រើន។</value></data>
+  <data name="BACK_TO_BORROWINGS" xml:space="preserve"><value>ត្រឡប់ទៅការខ្ចី</value></data>
+  <data name="CANCEL" xml:space="preserve"><value>បោះបង់</value></data>
+  <data name="RECORD_CHECKOUT" xml:space="preserve"><value>កត់ត្រាការខ្ចី</value></data>
+  <data name="CHECKOUT_NUMBER" xml:space="preserve"><value>ការខ្ចី #{0}</value></data>
+  <data name="BORROWING_MEMBER_DUE" xml:space="preserve"><value>សមាជិក {0} · {1} · កាលកំណត់ {2}</value></data>
+  <data name="CHECKED_OUT_COPIES" xml:space="preserve"><value>ច្បាប់ចម្លងដែលបានខ្ចី</value></data>
+  <data name="RETURN_FINE_HELP" xml:space="preserve"><value>ប្រគល់ច្បាប់ចម្លងដែលបានជ្រើស។ ប្រព័ន្ធខ្ចីនឹងគណនាប្រាក់ពិន័យដោយស្វ័យប្រវត្តិ។</value></data>
+  <data name="COPY_CODE" xml:space="preserve"><value>លេខកូដច្បាប់ចម្លង</value></data>
+  <data name="RETURN_DATE" xml:space="preserve"><value>ថ្ងៃប្រគល់</value></data>
+  <data name="FINE" xml:space="preserve"><value>ប្រាក់ពិន័យ</value></data>
+  <data name="SELECT_FOR_RETURN" xml:space="preserve"><value>ជ្រើសរើស {0} ដើម្បីប្រគល់</value></data>
+  <data name="NOT_RETURNED" xml:space="preserve"><value>មិនទាន់ប្រគល់</value></data>
+  <data name="PAID_AMOUNT" xml:space="preserve"><value>បានបង់ {0}</value></data>
+  <data name="RETURN_SELECTED" xml:space="preserve"><value>ប្រគល់ធាតុដែលបានជ្រើស</value></data>
+  <data name="SETTINGS_CATEGORIES" xml:space="preserve"><value>ប្រភេទការកំណត់</value></data>
+  <data name="PUBLIC_LIBRARY_LABEL" xml:space="preserve"><value>ឈ្មោះបណ្ណាល័យ</value></data>
+  <data name="CURRENT_PASSWORD_LABEL" xml:space="preserve"><value>ពាក្យសម្ងាត់បច្ចុប្បន្ន</value></data>
+  <data name="PASSWORD_REQUIREMENTS" xml:space="preserve"><value>ប្រើយ៉ាងតិច ១២ តួ រួមមានអក្សរធំ អក្សរតូច លេខ និងនិមិត្តសញ្ញា។</value></data>
+  <data name="ROLE_ASSIGNMENT_HELP" xml:space="preserve"><value>កំណត់តួនាទីនៅលើគណនីបុគ្គលិកនីមួយៗ។ តួនាទីដែលភ្ជាប់មកជាមួយត្រូវបានការពារពីការលុបដោយចៃដន្យ។</value></data>
+  <data name="MANAGE_USERS" xml:space="preserve"><value>គ្រប់គ្រងអ្នកប្រើប្រាស់</value></data>
+  <data name="ROLE_PURPOSE" xml:space="preserve"><value>គោលបំណង</value></data>
+  <data name="ACCOUNTS" xml:space="preserve"><value>គណនី</value></data>
+  <data name="ROLE_ADMIN_PURPOSE" xml:space="preserve"><value>គ្រប់គ្រងប្រព័ន្ធ និងគណនីទាំងមូល។</value></data>
+  <data name="ROLE_LIBRARIAN_PURPOSE" xml:space="preserve"><value>គ្រប់គ្រងកាតាឡុក សមាជិក ការខ្ចីសង ប្រាក់ពិន័យ និងរបាយការណ៍។</value></data>
+  <data name="ROLE_STAFF_PURPOSE" xml:space="preserve"><value>ប្រើប្រាស់ដំណើរការកាតាឡុក និងការខ្ចីសង។</value></data>
+  <data name="AUTHORIZATION" xml:space="preserve"><value>ការអនុញ្ញាត</value></data>
+  <data name="TITLE" xml:space="preserve"><value>ចំណងជើង</value></data>
+  <data name="SELECT_CATEGORY" xml:space="preserve"><value>ជ្រើសរើសប្រភេទ</value></data>
+  <data name="SELECT_MULTIPLE_AUTHORS" xml:space="preserve"><value>ប្រើ Ctrl ឬ Command ដើម្បីជ្រើសរើសអ្នកនិពន្ធច្រើននាក់។</value></data>
+  <data name="PUBLICATION_YEAR" xml:space="preserve"><value>ឆ្នាំបោះពុម្ព</value></data>
+  <data name="COVER_IMAGE_URL" xml:space="preserve"><value>URL រូបភាពគម្រប</value></data>
+  <data name="BOOK_COVER_IMAGE" xml:space="preserve"><value>រូបភាពគម្របសៀវភៅ</value></data>
+  <data name="BOOK_COVER_IMAGE_HELP" xml:space="preserve"><value>ជ្រើសរើសរូបភាព JPG, JPEG, PNG ឬ WEBP។ ទំហំអតិបរមា៖ ៥ MB។</value></data>
+  <data name="BOOK_COVER_PREVIEW_PLACEHOLDER" xml:space="preserve"><value>រូបភាពមើលជាមុននឹងបង្ហាញនៅទីនេះ។</value></data>
+  <data name="REMOVE_BOOK_COVER" xml:space="preserve"><value>លុបរូបភាពគម្របបច្ចុប្បន្ន</value></data>
+  <data name="BOOK_COVER_INVALID_TYPE" xml:space="preserve"><value>សូមជ្រើសរើសរូបភាព JPG, JPEG, PNG ឬ WEBP។</value></data>
+  <data name="BOOK_COVER_TOO_LARGE" xml:space="preserve"><value>ទំហំរូបភាពគម្របមិនត្រូវលើស ៥ MB ទេ។</value></data>
+  <data name="BOOK_COVER_UPLOAD_FAILED" xml:space="preserve"><value>មិនអាចរក្សាទុករូបភាពគម្របបានទេ។ សូមពិនិត្យសិទ្ធិថតផ្ទុកឯកសារ ហើយសាកល្បងម្ដងទៀត។</value></data>
+  <data name="AVAILABLE_COPIES_LABEL" xml:space="preserve"><value>ច្បាប់ចម្លងដែលមាន</value></data>
+  <data name="DISPLAY_NAME" xml:space="preserve"><value>ឈ្មោះបង្ហាញ</value></data>
+  <data name="BORROWING_DETAILS" xml:space="preserve"><value>ព័ត៌មានលម្អិតការខ្ចី</value></data>
+  <data name="RESERVE_TITLE_HELP" xml:space="preserve"><value>កក់ចំណងជើងសម្រាប់សមាជិកបណ្ណាល័យសកម្ម។</value></data>
+  <data name="CREATE_RESERVATION" xml:space="preserve"><value>បង្កើតការកក់</value></data>
+  <data name="BACK_TO_RESERVATIONS" xml:space="preserve"><value>ត្រឡប់ទៅការកក់</value></data>
+  <data name="HOME" xml:space="preserve"><value>ទំព័រដើម</value></data>
+  <data name="ABOUT" xml:space="preserve"><value>អំពីយើង</value></data>
+  <data name="BROWSE_BOOKS" xml:space="preserve"><value>រកមើលសៀវភៅ</value></data>
+  <data name="CONTACT" xml:space="preserve"><value>ទំនាក់ទំនង</value></data>
+  <data name="MEMBER_LOGIN" xml:space="preserve"><value>ចូលសម្រាប់សមាជិក</value></data>
+  <data name="JOIN" xml:space="preserve"><value>ចុះឈ្មោះ</value></data>
+  <data name="TOGGLE_NAVIGATION" xml:space="preserve"><value>បិទបើកការរុករក</value></data>
+  <data name="PUBLIC_FOOTER_ABOUT" xml:space="preserve"><value>កន្លែងស្វាគមន៍សម្រាប់ស្វែងយល់គំនិត ស្វែងរកការបំផុសគំនិត និងរីករាយនឹងសៀវភៅល្អៗ។</value></data>
+  <data name="EXPLORE" xml:space="preserve"><value>ស្វែងយល់</value></data>
+  <data name="ABOUT_LIBRARY" xml:space="preserve"><value>អំពីបណ្ណាល័យ</value></data>
+  <data name="GET_IN_TOUCH" xml:space="preserve"><value>ទាក់ទងមកយើង</value></data>
+  <data name="CONTACT_HELP" xml:space="preserve"><value>សូមមកកាន់តុបណ្ណាល័យ ប្រសិនបើត្រូវការជំនួយអំពីបណ្ណសារ សមាជិកភាព និងការស្រាវជ្រាវ។</value></data>
+  <data name="TEAM_HELP" xml:space="preserve"><value>ក្រុមការងាររបស់យើងរីករាយជួយអ្នក</value></data>
+  <data name="MEMBER_SIGN_IN" xml:space="preserve"><value>ចូលសម្រាប់សមាជិក</value></data>
+  <data name="ALL_RIGHTS_RESERVED" xml:space="preserve"><value>រក្សាសិទ្ធិគ្រប់យ៉ាង។</value></data>
+  <data name="PRIVACY" xml:space="preserve"><value>ឯកជនភាព</value></data>
+  <data name="MEMBER_SPACE" xml:space="preserve"><value>តំបន់សមាជិក</value></data>
+  <data name="MEMBER_NAVIGATION" xml:space="preserve"><value>ការរុករកសមាជិក</value></data>
+  <data name="MEMBER_OVERVIEW" xml:space="preserve"><value>ទិដ្ឋភាពទូទៅ</value></data>
+  <data name="BORROWING_HISTORY" xml:space="preserve"><value>ប្រវត្តិការខ្ចី</value></data>
+  <data name="EXPLORE_COLLECTION" xml:space="preserve"><value>ស្វែងយល់ពីបណ្ណសារ</value></data>
+  <data name="YOUR_KNOWLEDGE" xml:space="preserve"><value>ចំណេះដឹងរបស់អ្នក។ សហគមន៍របស់អ្នក។</value></data>
+  <data name="WELCOME_BACK" xml:space="preserve"><value>សូមស្វាគមន៍ត្រឡប់មកកាន់បណ្ណាល័យ</value></data>
+  <data name="SECURE_WORKSPACE" xml:space="preserve"><value>ការចូលប្រើតំបន់ការងារបណ្ណាល័យដែលមានសុវត្ថិភាព។</value></data>
+  <data name="PLACE_FOR_STORIES" xml:space="preserve"><value>កន្លែងសម្រាប់គ្រប់រឿងរ៉ាវ</value></data>
+  <data name="SMART_LIBRARY_SYSTEM" xml:space="preserve"><value>ប្រព័ន្ធគ្រប់គ្រងបណ្ណាល័យឆ្លាតវៃ</value></data>
+  <data name="STAFF_ACCESS" xml:space="preserve"><value>សិទ្ធិចូលប្រើរបស់បុគ្គលិក</value></data>
+  <data name="SIGN_IN_WORKSPACE" xml:space="preserve"><value>ចូលទៅកាន់តំបន់ការងាររបស់អ្នក</value></data>
+  <data name="ENTER_CREDENTIALS" xml:space="preserve"><value>បញ្ចូលព័ត៌មានបុគ្គលិកដើម្បីបន្ត។</value></data>
+  <data name="SHOW_PASSWORD" xml:space="preserve"><value>បង្ហាញពាក្យសម្ងាត់</value></data>
+  <data name="SIGNING_IN" xml:space="preserve"><value>កំពុងចូល...</value></data>
+  <data name="SIGN_IN" xml:space="preserve"><value>ចូល</value></data>
+  <data name="ADMIN_PROVISIONING" xml:space="preserve"><value>អ្នកគ្រប់គ្រងបណ្ណាល័យជាអ្នកបង្កើតគណនី។</value></data>
+  <data name="WORKSPACE_PROTECTED" xml:space="preserve"><value>តំបន់ការងាររបស់អ្នកត្រូវបានការពារ</value></data>
+  <data name="Access denied" xml:space="preserve"><value>មិនអនុញ្ញាតឱ្យចូលប្រើ</value></data>
+  <data name="EMAIL_LABEL" xml:space="preserve"><value>អាសយដ្ឋានអ៊ីមែល</value></data>
+  <data name="PASSWORD" xml:space="preserve"><value>ពាក្យសម្ងាត់</value></data>
+  <data name="RETURN_TO_CATALOG" xml:space="preserve"><value>ត្រឡប់ទៅកាតាឡុក</value></data>
+  <data name="READY_FOR_PICKUP" xml:space="preserve"><value>ត្រៀមសម្រាប់មកយក</value></data>
+  <data name="TOGGLE_PASSWORD" xml:space="preserve"><value>បង្ហាញ ឬលាក់ពាក្យសម្ងាត់</value></data>
+  <data name="BACK_TO_BOOKS" xml:space="preserve"><value>ត្រឡប់ទៅសៀវភៅ</value></data>
+  <data name="CREATE_BOOK" xml:space="preserve"><value>បង្កើតសៀវភៅ</value></data>
+  <data name="ADD_BOOK_HELP" xml:space="preserve"><value>បន្ថែមកំណត់ត្រាកាតាឡុក និងភ្ជាប់ទៅប្រភេទ និងអ្នកនិពន្ធ។</value></data>
+  <data name="EDIT_BOOK" xml:space="preserve"><value>កែសម្រួលសៀវភៅ</value></data>
+  <data name="BACK_TO_DETAILS" xml:space="preserve"><value>ត្រឡប់ទៅព័ត៌មានលម្អិត</value></data>
+  <data name="BOOK_EDIT_HELP" xml:space="preserve"><value>ធ្វើបច្ចុប្បន្នភាពព័ត៌មានកាតាឡុក និងការកំណត់អ្នកនិពន្ធ។</value></data>
+  <data name="BOOK_DETAILS" xml:space="preserve"><value>ព័ត៌មានលម្អិតសៀវភៅ</value></data>
+  <data name="NOT_ASSIGNED" xml:space="preserve"><value>មិនទាន់កំណត់</value></data>
+  <data name="NO_DESCRIPTION" xml:space="preserve"><value>មិនទាន់មានការពិពណ៌នាទេ។</value></data>
+  <data name="ITEMS_IN_RECORD" xml:space="preserve"><value>ធាតុ {0} ក្នុងកំណត់ត្រាកាតាឡុកនេះ។</value></data>
+  <data name="NO_COPIES_YET" xml:space="preserve"><value>មិនទាន់មានច្បាប់ចម្លងទេ។</value></data>
+  <data name="WITHDRAW_COPY" xml:space="preserve"><value>ដកច្បាប់ចម្លងចេញ</value></data>
+  <data name="ADD_COPY" xml:space="preserve"><value>បន្ថែមច្បាប់ចម្លង</value></data>
+  <data name="REMOVE_CATALOG_RECORD" xml:space="preserve"><value>លុបកំណត់ត្រាកាតាឡុក</value></data>
+  <data name="DELETE_BOOK_QUESTION" xml:space="preserve"><value>លុប “{0}” មែនទេ?</value></data>
+  <data name="BOOK_DELETE_INFO" xml:space="preserve"><value>អាចធ្វើសកម្មភាពនេះបានតែពេលសៀវភៅគ្មានច្បាប់ចម្លង ឬប្រវត្តិការកក់ប៉ុណ្ណោះ។ ប្រវត្តិខ្ចី និងហិរញ្ញវត្ថុនឹងមិនត្រូវបានលុបដោយស្វ័យប្រវត្តិទេ។</value></data>
+  <data name="DELETE_BOOK" xml:space="preserve"><value>លុបសៀវភៅ</value></data>
+  <data name="RESERVED" xml:space="preserve"><value>បានកក់</value></data>
+  <data name="WITHDRAWN" xml:space="preserve"><value>បានដកចេញ</value></data>
+  <data name="FULFILLED" xml:space="preserve"><value>បានបំពេញរួច</value></data>
+  <data name="EXPIRED" xml:space="preserve"><value>ផុតកំណត់</value></data>
+  <data name="DELETE" xml:space="preserve"><value>លុប</value></data>
+  <data name="CATALOG_COLLECTION" xml:space="preserve"><value>បណ្ណសារបណ្ណាល័យ</value></data>
+  <data name="FIND_NEXT_READ" xml:space="preserve"><value>ស្វែងរកសៀវភៅដែលអ្នកចង់អានបន្ទាប់</value></data>
+  <data name="PUBLIC_CATALOG_INTRO" xml:space="preserve"><value>ស្វែងរកសៀវភៅតាមចំណងជើង អ្នកនិពន្ធ ISBN ឬប្រភេទ។</value></data>
+  <data name="CATALOG_SEARCH_LABEL" xml:space="preserve"><value>ស្វែងរកក្នុងបណ្ណសារ</value></data>
+  <data name="CATALOG_SEARCH_PLACEHOLDER" xml:space="preserve"><value>ចំណងជើង អ្នកនិពន្ធ ISBN ឬប្រភេទ</value></data>
+  <data name="FILTER_BY_CATEGORY" xml:space="preserve"><value>ត្រងតាមប្រភេទ</value></data>
+  <data name="MATCHING_SEARCH" xml:space="preserve"><value> ដែលត្រូវនឹង “{0}”</value></data>
+  <data name="AUTHOR_DETAILS_NOT_LISTED" xml:space="preserve"><value>មិនបានរាយព័ត៌មានអ្នកនិពន្ធទេ</value></data>
+  <data name="COPIES_AVAILABLE_OF" xml:space="preserve"><value>មាន {0} / {1}</value></data>
+  <data name="BACK_TO_COLLECTION" xml:space="preserve"><value>ត្រឡប់ទៅបណ្ណសារ</value></data>
+  <data name="PUBLISHED" xml:space="preserve"><value>បានបោះពុម្ព</value></data>
+  <data name="AVAILABILITY" xml:space="preserve"><value>ភាពអាចរកបាន</value></data>
+  <data name="COPIES_AVAILABLE" xml:space="preserve"><value>មានច្បាប់ចម្លង {0} ក្នុងចំណោម {1}</value></data>
+  <data name="RESERVE_THIS_TITLE" xml:space="preserve"><value>កក់ចំណងជើងនេះ</value></data>
+  <data name="JOIN_AS_MEMBER_PROMPT" xml:space="preserve"><value>ឬ</value></data>
+  <data name="JOIN_AS_MEMBER" xml:space="preserve"><value>ចូលរួមជាសមាជិក</value></data>
+  <data name="TO_PLACE_RESERVATION" xml:space="preserve"><value>ដើម្បីកក់សៀវភៅ។</value></data>
+  <data name="MY_LIBRARY" xml:space="preserve"><value>បណ្ណាល័យរបស់ខ្ញុំ</value></data>
+  <data name="MEMBER_ACCOUNT" xml:space="preserve"><value>គណនីសមាជិក</value></data>
+  <data name="MEMBER_WELCOME" xml:space="preserve"><value>សូមស្វាគមន៍, {0}</value></data>
+  <data name="MEMBER_WELCOME_HELP" xml:space="preserve"><value>សកម្មភាពអាន ការកក់ និងថ្ងៃកំណត់របស់អ្នកនៅកន្លែងតែមួយ។</value></data>
+  <data name="EXPLORE_BOOKS" xml:space="preserve"><value>ស្វែងរកសៀវភៅ</value></data>
+  <data name="ACCOUNT_SUMMARY" xml:space="preserve"><value>សេចក្ដីសង្ខេបគណនី</value></data>
+  <data name="ACTIVE_BORROWINGS" xml:space="preserve"><value>ការខ្ចីកំពុងដំណើរការ</value></data>
+  <data name="ACTIVE_RESERVATIONS" xml:space="preserve"><value>ការកក់សកម្ម</value></data>
+  <data name="KEEP_READING" xml:space="preserve"><value>បន្តការអាន</value></data>
+  <data name="RECENT_BORROWINGS" xml:space="preserve"><value>ការខ្ចីថ្មីៗ</value></data>
+  <data name="FULL_HISTORY" xml:space="preserve"><value>ប្រវត្តិពេញលេញ</value></data>
+  <data name="BORROWING_HISTORY_HERE" xml:space="preserve"><value>ប្រវត្តិការខ្ចីរបស់អ្នកនឹងបង្ហាញនៅទីនេះ។</value></data>
+  <data name="BROWSE_COLLECTION" xml:space="preserve"><value>រកមើលបណ្ណសារ</value></data>
+  <data name="YOUR_PLACE_IN_LINE" xml:space="preserve"><value>ទីតាំងរបស់អ្នកក្នុងជួរ</value></data>
+  <data name="FIND_A_BOOK" xml:space="preserve"><value>ស្វែងរកសៀវភៅ</value></data>
+  <data name="NO_RESERVATIONS_YET" xml:space="preserve"><value>អ្នកមិនទាន់មានការកក់ទេ។</value></data>
+  <data name="ACCOUNT_BALANCE" xml:space="preserve"><value>សមតុល្យគណនី</value></data>
+  <data name="FINE_HISTORY" xml:space="preserve"><value>ប្រវត្តិប្រាក់ពិន័យ</value></data>
+  <data name="AMOUNT_DUE" xml:space="preserve"><value>ត្រូវបង់ {0}</value></data>
+  <data name="NO_FINES_ON_ACCOUNT" xml:space="preserve"><value>មិនមានប្រាក់ពិន័យក្នុងគណនីរបស់អ្នកទេ។</value></data>
+  <data name="ISSUED" xml:space="preserve"><value>បានចេញ</value></data>
+  <data name="BALANCE" xml:space="preserve"><value>សមតុល្យ</value></data>
+  <data name="YOUR_READING_JOURNEY" xml:space="preserve"><value>ដំណើរអានរបស់អ្នក</value></data>
+  <data name="BORROWING_HISTORY_FOR" xml:space="preserve"><value>ប្រតិបត្តិការខ្ចីទាំងអស់សម្រាប់ {0}។</value></data>
+  <data name="MY_OVERVIEW" xml:space="preserve"><value>ទិដ្ឋភាពទូទៅរបស់ខ្ញុំ</value></data>
+  <data name="NO_BORROWING_HISTORY" xml:space="preserve"><value>មិនទាន់មានប្រវត្តិខ្ចីទេ។</value></data>
+  <data name="COPY" xml:space="preserve"><value>ច្បាប់ចម្លង</value></data>
+  <data name="RETURNED" xml:space="preserve"><value>បានប្រគល់ត្រឡប់</value></data>
+  <data name="ACCOUNT_SECURITY" xml:space="preserve"><value>សុវត្ថិភាពគណនី</value></data>
+  <data name="CHANGE_PASSWORD_HELP" xml:space="preserve"><value>ជ្រើសរើសពាក្យសម្ងាត់ថ្មីសម្រាប់គណនីបណ្ណាល័យរបស់អ្នក។</value></data>
+  <data name="UPDATE_PASSWORD" xml:space="preserve"><value>ធ្វើបច្ចុប្បន្នភាពពាក្យសម្ងាត់</value></data>
+  <data name="MEMBER_ACCESS" xml:space="preserve"><value>សិទ្ធិចូលប្រើសមាជិក</value></data>
+  <data name="WELCOME_BACK_SHORT" xml:space="preserve"><value>សូមស្វាគមន៍ត្រឡប់មកវិញ</value></data>
+  <data name="MEMBER_LOGIN_HELP" xml:space="preserve"><value>ចូលដើម្បីគ្រប់គ្រងការកក់ និងតាមដានការអានរបស់អ្នក។</value></data>
+  <data name="CREATE_MEMBER_ACCOUNT" xml:space="preserve"><value>បង្កើតគណនីសមាជិក</value></data>
+  <data name="NEW_TO_LIBRARY" xml:space="preserve"><value>ទើបមកបណ្ណាល័យមែនទេ?</value></data>
+  <data name="ALREADY_MEMBER" xml:space="preserve"><value>ជាសមាជិករួចហើយឬ?</value></data>
+  <data name="YOUR_LIBRARY_YOUR_WAY" xml:space="preserve"><value>បណ្ណាល័យរបស់អ្នក តាមរបៀបរបស់អ្នក</value></data>
+  <data name="JOIN_LIBRARY" xml:space="preserve"><value>ចូលរួមជាមួយបណ្ណាល័យ</value></data>
+  <data name="REGISTER_ACCOUNT_HELP" xml:space="preserve"><value>បង្កើតគណនីសមាជិកដើម្បីកក់សៀវភៅ និងតាមដានប្រវត្តិការខ្ចី។</value></data>
+  <data name="PASSWORD_HINT" xml:space="preserve"><value>ប្រើយ៉ាងតិច ១២ តួ រួមមានអក្សរធំ អក្សរតូច លេខ និងនិមិត្តសញ្ញា។</value></data>
+  <data name="CREATING_ACCOUNT" xml:space="preserve"><value>កំពុងបង្កើតគណនី...</value></data>
+  <data name="FINE_AND_PAYMENTS" xml:space="preserve"><value>ប្រាក់ពិន័យ និងការទូទាត់</value></data>
+  <data name="FINE_INTRO" xml:space="preserve"><value>ពិនិត្យប្រាក់ពិន័យហួសកាលកំណត់ និងសមតុល្យនៅសល់។</value></data>
+  <data name="ALL_FINES" xml:space="preserve"><value>ប្រាក់ពិន័យទាំងអស់</value></data>
+  <data name="OUTSTANDING_ONLY" xml:space="preserve"><value>តែប្រាក់នៅសល់</value></data>
+  <data name="NO_FINES_MATCH" xml:space="preserve"><value>មិនមានប្រាក់ពិន័យដែលត្រូវនឹងទិដ្ឋភាពនេះទេ។</value></data>
+  <data name="BOOK_COPY" xml:space="preserve"><value>សៀវភៅ / ច្បាប់ចម្លង</value></data>
+  <data name="ASSESSED" xml:space="preserve"><value>បានគណនា</value></data>
+  <data name="PAID" xml:space="preserve"><value>បានបង់</value></data>
+  <data name="PAYMENT_STATUS" xml:space="preserve"><value>ស្ថានភាពទូទាត់</value></data>
+  <data name="PARTIALLY_PAID" xml:space="preserve"><value>បានបង់មួយផ្នែក</value></data>
+  <data name="UNPAID" xml:space="preserve"><value>មិនទាន់បង់</value></data>
+  <data name="FINE_RECORD_COUNT" xml:space="preserve"><value>កំណត់ត្រាប្រាក់ពិន័យ {0}</value></data>
+  <data name="INSIGHTS" xml:space="preserve"><value>ការវិភាគ</value></data>
+  <data name="LIBRARY_REPORTS" xml:space="preserve"><value>របាយការណ៍បណ្ណាល័យ</value></data>
+  <data name="REPORTS_INTRO" xml:space="preserve"><value>សូចនាករប្រតិបត្តិការបច្ចុប្បន្ន និងទិដ្ឋភាពរបាយការណ៍លម្អិត។</value></data>
+  <data name="CATALOG_TITLES" xml:space="preserve"><value>ចំណងជើងក្នុងកាតាឡុក</value></data>
+  <data name="OVERDUE_ITEMS" xml:space="preserve"><value>ធាតុហួសកាលកំណត់</value></data>
+  <data name="REPORT_LIBRARY" xml:space="preserve"><value>បណ្ណាល័យរបាយការណ៍</value></data>
+  <data name="LIVE_REPORT_HELP" xml:space="preserve"><value>បើកទិដ្ឋភាពរបាយការណ៍បច្ចុប្បន្នដែលមានទំព័រ។</value></data>
+  <data name="POPULAR_BOOKS" xml:space="preserve"><value>សៀវភៅពេញនិយម</value></data>
+  <data name="MOST_BORROWED_TITLES" xml:space="preserve"><value>ចំណងជើងដែលខ្ចីច្រើនបំផុត</value></data>
+  <data name="BORROWINGS_RANKED" xml:space="preserve"><value>ចាត់ថ្នាក់តាមព័ត៌មានការខ្ចីដែលបានកត់ត្រា។</value></data>
+  <data name="NO_CHECKOUT_DATA" xml:space="preserve"><value>មិនទាន់មានទិន្នន័យការខ្ចីទេ។</value></data>
+  <data name="CHECKOUTS" xml:space="preserve"><value>ការខ្ចី</value></data>
+  <data name="FULL_REPORT" xml:space="preserve"><value>របាយការណ៍ពេញលេញ</value></data>
+  <data name="SINGULAR_TITLE" xml:space="preserve"><value>ចំណងជើង</value></data>
+  <data name="PLURAL_TITLES" xml:space="preserve"><value>ចំណងជើង</value></data>
+  <data name="NO_PUBLIC_TITLES" xml:space="preserve"><value>រកមិនឃើញចំណងជើងទេ</value></data>
+  <data name="TRY_ANOTHER_SEARCH" xml:space="preserve"><value>សាកល្បងពាក្យស្វែងរកផ្សេង ឬជ្រើសរើសប្រភេទផ្សេង។</value></data>
+  <data name="CLEAR_SEARCH" xml:space="preserve"><value>សម្អាតការស្វែងរក</value></data>
+  <data name="CATALOG_PAGES" xml:space="preserve"><value>ទំព័រកាតាឡុក</value></data>
+  <data name="AVAILABLE_BOOKS" xml:space="preserve"><value>សៀវភៅដែលមាន</value></data>
+  <data name="RETURNS" xml:space="preserve"><value>ការប្រគល់ត្រឡប់</value></data>
+  <data name="PAYMENTS" xml:space="preserve"><value>ការទូទាត់</value></data>
+  <data name="ACTIVE_MEMBERS" xml:space="preserve"><value>សមាជិកសកម្ម</value></data>
+  <data name="REPORTS" xml:space="preserve"><value>របាយការណ៍</value></data>
+  <data name="RETURN_TO_LOGIN" xml:space="preserve"><value>ចូល</value></data>
+  <data name="HOME_TITLE" xml:space="preserve"><value>ស្វែងរកសៀវភៅដែលអ្នកចូលចិត្តបន្ទាប់</value></data>
+  <data name="HOME_HERO_KICKER" xml:space="preserve"><value>ជំពូកបន្ទាប់របស់អ្នកចាប់ផ្ដើមនៅទីនេះ</value></data>
+  <data name="HOME_HEADLINE_START" xml:space="preserve"><value>ស្វែងរក</value></data>
+  <data name="HOME_HEADLINE_END" xml:space="preserve"><value>សៀវភៅដែលអ្នកចូលចិត្តបន្ទាប់</value></data>
+  <data name="HOME_HERO_COPY" xml:space="preserve"><value>ស្វែងយល់ពីបណ្ណសារ រកចំណេះដឹងថ្មី និងស្វែងរកសៀវភៅសមស្របសម្រាប់ដំណើរបន្ទាប់របស់អ្នក។</value></data>
+  <data name="BECOME_MEMBER" xml:space="preserve"><value>ក្លាយជាសមាជិក</value></data>
+  <data name="CURIOSITY" xml:space="preserve"><value>ការចង់ដឹងតិចតួចអាចនាំទៅរកអ្វីៗជាច្រើន។</value></data>
+  <data name="CURIOSITY_HELP" xml:space="preserve"><value>ស្វែងរករឿងរ៉ាវ ជំនាញថ្មី ឬទស្សនៈថ្មី។</value></data>
+  <data name="STORIES_WORTH_READING" xml:space="preserve"><value>រឿងរ៉ាវគួរឱ្យចាប់អារម្មណ៍<br />ដែលធ្វើឱ្យអ្នកភ្ញាក់យប់</value></data>
+  <data name="MAKE_ROOM_FOR_WONDER" xml:space="preserve"><value>ទុកកន្លែង<br />សម្រាប់ភាពអស្ចារ្យ</value></data>
+  <data name="WORLD_OF_IDEAS" xml:space="preserve"><value>ពិភពនៃគំនិត</value></data>
+  <data name="EXPLORE_BY_CATEGORY" xml:space="preserve"><value>ស្វែងយល់តាមប្រភេទ</value></data>
+  <data name="FOLLOW_INTERESTS" xml:space="preserve"><value>តាមដានចំណាប់អារម្មណ៍របស់អ្នក ឬសាកល្បងអ្វីថ្មី។</value></data>
+  <data name="FEATURED_SHELF" xml:space="preserve"><value>មើលធ្នើសៀវភៅណែនាំ</value></data>
+  <data name="CATEGORY_BOOK_COUNT" xml:space="preserve"><value>ចំណងជើង {0} ក្នុងបណ្ណសារ</value></data>
+  <data name="CATEGORIES_ORGANIZING" xml:space="preserve"><value>យើងកំពុងរៀបចំប្រភេទសៀវភៅ។ សូមត្រឡប់មកពិនិត្យម្ដងទៀត។</value></data>
+  <data name="HANDPICKED_FOR_YOU" xml:space="preserve"><value>ជ្រើសរើសពិសេសសម្រាប់អ្នក</value></data>
+  <data name="GOOD_PLACES_TO_START" xml:space="preserve"><value>សៀវភៅល្អៗសម្រាប់ចាប់ផ្ដើម</value></data>
+  <data name="TITLES_ON_SHELVES" xml:space="preserve"><value>សូមមើលចំណងជើងមួយចំនួននៅលើធ្នើរបស់យើង។</value></data>
+  <data name="BROWSE_ALL_BOOKS" xml:space="preserve"><value>មើលសៀវភៅទាំងអស់</value></data>
+  <data name="NO_COVER_IMAGE" xml:space="preserve"><value>មិនមានរូបគម្របសម្រាប់ {0}</value></data>
+  <data name="NEW_TITLES_SOON" xml:space="preserve"><value>សៀវភៅថ្មីៗនឹងមកដល់ឆាប់ៗនេះ។ ត្រឡប់មកមើលម្ដងទៀត។</value></data>
+  <data name="MORE_THAN_BOOKSHELF" xml:space="preserve"><value>លើសពីធ្នើសៀវភៅ</value></data>
+  <data name="SPACE_BIG_IDEAS" xml:space="preserve"><value>កន្លែងតូចមួយសម្រាប់គំនិតធំៗ។</value></data>
+  <data name="ABOUT_LIBRARY_TEXT" xml:space="preserve"><value>{0} នាំមកជាមួយគ្នានូវរឿងរ៉ាវ ចំណេះដឹង និងការស្វែងយល់ នៅកន្លែងដ៏កក់ក្ដៅមួយ។ មិនថាអ្នកកំពុងតាមដានចំណាប់អារម្មណ៍ដែលធ្លាប់ស្គាល់ ឬស្វែងយល់ពីអ្វីថ្មីទាំងស្រុងទេ តែងតែមានអ្វីមួយនៅទីនេះដែលជំរុញការចង់ដឹងរបស់អ្នក។</value></data>
+  <data name="FIND_NEXT_CHAPTER" xml:space="preserve"><value>ស្វែងរកជំពូកបន្ទាប់របស់អ្នក</value></data>
+  <data name="ACCESS_DENIED_HELP" xml:space="preserve"><value>គណនីរបស់អ្នកមិនមានសិទ្ធិមើលទំព័រនេះទេ។</value></data>
+  <data name="RETURN_TO_DASHBOARD" xml:space="preserve"><value>ត្រឡប់ទៅផ្ទាំងគ្រប់គ្រង</value></data>
+  <data name="FINE_DETAILS" xml:space="preserve"><value>ព័ត៌មានលម្អិតប្រាក់ពិន័យ</value></data>
+  <data name="BACK_TO_FINES" xml:space="preserve"><value>ត្រឡប់ទៅប្រាក់ពិន័យ</value></data>
+  <data name="FINE_NUMBER" xml:space="preserve"><value>ប្រាក់ពិន័យ #{0}</value></data>
+  <data name="RECORD_PAYMENT" xml:space="preserve"><value>កត់ត្រាការទូទាត់</value></data>
+  <data name="PAID_IN_FULL" xml:space="preserve"><value>បានបង់ពេញលេញ</value></data>
+  <data name="FINE_AMOUNT" xml:space="preserve"><value>ចំនួនប្រាក់ពិន័យ</value></data>
+  <data name="PAYMENT_HISTORY" xml:space="preserve"><value>ប្រវត្តិការទូទាត់</value></data>
+  <data name="RECEIPTS_IMMUTABLE" xml:space="preserve"><value>បង្កាន់ដៃនីមួយៗមិនអាចកែប្រែបាន ហើយត្រូវបានរក្សាទុកសម្រាប់ការត្រួតពិនិត្យ។</value></data>
+  <data name="NO_PAYMENTS_RECORDED" xml:space="preserve"><value>មិនទាន់មានការទូទាត់ទេ។</value></data>
+  <data name="PAYMENT_DATE" xml:space="preserve"><value>កាលបរិច្ឆេទទូទាត់</value></data>
+  <data name="AMOUNT" xml:space="preserve"><value>ចំនួនទឹកប្រាក់</value></data>
+  <data name="REFERENCE" xml:space="preserve"><value>លេខយោង</value></data>
+  <data name="RECORD_FINE_PAYMENT" xml:space="preserve"><value>កត់ត្រាការបង់ប្រាក់ពិន័យ</value></data>
+  <data name="BACK_TO_FINE" xml:space="preserve"><value>ត្រឡប់ទៅប្រាក់ពិន័យ</value></data>
+  <data name="PAYMENT_FOR" xml:space="preserve"><value>ការទូទាត់សម្រាប់ {0} · {1}។</value></data>
+  <data name="OUTSTANDING_BALANCE_INFO" xml:space="preserve"><value>សមតុល្យនៅសល់៖ {0}។ អាចបង់មួយផ្នែកបាន ប៉ុន្តែមិនអនុញ្ញាតឱ្យបង់លើសទេ។</value></data>
+  <data name="MEMBER_PROFILE" xml:space="preserve"><value>ប្រវត្តិរូបសមាជិក</value></data>
+  <data name="BACK_TO_MEMBERS" xml:space="preserve"><value>ត្រឡប់ទៅសមាជិក</value></data>
+  <data name="MEMBER_JOINED" xml:space="preserve"><value>{0} · បានចូលរួម {1}</value></data>
+  <data name="EDIT_MEMBER" xml:space="preserve"><value>កែសម្រួលសមាជិក</value></data>
+  <data name="ACTIVE_ITEMS_COUNT" xml:space="preserve"><value>ធាតុសកម្ម {0}</value></data>
+  <data name="ITEM_RECORD_COUNT" xml:space="preserve"><value>កំណត់ត្រាធាតុ {0}។</value></data>
+  <data name="NO_BORROWING_RECORDS" xml:space="preserve"><value>មិនមានប្រវត្តិខ្ចីទេ។</value></data>
+  <data name="OUTSTANDING_BALANCE_CALC" xml:space="preserve"><value>សមតុល្យនៅសល់គណនាពីប្រាក់ពិន័យ និងការទូទាត់ដែលបានកត់ត្រា។</value></data>
+  <data name="NO_FINES_ASSESSED" xml:space="preserve"><value>មិនទាន់មានប្រាក់ពិន័យត្រូវបានគណនាទេ។</value></data>
+  <data name="DATE" xml:space="preserve"><value>កាលបរិច្ឆេទ</value></data>
+  <data name="EDIT_STAFF_ACCOUNT" xml:space="preserve"><value>កែសម្រួលគណនីបុគ្គលិក</value></data>
+  <data name="BACK_TO_USERS" xml:space="preserve"><value>ត្រឡប់ទៅអ្នកប្រើប្រាស់</value></data>
+  <data name="UPDATE_ACCOUNT_ROLE" xml:space="preserve"><value>ធ្វើបច្ចុប្បន្នភាពអត្តសញ្ញាណ និងតួនាទីគណនី។ ពាក្យសម្ងាត់មិនត្រូវបានបង្ហាញនៅទីនេះទេ។</value></data>
+  <data name="SAVE_ACCOUNT" xml:space="preserve"><value>រក្សាទុកគណនី</value></data>
+  <data name="OUTSTANDING_FINES" xml:space="preserve"><value>ប្រាក់ពិន័យនៅសល់</value></data>
+  <data name="ALL_REPORTS" xml:space="preserve"><value>របាយការណ៍ទាំងអស់</value></data>
+  <data name="AVAILABLE_BOOKS_REPORT" xml:space="preserve"><value>របាយការណ៍សៀវភៅដែលមាន</value></data>
+  <data name="AVAILABLE_BOOKS_HELP" xml:space="preserve"><value>ចំណងជើងដែលមានច្បាប់ចម្លងទំនេរមួយ ឬច្រើនសម្រាប់ខ្ចី។</value></data>
+  <data name="NO_AVAILABLE_COPIES" xml:space="preserve"><value>បច្ចុប្បន្នមិនមានច្បាប់ចម្លងណាមួយត្រូវបានសម្គាល់ថាមានទេ។</value></data>
+  <data name="FINE_REPORT" xml:space="preserve"><value>របាយការណ៍ប្រាក់ពិន័យ</value></data>
+  <data name="FINE_REPORT_HELP" xml:space="preserve"><value>ប្រាក់ពិន័យដែលបានគណនា ការទូទាត់ និងសមតុល្យនៅសល់។</value></data>
+  <data name="ALL" xml:space="preserve"><value>ទាំងអស់</value></data>
+  <data name="OUTSTANDING" xml:space="preserve"><value>នៅសល់</value></data>
+  <data name="NO_FINES_REPORT" xml:space="preserve"><value>មិនមានកំណត់ត្រាប្រាក់ពិន័យសម្រាប់របាយការណ៍នេះទេ។</value></data>
+  <data name="TITLE_COPY" xml:space="preserve"><value>ចំណងជើង / ច្បាប់ចម្លង</value></data>
+  <data name="MEMBER_REPORT" xml:space="preserve"><value>របាយការណ៍សមាជិក</value></data>
+  <data name="MEMBER_REPORT_HELP" xml:space="preserve"><value>ស្ថានភាពសមាជិកភាព ការខ្ចីសកម្ម និងសមតុល្យមិនទាន់បង់។</value></data>
+  <data name="NO_MEMBERS_AVAILABLE" xml:space="preserve"><value>មិនមានសមាជិកទេ។</value></data>
+  <data name="MEMBERSHIP_STATUS" xml:space="preserve"><value>ស្ថានភាពសមាជិកភាព</value></data>
+  <data name="FINE_BALANCE" xml:space="preserve"><value>សមតុល្យប្រាក់ពិន័យ</value></data>
+  <data name="POPULAR_BOOKS_REPORT" xml:space="preserve"><value>របាយការណ៍សៀវភៅពេញនិយម</value></data>
+  <data name="LIFETIME_CHECKOUTS" xml:space="preserve"><value>ចំនួនខ្ចីសរុបតាមលំដាប់ពីច្រើនទៅតិច។</value></data>
+  <data name="NO_BORROWING_HISTORY_AVAILABLE" xml:space="preserve"><value>មិនទាន់មានប្រវត្តិខ្ចីទេ។</value></data>
+  <data name="RANK" xml:space="preserve"><value>ចំណាត់ថ្នាក់</value></data>
+  <data name="BORROWING_REPORT" xml:space="preserve"><value>របាយការណ៍ការខ្ចី</value></data>
+  <data name="BORROWING_BY_DATE" xml:space="preserve"><value>សកម្មភាពខ្ចីតាមកាលបរិច្ឆេទខ្ចី។</value></data>
+  <data name="FROM" xml:space="preserve"><value>ចាប់ពី</value></data>
+  <data name="TO" xml:space="preserve"><value>ដល់</value></data>
+  <data name="APPLY" xml:space="preserve"><value>អនុវត្ត</value></data>
+  <data name="NO_BORROWINGS_IN_DATE" xml:space="preserve"><value>មិនមានកំណត់ត្រាខ្ចីក្នុងចន្លោះកាលបរិច្ឆេទនេះទេ។</value></data>
+  <data name="OPEN" xml:space="preserve"><value>កំពុងប្រើ</value></data>
+  <data name="OVERDUE_REPORT" xml:space="preserve"><value>របាយការណ៍ធាតុហួសកាលកំណត់</value></data>
+  <data name="OVERDUE_REPORT_HELP" xml:space="preserve"><value>ច្បាប់ចម្លងដែលមិនទាន់ប្រគល់តាមថ្ងៃកំណត់ តម្រៀបពីថ្ងៃហួសចាស់បំផុត។</value></data>
+  <data name="NO_OVERDUE_ITEMS" xml:space="preserve"><value>បច្ចុប្បន្នមិនមានធាតុហួសកាលកំណត់ទេ។</value></data>
+  <data name="DAYS_OVERDUE" xml:space="preserve"><value>ហួស {0} ថ្ងៃ</value></data>
+  <data name="OVERDUE_COPY_COUNT" xml:space="preserve"><value>ច្បាប់ចម្លងហួសកំណត់ {0}</value></data>
+  <data name="RETURNING_REPORT" xml:space="preserve"><value>របាយការណ៍ការប្រគល់ត្រឡប់</value></data>
+  <data name="RETURNS_BY_DATE" xml:space="preserve"><value>ការប្រគល់ដែលបានបញ្ចប់ តាមកាលបរិច្ឆេទប្រគល់។</value></data>
+  <data name="NO_RETURNS_IN_DATE" xml:space="preserve"><value>មិនមានការប្រគល់ក្នុងចន្លោះកាលបរិច្ឆេទនេះទេ។</value></data>
+  <data name="PAYMENT_REPORT" xml:space="preserve"><value>របាយការណ៍ការទូទាត់</value></data>
+  <data name="FINE_PAYMENT_REPORT" xml:space="preserve"><value>របាយការណ៍ការបង់ប្រាក់ពិន័យ</value></data>
+  <data name="PAYMENTS_BY_DATE" xml:space="preserve"><value>បង្កាន់ដៃដែលបានកត់ត្រាក្នុងចន្លោះកាលបរិច្ឆេទដែលបានជ្រើស។</value></data>
+  <data name="NO_PAYMENTS_IN_DATE" xml:space="preserve"><value>មិនមានការទូទាត់ក្នុងចន្លោះកាលបរិច្ឆេទនេះទេ។</value></data>
+  <data name="CATEGORY_FIELD_LABEL" xml:space="preserve"><value>ប្រភេទ</value></data>
+  <data name="AUTHORS_FIELD_LABEL" xml:space="preserve"><value>អ្នកនិពន្ធ</value></data>
+  <data name="MEMBER_FIELD_LABEL" xml:space="preserve"><value>សមាជិក</value></data>
+  <data name="TELEGRAM_SETTINGS" xml:space="preserve"><value>ការជូនដំណឹងតាម Telegram</value></data>
+  <data name="TELEGRAM_SETTINGS_HELP" xml:space="preserve"><value>ភ្ជាប់ Telegram bot ដើម្បីទទួលការជូនដំណឹងអំពីសកម្មភាពបណ្ណាល័យ។</value></data>
+  <data name="TELEGRAM_ENABLE" xml:space="preserve"><value>បើកការជូនដំណឹង Telegram</value></data>
+  <data name="TELEGRAM_ENABLE_HELP" xml:space="preserve"><value>បិទដើម្បីបញ្ឈប់ការជូនដំណឹង Telegram ដោយស្វ័យប្រវត្តិ។</value></data>
+  <data name="TELEGRAM_BOT_TOKEN" xml:space="preserve"><value>Token របស់ Bot</value></data>
+  <data name="TELEGRAM_TOKEN_HELP" xml:space="preserve"><value>Token ត្រូវបានអ៊ិនគ្រីបពេលរក្សាទុក ហើយមិនត្រូវបានបង្ហាញម្ដងទៀតទេ។ ទុកទទេដើម្បីប្រើ token ដែលបានរក្សាទុក។</value></data>
+  <data name="TELEGRAM_TOKEN_MANAGED" xml:space="preserve"><value>គ្រប់គ្រងដោយ server configuration</value></data>
+  <data name="TELEGRAM_TOKEN_CONFIGURED" xml:space="preserve"><value>បានរក្សាទុក token (លាក់)</value></data>
+  <data name="TELEGRAM_TOKEN_NOT_SET" xml:space="preserve"><value>បញ្ចូល Telegram bot token របស់អ្នក</value></data>
+  <data name="TELEGRAM_CHAT_ID" xml:space="preserve"><value>លេខសម្គាល់ Chat</value></data>
+  <data name="TELEGRAM_CHAT_ID_HELP" xml:space="preserve"><value>បញ្ចូលលេខ chat ID ឬឈ្មោះ channel ដូចជា @mychannel។</value></data>
+  <data name="TELEGRAM_STATUS_DISABLED" xml:space="preserve"><value>បានបិទ</value></data>
+  <data name="TELEGRAM_STATUS_READY" xml:space="preserve"><value>បានកំណត់រចនាសម្ព័ន្ធ</value></data>
+  <data name="TELEGRAM_STATUS_INCOMPLETE" xml:space="preserve"><value>ត្រូវការកំណត់រចនាសម្ព័ន្ធ</value></data>
+  <data name="TELEGRAM_SAVE_SETTINGS" xml:space="preserve"><value>រក្សាទុកការកំណត់ Telegram</value></data>
+  <data name="TELEGRAM_TEST_CONNECTION" xml:space="preserve"><value>សាកល្បងការតភ្ជាប់</value></data>
+  <data name="TELEGRAM_SEND_TEST_MESSAGE" xml:space="preserve"><value>ផ្ញើសារសាកល្បង</value></data>
+  <data name="TELEGRAM_SEND_DAILY_SUMMARY" xml:space="preserve"><value>ផ្ញើរបាយការណ៍ប្រចាំថ្ងៃ</value></data>
+  <data name="TELEGRAM_SETTINGS_SAVED" xml:space="preserve"><value>បានរក្សាទុកការកំណត់ Telegram។</value></data>
+  <data name="TELEGRAM_SETTINGS_INVALID" xml:space="preserve"><value>ការកំណត់ Telegram មិនត្រឹមត្រូវ ឬមិនទាន់ពេញលេញទេ។</value></data>
+  <data name="TELEGRAM_CONNECTION_OK" xml:space="preserve"><value>ការតភ្ជាប់ Telegram bot បានជោគជ័យ។</value></data>
+  <data name="TELEGRAM_CONNECTION_FAILED" xml:space="preserve"><value>ការតភ្ជាប់ Telegram បានបរាជ័យ។ សូមពិនិត្យ token និងបណ្តាញ។</value></data>
+  <data name="TELEGRAM_TEST_MESSAGE_SENT" xml:space="preserve"><value>បានផ្ញើសារសាកល្បង Telegram។</value></data>
+  <data name="TELEGRAM_TEST_MESSAGE_FAILED" xml:space="preserve"><value>មិនអាចផ្ញើសារសាកល្បង Telegram បានទេ។ សូមពិនិត្យការកំណត់។</value></data>
+  <data name="TELEGRAM_CONNECTION_SETTINGS_ERROR" xml:space="preserve"><value>មិនមាន token របស់ bot ដែលអាចប្រើបានទេ។ សូមពិនិត្យ token ក្នុងការកំណត់ ឬបញ្ចូល token ម្ដងទៀត ហើយរក្សាទុក ប្រសិនបើមិនអាចឌិគ្រីបបាន។</value></data>
+  <data name="TELEGRAM_TEST_MESSAGE_SETTINGS_ERROR" xml:space="preserve"><value>មិនមាន token របស់ bot ឬ chat ID ត្រឹមត្រូវទេ។ សូមពិនិត្យ និងរក្សាទុកការកំណត់ឡើងវិញ។ ប្រសិនបើ token មិនអាចឌិគ្រីបបាន សូមបញ្ចូល token ម្ដងទៀត ហើយរក្សាទុក។</value></data>
+  <data name="TELEGRAM_NETWORK_ERROR" xml:space="preserve"><value>កម្មវិធីមិនអាចភ្ជាប់ទៅ api.telegram.org តាម HTTPS បានទេ។ សូមពិនិត្យ DNS, firewall ឬ proxy ហើយសាកល្បងម្ដងទៀត។</value></data>
+  <data name="TELEGRAM_API_ERROR" xml:space="preserve"><value>Telegram បានបដិសេធសំណើ៖ {0}</value></data>
+  <data name="TELEGRAM_RESPONSE_ERROR" xml:space="preserve"><value>api.telegram.org បានឆ្លើយតប ប៉ុន្តែមិនអាចអានការឆ្លើយតបបានទេ។ សូមពិនិត្យកំណត់ហេតុកម្មវិធី ហើយសាកល្បងម្ដងទៀត។</value></data>
+  <data name="TELEGRAM_DAILY_SUMMARY_QUEUED" xml:space="preserve"><value>បានដាក់របាយការណ៍ប្រចាំថ្ងៃក្នុងជួរផ្ញើ។</value></data>
+  <data name="TELEGRAM_DAILY_SUMMARY_ALREADY_QUEUED" xml:space="preserve"><value>របាយការណ៍ប្រចាំថ្ងៃនេះត្រូវបានដាក់ក្នុងជួររួចហើយ។</value></data>
+  <data name="TELEGRAM_DAILY_SUMMARY_FAILED" xml:space="preserve"><value>មិនអាចដាក់របាយការណ៍ប្រចាំថ្ងៃក្នុងជួរបានទេ។ សូមពិនិត្យការកំណត់ Telegram។</value></data>
+  <data name="TELEGRAM_TEST_MESSAGE" xml:space="preserve"><value>✅ នេះជាសារសាកល្បងពីប្រព័ន្ធគ្រប់គ្រងបណ្ណាល័យរបស់អ្នក។</value></data>
+  <data name="TELEGRAM_BORROWED_MESSAGE" xml:space="preserve"><value>📚 &lt;b&gt;បានខ្ចីសៀវភៅ&lt;/b&gt;&#10;&lt;b&gt;សមាជិក៖&lt;/b&gt; {0}&#10;&lt;b&gt;សៀវភៅ៖&lt;/b&gt; {1}&#10;&lt;b&gt;ថ្ងៃខ្ចី៖&lt;/b&gt; {2}&#10;&lt;b&gt;ថ្ងៃត្រូវប្រគល់៖&lt;/b&gt; {3}</value></data>
+  <data name="TELEGRAM_RETURNED_MESSAGE" xml:space="preserve"><value>✅ &lt;b&gt;បានប្រគល់សៀវភៅ&lt;/b&gt;&#10;&lt;b&gt;សមាជិក៖&lt;/b&gt; {0}&#10;&lt;b&gt;សៀវភៅ៖&lt;/b&gt; {1}&#10;&lt;b&gt;ថ្ងៃប្រគល់៖&lt;/b&gt; {2}&#10;&lt;b&gt;ស្ថានភាពការខ្ចី៖&lt;/b&gt; {3}</value></data>
+  <data name="TELEGRAM_OVERDUE_MESSAGE" xml:space="preserve"><value>⚠️ &lt;b&gt;សៀវភៅហួសកាលកំណត់&lt;/b&gt;&#10;&lt;b&gt;សមាជិក៖&lt;/b&gt; {0}&#10;&lt;b&gt;សៀវភៅ៖&lt;/b&gt; {1}&#10;&lt;b&gt;ថ្ងៃកំណត់៖&lt;/b&gt; {2}&#10;&lt;b&gt;ចំនួនថ្ងៃហួស៖&lt;/b&gt; {3}</value></data>
+  <data name="TELEGRAM_FINE_MESSAGE" xml:space="preserve"><value>💰 &lt;b&gt;បានបង្កើតប្រាក់ពិន័យ&lt;/b&gt;&#10;&lt;b&gt;សមាជិក៖&lt;/b&gt; {0}&#10;&lt;b&gt;សៀវភៅ៖&lt;/b&gt; {1}&#10;&lt;b&gt;ចំនួនប្រាក់ពិន័យ៖&lt;/b&gt; {2}&#10;&lt;b&gt;ស្ថានភាពប្រាក់ពិន័យ៖&lt;/b&gt; {3}</value></data>
+  <data name="TELEGRAM_MEMBER_REGISTERED_MESSAGE" xml:space="preserve"><value>👤 &lt;b&gt;បានចុះឈ្មោះសមាជិកថ្មី&lt;/b&gt;&#10;&lt;b&gt;សមាជិក៖&lt;/b&gt; {0}&#10;&lt;b&gt;លេខសម្គាល់សមាជិក៖&lt;/b&gt; {1}&#10;&lt;b&gt;ថ្ងៃចុះឈ្មោះ៖&lt;/b&gt; {2}</value></data>
+  <data name="TELEGRAM_RESERVATION_READY_MESSAGE" xml:space="preserve"><value>📖 &lt;b&gt;ការកក់សៀវភៅរួចរាល់សម្រាប់មកយក&lt;/b&gt;&#10;&lt;b&gt;សមាជិក៖&lt;/b&gt; {0}&#10;&lt;b&gt;សៀវភៅ៖&lt;/b&gt; {1}&#10;&lt;b&gt;ថ្ងៃត្រៀមរួចរាល់៖&lt;/b&gt; {2}</value></data>
+  <data name="RESERVATION_APPROVAL_FAILED" xml:space="preserve"><value>ការអនុម័តការកក់មិនបានសម្រេចទេ។ សូមពិនិត្យស្ថានភាពបច្ចុប្បន្ន និងកំណត់ហេតុកម្មវិធី មុនពេលព្យាយាមម្ដងទៀត។</value></data>
+  <data name="RESERVATION_REJECTION_FAILED" xml:space="preserve"><value>ការបដិសេធការកក់មិនបានសម្រេចទេ។ សូមពិនិត្យស្ថានភាពបច្ចុប្បន្ន និងកំណត់ហេតុកម្មវិធី មុនពេលព្យាយាមម្ដងទៀត។</value></data>
+  <data name="TELEGRAM_DAILY_SUMMARY_MESSAGE" xml:space="preserve"><value>📊 &lt;b&gt;របាយការណ៍ប្រចាំថ្ងៃ — {0}&lt;/b&gt;&#10;&lt;b&gt;សៀវភៅបានខ្ចី៖&lt;/b&gt; {1}&#10;&lt;b&gt;សៀវភៅបានប្រគល់៖&lt;/b&gt; {2}&#10;&lt;b&gt;សៀវភៅហួសកំណត់៖&lt;/b&gt; {3}&#10;&lt;b&gt;សមាជិកថ្មី៖&lt;/b&gt; {4}&#10;&lt;b&gt;ប្រាក់ពិន័យសរុប៖&lt;/b&gt; {5}</value></data>
+  <data name="TELEGRAM_BORROW_STATUS_RETURNED" xml:space="preserve"><value>បានប្រគល់</value></data>
+  <data name="TELEGRAM_BORROW_STATUS_ACTIVE" xml:space="preserve"><value>នៅមានសៀវភៅផ្សេងកំពុងខ្ចី</value></data>
+  <data name="TELEGRAM_FINE_STATUS_PAID" xml:space="preserve"><value>បានបង់</value></data>
+  <data name="TELEGRAM_FINE_STATUS_PARTIAL" xml:space="preserve"><value>បានបង់មួយផ្នែក</value></data>
+  <data name="TELEGRAM_FINE_STATUS_UNPAID" xml:space="preserve"><value>មិនទាន់បង់</value></data>
+  <data name="LIBRARY_WORKSPACE" xml:space="preserve"><value>តំបន់ការងារបណ្ណាល័យ</value></data>
+  <data name="LIBRARY_WORKSPACE_FOOTER" xml:space="preserve"><value>តំបន់ការងារបណ្ណាល័យ</value></data>
+  <data name="ACCOUNT_MENU_FOR" xml:space="preserve"><value>ម៉ឺនុយគណនីរបស់ {0}</value></data>
+  <data name="BACK_TO_AUTHORS" xml:space="preserve"><value>ត្រឡប់ទៅអ្នកនិពន្ធ</value></data>
+  <data name="AUTHOR_PROFILE_HELP" xml:space="preserve"><value>ប្រវត្តិរូបអ្នកនិពន្ធ និងសៀវភៅដែលពាក់ព័ន្ធក្នុងកាតាឡុក។</value></data>
+  <data name="EDIT_AUTHOR" xml:space="preserve"><value>កែសម្រួលអ្នកនិពន្ធ</value></data>
+  <data name="DELETE_AUTHOR" xml:space="preserve"><value>លុបអ្នកនិពន្ធ</value></data>
+  <data name="NO_BIOGRAPHY" xml:space="preserve"><value>មិនទាន់មានជីវប្រវត្តិទេ។</value></data>
+  <data name="BOOKS_BY_AUTHOR" xml:space="preserve"><value>សៀវភៅរបស់អ្នកនិពន្ធនេះ</value></data>
+  <data name="AUTHOR_BOOK_COUNT" xml:space="preserve"><value>មានចំណងជើង {0} ដែលពាក់ព័ន្ធនឹងប្រវត្តិរូបនេះ។</value></data>
+  <data name="NO_BOOKS_FOR_AUTHOR" xml:space="preserve"><value>មិនទាន់មានសៀវភៅភ្ជាប់ទៅអ្នកនិពន្ធនេះទេ។</value></data>
+  <data name="CREATE_AUTHOR" xml:space="preserve"><value>បង្កើតអ្នកនិពន្ធ</value></data>
+  <data name="CREATE_AUTHOR_HELP" xml:space="preserve"><value>បង្កើតប្រវត្តិរូបដែលអាចភ្ជាប់ទៅសៀវភៅ។</value></data>
+  <data name="BACK_TO_AUTHOR" xml:space="preserve"><value>ត្រឡប់ទៅអ្នកនិពន្ធ</value></data>
+  <data name="EDIT_AUTHOR_HELP" xml:space="preserve"><value>ធ្វើបច្ចុប្បន្នភាពប្រវត្តិរូបអ្នកចូលរួមបង្កើតស្នាដៃនេះ។</value></data>
+  <data name="DELETE_AUTHOR_CONFIRM" xml:space="preserve"><value>លុប “{0}” មែនទេ?</value></data>
+  <data name="REMOVE_AUTHOR_PROFILE" xml:space="preserve"><value>លុបប្រវត្តិរូបអ្នកនិពន្ធ</value></data>
+  <data name="AUTHOR_DELETE_WARNING" xml:space="preserve"><value>មិនអាចលុបអ្នកនិពន្ធដែលបានភ្ជាប់ទៅសៀវភៅណាមួយបានទេ។ កំណត់ត្រាសៀវភៅ និងការខ្ចីនឹងមិនត្រូវបានផ្លាស់ប្ដូរឡើយ។</value></data>
+  <data name="BACK_TO_CATEGORIES" xml:space="preserve"><value>ត្រឡប់ទៅប្រភេទ</value></data>
+  <data name="CREATE_CATEGORY" xml:space="preserve"><value>បង្កើតប្រភេទ</value></data>
+  <data name="CREATE_CATEGORY_HELP" xml:space="preserve"><value>បង្កើតប្រភេទដែលអាចប្រើសម្រាប់ចំណងជើងសៀវភៅ។</value></data>
+  <data name="EDIT_CATEGORY" xml:space="preserve"><value>កែសម្រួលប្រភេទ</value></data>
+  <data name="EDIT_CATEGORY_HELP" xml:space="preserve"><value>ធ្វើបច្ចុប្បន្នភាពឈ្មោះ និងការពិពណ៌នាប្រភេទ។</value></data>
+  <data name="DELETE_CATEGORY" xml:space="preserve"><value>លុបប្រភេទ</value></data>
+  <data name="DELETE_CATEGORY_CONFIRM" xml:space="preserve"><value>លុប “{0}” មែនទេ?</value></data>
+  <data name="REMOVE_CATEGORY" xml:space="preserve"><value>លុបប្រភេទ</value></data>
+  <data name="CATEGORY_DELETE_WARNING" xml:space="preserve"><value>មិនអាចលុបប្រភេទដែលបានកំណត់ឱ្យសៀវភៅណាមួយបានទេ។ សៀវភៅ និងប្រវត្តិការខ្ចីសងនឹងមិនត្រូវបានលុបជាផលប៉ះពាល់ឡើយ។</value></data>
+  <data name="CREATE_MEMBER" xml:space="preserve"><value>បង្កើតសមាជិក</value></data>
+  <data name="CREATE_MEMBER_HELP" xml:space="preserve"><value>បង្កើតប្រវត្តិរូបសមាជិកបណ្ណាល័យ។</value></data>
+  <data name="EDIT_MEMBER_HELP" xml:space="preserve"><value>ធ្វើបច្ចុប្បន្នភាពព័ត៌មានសមាជិក កម្រិតខ្ចី ឬស្ថានភាពសកម្ម។</value></data>
+  <data name="DELETE_MEMBER" xml:space="preserve"><value>លុបសមាជិក</value></data>
+  <data name="DELETE_MEMBER_CONFIRM" xml:space="preserve"><value>លុប “{0}” មែនទេ?</value></data>
+  <data name="REMOVE_MEMBER_RECORD" xml:space="preserve"><value>លុបកំណត់ត្រាសមាជិក</value></data>
+  <data name="MEMBER_DELETE_WARNING" xml:space="preserve"><value>មិនអាចលុបសមាជិកដែលមានប្រវត្តិខ្ចី ឬកក់បានទេ។ បិទសមាជិកដើម្បីរក្សាកំណត់ត្រា និងរារាំងការខ្ចីថ្មី។</value></data>
+  <data name="RESERVATION_DETAILS" xml:space="preserve"><value>ព័ត៌មានលម្អិតការកក់</value></data>
+  <data name="RESERVATION_NUMBER" xml:space="preserve"><value>ការកក់ #{0}</value></data>
+  <data name="READY_COPY" xml:space="preserve"><value>ច្បាប់ចម្លងរួចរាល់</value></data>
+  <data name="WAITING_FOR_COPY" xml:space="preserve"><value>កំពុងរង់ចាំច្បាប់ចម្លង</value></data>
+  <data name="NO_PICKUP_NOTIFICATION" xml:space="preserve"><value>មិនទាន់មានការជូនដំណឹងមកយកទេ។</value></data>
+  <data name="BOOK_INVENTORY" xml:space="preserve"><value>ស្តុកសៀវភៅ</value></data>
+  <data name="TOTAL_COPIES" xml:space="preserve"><value>ច្បាប់ចម្លងសរុប</value></data>
+  <data name="BORROWED_COPIES" xml:space="preserve"><value>ច្បាប់ចម្លងកំពុងខ្ចី</value></data>
+  <data name="UNAVAILABLE_COPIES" xml:space="preserve"><value>ច្បាប់ចម្លងមិនអាចប្រើបាន</value></data>
+  <data name="BOOK_HAS_NO_PHYSICAL_COPIES" xml:space="preserve"><value>មិនមានកំណត់ត្រាច្បាប់ចម្លងរូបវន្តសម្រាប់សៀវភៅនេះទេ។ អ្នកគ្រប់គ្រងអាចបន្ថែមច្បាប់ចម្លងពី</value></data>
+  <data name="BOOK_MANAGEMENT" xml:space="preserve"><value>ការគ្រប់គ្រងសៀវភៅ</value></data>
+  <data name="NO_COPY_AVAILABLE_FOR_APPROVAL" xml:space="preserve"><value>បច្ចុប្បន្នមិនមានច្បាប់ចម្លងសម្រាប់អនុម័តទេ។ កំពុងខ្ចី៖ {0}; បានកក់ ឬមិនអាចប្រើបាន៖ {1}។</value></data>
+  <data name="APPROVE_RESERVATION" xml:space="preserve"><value>អនុម័តការកក់</value></data>
+  <data name="REJECT_RESERVATION" xml:space="preserve"><value>បដិសេធការកក់</value></data>
+  <data name="REJECT_RESERVATION_CONFIRM" xml:space="preserve"><value>បដិសេធការកក់នេះមែនទេ? សមាជិកនឹងទទួលបានការជូនដំណឹង។</value></data>
+  <data name="CANCEL_RESERVATION" xml:space="preserve"><value>បោះបង់ការកក់</value></data>
+  <data name="CHART_UNAVAILABLE" xml:space="preserve"><value>មិនអាចបង្ហាញគំនូសតាងបានទេ។ ទិន្នន័យត្រូវបានបង្ហាញក្នុងតារាងជំនួស។</value></data>
+  <data name="CHART_VALUE" xml:space="preserve"><value>តម្លៃ</value></data>
+  <data name="AUTHOR_PROFILE" xml:space="preserve"><value>ព័ត៌មានលម្អិតអ្នកនិពន្ធ</value></data>
+  <data name="BACK_TO_MEMBER" xml:space="preserve"><value>ត្រឡប់ទៅសមាជិក</value></data>
+  <data name="TITLES" xml:space="preserve"><value>ចំណងជើង</value></data>
+  <data name="DIGITAL_LIBRARY" xml:space="preserve"><value>បណ្ណាល័យឌីជីថល</value></data>
+  <data name="DIGITAL_COLLECTION" xml:space="preserve"><value>អានតាមអ៊ីនធឺណិត</value></data>
+  <data name="DIGITAL_LIBRARY_INTRO" xml:space="preserve"><value>ស្វែងរកសៀវភៅ និងអាន PDF ដែលមាននៅក្នុងគណនីសមាជិករបស់អ្នក។</value></data>
+  <data name="DIGITAL_SEARCH_LABEL" xml:space="preserve"><value>ស្វែងរកបណ្ណាល័យឌីជីថល</value></data>
+  <data name="DIGITAL_SEARCH_PLACEHOLDER" xml:space="preserve"><value>ចំណងជើង អ្នកនិពន្ធ ISBN ឬប្រភេទ</value></data>
+  <data name="DIGITAL_BOOK_COUNT" xml:space="preserve"><value>សៀវភៅ {0} ក្បាល</value></data>
+  <data name="NO_DIGITAL_BOOKS" xml:space="preserve"><value>មិនមានសៀវភៅដែលត្រូវនឹងការស្វែងរកទេ</value></data>
+  <data name="NO_DIGITAL_BOOKS_HELP" xml:space="preserve"><value>សូមសាកល្បងចំណងជើង អ្នកនិពន្ធ ISBN ឬប្រភេទផ្សេងទៀត។</value></data>
+  <data name="DIGITAL_READ_TITLE" xml:space="preserve"><value>អាន {0} តាមអ៊ីនធឺណិត</value></data>
+  <data name="DIGITAL_EDITION_AVAILABLE" xml:space="preserve"><value>មានសៀវភៅឌីជីថល</value></data>
+  <data name="DIGITAL_PDF_FILE_MISSING" xml:space="preserve"><value>រកមិនឃើញឯកសារ PDF ក្នុងកន្លែងផ្ទុកឯកជនទេ។ សូមផ្ទុកឯកសារថ្មីដើម្បីបើកការអានតាមអ៊ីនធឺណិតឡើងវិញ។</value></data>
+  <data name="DIGITAL_PDF_ADMIN_ONLY" xml:space="preserve"><value>មានតែអ្នកគ្រប់គ្រងប៉ុណ្ណោះដែលអាចផ្ទុក ជំនួស ឬលុបឯកសារ PDF ឌីជីថលបាន។</value></data>
+  <data name="DIGITAL_PDF_AVAILABLE" xml:space="preserve"><value>មាន PDF</value></data>
+  <data name="DIGITAL_PDF_UNAVAILABLE" xml:space="preserve"><value>គ្មាន PDF</value></data>
+  <data name="DIGITAL_NOT_AVAILABLE" xml:space="preserve"><value>មិនមានសៀវភៅឌីជីថលសម្រាប់ចំណងជើងនេះទេ។</value></data>
+  <data name="DIGITAL_CONTINUE" xml:space="preserve"><value>បន្តអាន</value></data>
+  <data name="DIGITAL_LAST_READ" xml:space="preserve"><value>អានចុងក្រោយ {0}</value></data>
+  <data name="DIGITAL_RESUME_PAGE" xml:space="preserve"><value>ទំព័រ {0}</value></data>
+  <data name="DIGITAL_READ_ONLINE" xml:space="preserve"><value>អានតាមអ៊ីនធឺណិត</value></data>
+  <data name="DIGITAL_READING" xml:space="preserve"><value>ការអានឌីជីថល</value></data>
+  <data name="CONTINUE_READING" xml:space="preserve"><value>បន្តអាន</value></data>
+  <data name="OPEN_DIGITAL_LIBRARY" xml:space="preserve"><value>បើកបណ្ណាល័យឌីជីថល</value></data>
+  <data name="NO_DIGITAL_PROGRESS" xml:space="preserve"><value>សៀវភៅឌីជីថលដែលអ្នកអានថ្មីៗនឹងបង្ហាញនៅទីនេះ។</value></data>
+  <data name="BROWSE_DIGITAL_BOOKS" xml:space="preserve"><value>រកមើលសៀវភៅឌីជីថល</value></data>
+  <data name="DIGITAL_EDITION" xml:space="preserve"><value>សៀវភៅឌីជីថល</value></data>
+  <data name="DIGITAL_BOOK_PDF_SECTION" xml:space="preserve"><value>ឯកសារ PDF សៀវភៅឌីជីថល (ផ្ទុកឡើង PDF សម្រាប់អានតាមអ៊ីនធឺណិត)</value></data>
+  <data name="DIGITAL_EDITION_HELP" xml:space="preserve"><value>គ្រប់គ្រងឯកសារ PDF ឯកជនដែលភ្ជាប់ទៅកំណត់ត្រាសៀវភៅនេះ។</value></data>
+  <data name="DIGITAL_PDF_FILENAME" xml:space="preserve"><value>ឈ្មោះឯកសារ PDF បច្ចុប្បន្ន៖ {0}</value></data>
+  <data name="DIGITAL_PDF_REMOVE_CURRENT" xml:space="preserve"><value>លុបឯកសារ PDF បច្ចុប្បន្ន</value></data>
+  <data name="DIGITAL_PDF_STATUS_AVAILABLE" xml:space="preserve"><value>មាន PDF</value></data>
+  <data name="DIGITAL_PDF_STATUS_MISSING" xml:space="preserve"><value>មិនមានឯកសារឌីជីថល</value></data>
+  <data name="DIGITAL_PDF_SIZE" xml:space="preserve"><value>ទំហំឯកសារ៖ {0} MB</value></data>
+  <data name="DIGITAL_PDF_REPLACE" xml:space="preserve"><value>ជំនួសឯកសារ PDF</value></data>
+  <data name="DIGITAL_PDF_UPLOAD" xml:space="preserve"><value>ជ្រើសរើសឯកសារ PDF</value></data>
+  <data name="DIGITAL_PDF_UPLOAD_HELP" xml:space="preserve"><value>ទទួលតែ PDF ប៉ុណ្ណោះ; ទំហំអតិបរមា ៥០ MB។ ឯកសារត្រូវបានរក្សាទុកក្រៅថតសាធារណៈរបស់គេហទំព័រ។</value></data>
+  <data name="DIGITAL_PDF_SAVE" xml:space="preserve"><value>រក្សាទុកសៀវភៅឌីជីថល</value></data>
+  <data name="DIGITAL_PDF_REMOVE" xml:space="preserve"><value>លុបសៀវភៅឌីជីថល</value></data>
+  <data name="DIGITAL_PDF_REMOVE_CONFIRM" xml:space="preserve"><value>លុប PDF នេះមែនទេ? កំណត់ត្រាសៀវភៅ និងប្រវត្តិខ្ចីនឹងនៅដដែល។</value></data>
+  <data name="DIGITAL_PDF_REQUIRED" xml:space="preserve"><value>សូមជ្រើសរើសឯកសារ PDF ដើម្បីផ្ទុកឡើង។</value></data>
+  <data name="DIGITAL_PDF_TOO_LARGE" xml:space="preserve"><value>ឯកសារ PDF លើសកម្រិតផ្ទុកឡើង ៥០ MB។</value></data>
+  <data name="DIGITAL_PDF_INVALID_TYPE" xml:space="preserve"><value>ឯកសារត្រូវតែជា PDF ត្រឹមត្រូវ មាន MIME type និង signature របស់ PDF។</value></data>
+  <data name="DIGITAL_PDF_UPLOAD_FAILED" xml:space="preserve"><value>មិនអាចរក្សាទុក PDF បានទេ។ សូមពិនិត្យសិទ្ធិថតផ្ទុកឯកសារ server ហើយសាកល្បងម្ដងទៀត។</value></data>
+  <data name="DIGITAL_PDF_SAVED" xml:space="preserve"><value>បានរក្សាទុកសៀវភៅឌីជីថល។</value></data>
+  <data name="DIGITAL_PDF_REMOVED" xml:space="preserve"><value>បានលុបសៀវភៅឌីជីថល។ កំណត់ត្រាសៀវភៅ និងប្រវត្តិត្រូវបានរក្សាទុក។</value></data>
+  <data name="BACK_TO_DIGITAL_LIBRARY" xml:space="preserve"><value>ត្រឡប់ទៅបណ្ណាល័យឌីជីថល</value></data>
+  <data name="PDF_READER_CONTROLS" xml:space="preserve"><value>ឧបករណ៍បញ្ជាកម្មវិធីអាន PDF</value></data>
+  <data name="PDF_PREVIOUS_PAGE" xml:space="preserve"><value>ទំព័រមុន</value></data>
+  <data name="PDF_NEXT_PAGE" xml:space="preserve"><value>ទំព័របន្ទាប់</value></data>
+  <data name="PDF_PAGE" xml:space="preserve"><value>ទំព័រ</value></data>
+  <data name="PDF_PAGE_NUMBER" xml:space="preserve"><value>លេខទំព័រ PDF</value></data>
+  <data name="PDF_ZOOM_OUT" xml:space="preserve"><value>បង្រួម</value></data>
+  <data name="PDF_ZOOM_IN" xml:space="preserve"><value>ពង្រីក</value></data>
+  <data name="PDF_FIT_WIDTH" xml:space="preserve"><value>សមតាមទទឹង</value></data>
+  <data name="PDF_FIT_PAGE" xml:space="preserve"><value>សមតាមទំព័រ</value></data>
+  <data name="PDF_SEARCH_LABEL" xml:space="preserve"><value>ស្វែងរកក្នុង PDF</value></data>
+  <data name="PDF_SEARCH_PLACEHOLDER" xml:space="preserve"><value>ស្វែងរកក្នុងសៀវភៅនេះ</value></data>
+  <data name="PDF_SEARCH" xml:space="preserve"><value>ស្វែងរក PDF</value></data>
+  <data name="PDF_FULLSCREEN" xml:space="preserve"><value>បើក ឬបិទពេញអេក្រង់</value></data>
+  <data name="PDF_LOADING" xml:space="preserve"><value>កំពុងផ្ទុក PDF…</value></data>
+  <data name="PDF_LOAD_ERROR" xml:space="preserve"><value>មិនអាចផ្ទុក PDF នេះបានទេ។ សូមសាកល្បងម្ដងទៀតនៅពេលក្រោយ។</value></data>
+  <data name="PDF_RENDER_ERROR" xml:space="preserve"><value>មិនអាចបង្ហាញទំព័រនេះបានទេ។</value></data>
+  <data name="PDF_SEARCH_FOUND" xml:space="preserve"><value>រកឃើញពាក្យនៅទំព័រ {0}។</value></data>
+  <data name="PDF_SEARCH_NONE" xml:space="preserve"><value>រកមិនឃើញអត្ថបទដែលត្រូវនឹងការស្វែងរកក្នុង PDF នេះទេ។</value></data>
+  <data name="PDF_PROGRESS_ERROR" xml:space="preserve"><value>មិនអាចរក្សាទុកទីតាំងអានបានទេ។ ទំព័រនេះប្រហែលជាមិនបន្តនៅពេលក្រោយទេ។</value></data>
+  <data name="PDF_PAGE_READER" xml:space="preserve"><value>ទំព័រ PDF; ប្រើឧបករណ៍បញ្ជាទំព័រ ឬគ្រាប់ចុចព្រួញដើម្បីរុករក។</value></data>
+  <data name="PDFJS_ATTRIBUTION" xml:space="preserve"><value>កម្មវិធីមើល PDF ដំណើរការដោយ Mozilla PDF.js។</value></data>
+  <data name="PDFJS_LICENSE" xml:space="preserve"><value>អាជ្ញាបណ្ណ Apache 2.0</value></data>
+</root>
