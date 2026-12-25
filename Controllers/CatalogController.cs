@@ -28,7 +28,6 @@ public class CatalogController : Controller
         var books = _dbContext.Books.AsNoTracking()
             .Include(book => book.Category)
             .Include(book => book.Authors).ThenInclude(link => link.Author)
-            .Include(book => book.Copies)
             .AsQueryable();
         if (categoryId.HasValue)
         {
@@ -49,6 +48,17 @@ public class CatalogController : Controller
             .Skip((page - 1) * pageSize)
             .Take(pageSize)
             .ToListAsync(cancellationToken);
+        var bookIds = records.Select(book => book.Id).ToArray();
+        var copyCounts = await _dbContext.BookCopies.AsNoTracking()
+            .Where(copy => bookIds.Contains(copy.BookId))
+            .GroupBy(copy => copy.BookId)
+            .Select(group => new
+            {
+                BookId = group.Key,
+                Total = group.Count(),
+                Available = group.Count(copy => copy.Status == CopyStatus.Available)
+            })
+            .ToDictionaryAsync(counts => counts.BookId, cancellationToken);
         var categories = await _dbContext.Categories.AsNoTracking()
             .OrderBy(category => category.Name)
             .Select(category => new PublicCatalogCategoryViewModel(category.Id, category.Name))
@@ -64,8 +74,8 @@ public class CatalogController : Controller
                 book.Category.Name,
                 string.Join(", ", book.Authors.Select(link => link.Author.FullName).OrderBy(name => name)),
                 book.PublicationYear,
-                book.Copies.Count(copy => copy.Status == CopyStatus.Available),
-                book.Copies.Count,
+                copyCounts.GetValueOrDefault(book.Id)?.Available ?? 0,
+                copyCounts.GetValueOrDefault(book.Id)?.Total ?? 0,
                 _digitalPdfStorage.Exists(book.DigitalFileName))).ToList(),
             Categories = categories,
             Search = search,
@@ -81,12 +91,21 @@ public class CatalogController : Controller
         var book = await _dbContext.Books.AsNoTracking()
             .Include(item => item.Category)
             .Include(item => item.Authors).ThenInclude(link => link.Author)
-            .Include(item => item.Copies)
             .SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
         if (book is null)
         {
             return NotFound();
         }
+
+        var copyCounts = await _dbContext.BookCopies.AsNoTracking()
+            .Where(copy => copy.BookId == book.Id)
+            .GroupBy(copy => copy.BookId)
+            .Select(group => new
+            {
+                Total = group.Count(),
+                Available = group.Count(copy => copy.Status == CopyStatus.Available)
+            })
+            .SingleOrDefaultAsync(cancellationToken);
 
         return View(new PublicBookDetailsViewModel
         {
@@ -100,8 +119,8 @@ public class CatalogController : Controller
             CategoryName = book.Category.Name,
             HasDigitalEdition = _digitalPdfStorage.Exists(book.DigitalFileName),
             Authors = book.Authors.Select(link => link.Author.FullName).OrderBy(name => name).ToArray(),
-            AvailableCopies = book.Copies.Count(copy => copy.Status == CopyStatus.Available),
-            TotalCopies = book.Copies.Count
+            AvailableCopies = copyCounts?.Available ?? 0,
+            TotalCopies = copyCounts?.Total ?? 0
         });
     }
 }

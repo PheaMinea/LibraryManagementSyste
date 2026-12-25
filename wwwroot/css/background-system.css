@@ -1,0 +1,564 @@
+/* Shared light SaaS surfaces and matching dark theme tokens. */
+:root {
+    --lms-page-bg: #F8FAFC;
+    --lms-card-bg: #FFFFFF;
+    --lms-table-bg: #FFFFFF;
+    --lms-primary: #1E3A8A;
+    --lms-primary-hover: #1D4ED8;
+    --lms-accent: #3B82F6;
+    --lms-hover-bg: #EFF6FF;
+    --lms-sidebar-bg: var(--lms-primary);
+    --lms-secondary-bg: var(--lms-hover-bg);
+    --lms-input-bg: #FFFFFF;
+    --lms-border: #E2E8F0;
+    --lms-text-primary: #0F172A;
+    --lms-text-heading: #172554;
+    --lms-text-body: #334155;
+    --lms-text-secondary: #64748B;
+    --lms-text-placeholder: #94A3B8;
+    --lms-link: #2563EB;
+    --lms-link-hover: #1D4ED8;
+    --lms-success: #15803D;
+    --lms-warning: #B45309;
+    --lms-danger: #B91C1C;
+    --lms-info: #1D4ED8;
+    --lms-surface-shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+    --bs-body-bg: var(--lms-page-bg);
+    --bs-body-color: var(--lms-text-primary);
+    --bs-primary: var(--lms-primary);
+    --bs-link-color: var(--lms-link);
+    --bs-link-hover-color: var(--lms-link-hover);
+    --bs-border-color: var(--lms-border);
+    --bs-secondary-bg: var(--lms-secondary-bg);
+    --bs-tertiary-bg: var(--lms-secondary-bg);
+
+    /* Existing app modules consume these aliases. */
+    --navy: var(--lms-text-heading);
+    --navy-mid: var(--lms-primary);
+    --navy-soft: var(--lms-primary);
+    --blue: var(--lms-link);
+    --blue-hover: var(--lms-link-hover);
+    --blue-light: var(--lms-hover-bg);
+    --blue-ring: rgba(59, 130, 246, 0.18);
+    --canvas: var(--lms-page-bg);
+    --surface: var(--lms-card-bg);
+    --surface-subtle: var(--lms-secondary-bg);
+    --line: var(--lms-border);
+    --line-soft: var(--lms-border);
+    --ink: var(--lms-text-primary);
+    --ink-secondary: var(--lms-text-body);
+    --muted: var(--lms-text-secondary);
+    --lms-canvas: var(--lms-page-bg);
+    --lms-surface: var(--lms-card-bg);
+    --lms-surface-subtle: var(--lms-secondary-bg);
+    --lms-line: var(--lms-border);
+    --lms-line-soft: var(--lms-border);
+    --lms-ink: var(--lms-text-primary);
+    --lms-ink-secondary: var(--lms-text-body);
+    --lms-navy: var(--lms-text-heading);
+    --lms-navy-mid: var(--lms-primary);
+    --lms-navy-soft: var(--lms-primary);
+    --lms-blue: var(--lms-link);
+    --lms-blue-hover: var(--lms-link-hover);
+    --lms-blue-active: var(--lms-primary);
+    --lms-blue-light: var(--lms-hover-bg);
+    --lms-blue-border: #BFDBFE;
+    --lms-blue-ring: rgba(59, 130, 246, 0.18);
+    --lms-success-bg: #F0FDF4;
+    --lms-success-border: #BBF7D0;
+    --lms-warning-bg: #FFFBEB;
+    --lms-warning-border: #FDE68A;
+    --lms-danger-bg: #FEF2F2;
+    --lms-danger-border: #FECACA;
+    --lms-info-bg: var(--lms-hover-bg);
+    --lms-info-border: #BFDBFE;
+}
+
+html, body { background-color: var(--lms-page-bg); }
+body { color: var(--lms-text-body); }
+.app-shell, .app-main, .app-content, main { background-color: var(--lms-page-bg); }
+
+/* Shared admin and member navigation */
+.sidebar {
+    background: var(--lms-sidebar-bg);
+    border-color: #1E293B;
+    color: #F8FAFC;
+}
+.sidebar .brand,
+.sidebar .sidebar-label,
+.sidebar .sidebar-nav a,
+.sidebar .sidebar-logout button,
+.sidebar .sidebar-bottom { color: #CBD5E1; }
+.sidebar .sidebar-nav a:hover,
+.sidebar .sidebar-nav a.active { color: #FFFFFF; }
+.member-topbar, .home-navbar { background-color: var(--lms-card-bg); border-color: var(--lms-border); }
+
+/* Cards and form surfaces */
+.content-card,
+.metric-card,
+.chart-card,
+.settings-card,
+.settings-nav,
+.settings-save-bar,
+.member-stat-card,
+.member-panel,
+.member-auth-card,
+.catalog-search-card,
+.catalog-detail-card,
+.kr-book-card,
+.digital-reader-toolbar,
+.staff-login-form-wrap {
+    background-color: var(--lms-card-bg);
+    border-color: var(--lms-border);
+    box-shadow: var(--lms-surface-shadow);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea,
+.form-control,
+.form-select,
+.topbar-search,
+.home-header-search,
+.hero-search-box,
+.catalog-search-row,
+.filter-bar {
+    background-color: var(--lms-input-bg);
+    border-color: var(--lms-border);
+    color: var(--lms-text-primary);
+}
+input::placeholder,
+textarea::placeholder,
+.form-control::placeholder,
+.form-select:invalid,
+input:disabled,
+textarea:disabled,
+select:disabled,
+.form-control:disabled,
+.form-select:disabled,
+.disabled,
+[aria-disabled="true"] {
+    color: var(--lms-text-placeholder);
+}
+
+table:not(.table-dark),
+.data-table,
+.member-table,
+.table-responsive,
+.data-table tbody td,
+.member-table tbody td {
+    --bs-table-bg: var(--lms-table-bg);
+    background-color: var(--lms-table-bg);
+    border-color: var(--lms-border);
+}
+.data-table thead th,
+.member-table thead th,
+.table-light th { background-color: var(--lms-secondary-bg); border-color: var(--lms-border); }
+.data-table tbody tr:hover td,
+.member-table tbody tr:hover td { background-color: var(--lms-secondary-bg); }
+
+/* Public and member pages share the same canvas, paper, and secondary surface. */
+.member-portal-body,
+body.public-home { background-color: var(--lms-page-bg); color: var(--lms-text-primary); }
+body.public-home,
+.kr-library {
+    --kr-stone: var(--lms-secondary-bg);
+    --kr-ivory: var(--lms-page-bg);
+    --kr-paper: var(--lms-card-bg);
+    --kr-ink: var(--lms-text-heading);
+    --kr-ink-soft: var(--lms-text-body);
+    --kr-muted: var(--lms-text-secondary);
+    --kr-subtle: #94A3B8;
+    --kr-rule: var(--lms-border);
+    --kr-indigo: var(--lms-link);
+    --kr-indigo-hover: var(--lms-link-hover);
+    --kr-indigo-soft: var(--lms-hover-bg);
+}
+.member-portal-body {
+    --mp-canvas: var(--lms-page-bg);
+    --mp-surface: var(--lms-card-bg);
+    --mp-surface-subtle: var(--lms-secondary-bg);
+    --mp-line: var(--lms-border);
+    --mp-line-soft: var(--lms-border);
+    --mp-ink: var(--lms-text-primary);
+    --mp-ink-secondary: var(--lms-text-body);
+    --mp-muted: var(--lms-text-secondary);
+    --mp-navy: var(--lms-primary);
+    --mp-navy-soft: var(--lms-primary);
+    --mp-blue: var(--lms-link);
+    --mp-blue-hover: var(--lms-link-hover);
+    --mp-blue-light: var(--lms-hover-bg);
+}
+.member-stat-card,
+.member-panel,
+.public-home .home-book-card,
+.public-home .home-topic-strip,
+.public-home .home-empty-state,
+.public-home .catalog-search-card,
+.public-home .catalog-detail-card,
+.kr-library .kr-book-card,
+.kr-library .kr-empty-state,
+.digital-reader-frame { background-color: var(--lms-card-bg); }
+.public-home .home-hero,
+.kr-library .kr-hero,
+.member-auth-page,
+.public-home .catalog-search-row,
+.public-home .home-header-search { background-color: var(--lms-secondary-bg); }
+.kr-library .kr-category-strip { background-color: var(--lms-card-bg); border-color: var(--lms-border); }
+.kr-library .kr-canvas { background-color: var(--lms-page-bg); }
+.kr-library .kr-search-box { background-color: var(--lms-input-bg); border-color: var(--lms-border); }
+.kr-library .kr-cover-wrap { background-color: var(--lms-secondary-bg); }
+.kr-library .kr-editorial-banner { background: var(--lms-sidebar-bg); }
+.digital-reader-page { background-color: var(--lms-page-bg); }
+.digital-reader-toolbar { background-color: var(--lms-secondary-bg); border-color: var(--lms-border); }
+.public-home .home-editorial-banner,
+.public-home .home-footer,
+.member-footer { background: var(--lms-sidebar-bg); }
+.public-home .home-navbar, .member-topbar { border-bottom-color: var(--lms-border); }
+
+/* Standalone staff sign-in keeps its brand artwork; the form canvas stays neutral. */
+.staff-login-body,
+.staff-login-form-panel { background-color: var(--lms-page-bg); }
+.staff-login-form-wrap { border-color: var(--lms-border); }
+
+/* Academic navy and blue component states, shared across all layouts. */
+.btn-primary,
+.public-home .home-brand-mark,
+.public-home .home-signin,
+.public-home .hero-explore-btn,
+.public-home .catalog-search-button {
+    --bs-btn-bg: var(--lms-primary);
+    --bs-btn-border-color: var(--lms-primary);
+    --bs-btn-color: #FFFFFF;
+    --bs-btn-hover-bg: var(--lms-primary-hover);
+    --bs-btn-hover-border-color: var(--lms-primary-hover);
+    --bs-btn-hover-color: #FFFFFF;
+    --bs-btn-active-bg: var(--lms-primary-hover);
+    --bs-btn-active-border-color: var(--lms-primary-hover);
+    background-color: var(--lms-primary);
+    border-color: var(--lms-primary);
+    color: #FFFFFF;
+}
+.btn-primary:hover,
+.public-home .home-signin:hover,
+.public-home .hero-explore-btn:hover,
+.public-home .catalog-search-button:hover {
+    background-color: var(--lms-primary-hover);
+    border-color: var(--lms-primary-hover);
+    color: #FFFFFF;
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--lms-primary);
+    --bs-btn-border-color: var(--lms-border);
+    --bs-btn-hover-color: var(--lms-primary);
+    --bs-btn-hover-bg: var(--lms-hover-bg);
+    --bs-btn-hover-border-color: var(--lms-primary);
+    color: var(--lms-primary);
+    background: var(--lms-card-bg);
+}
+.btn-outline-primary:hover { color: var(--lms-primary); background: var(--lms-hover-bg); }
+.btn-light {
+    --bs-btn-bg: var(--lms-card-bg);
+    --bs-btn-border-color: var(--lms-border);
+    --bs-btn-color: var(--lms-text-primary);
+    --bs-btn-hover-bg: var(--lms-hover-bg);
+    --bs-btn-hover-border-color: var(--lms-border);
+    --bs-btn-hover-color: var(--lms-primary);
+}
+:focus-visible { outline-color: var(--lms-accent); }
+
+.sidebar {
+    background: var(--lms-primary);
+    border-right-color: var(--lms-primary);
+}
+.sidebar-nav a:hover,
+.sidebar-nav a.active {
+    background: rgba(255, 255, 255, 0.12);
+}
+.sidebar-nav a.active { box-shadow: inset 3px 0 0 var(--lms-accent); }
+.home-nav-links .nav-link:hover,
+.home-nav-links .nav-link.active,
+.member-navigation a:hover,
+.member-navigation a.active,
+.table-primary-link,
+.settings-nav a:hover,
+.settings-nav a:focus,
+.digital-back-link,
+.digital-reader-toolbar .btn:hover:not(:disabled),
+.digital-reader-toolbar .btn.is-active {
+    color: var(--lms-primary);
+}
+.home-nav-links .nav-link:hover,
+.home-nav-links .nav-link.active,
+.member-navigation a:hover,
+.member-navigation a.active,
+.settings-nav a:hover,
+.settings-nav a:focus,
+.digital-reader-toolbar .btn:hover:not(:disabled),
+.digital-reader-toolbar .btn.is-active {
+    background-color: var(--lms-hover-bg);
+}
+.public-home .home-hero-copy h1 em,
+.public-home .home-eyebrow,
+.public-home .home-topic-link:hover,
+.public-home .home-text-link:hover,
+.public-home .home-directory-row:hover .home-directory-arrow,
+.digital-back-link:hover,
+.digital-reader-toolbar .btn:hover:not(:disabled),
+.digital-reader-toolbar .btn.is-active {
+    color: var(--lms-primary);
+}
+.public-home .home-hero { background-color: var(--lms-page-bg); }
+.public-home .home-navbar,
+.member-topbar { background: var(--lms-card-bg); border-color: var(--lms-border); }
+.member-brand-mark { background: var(--lms-primary); }
+.staff-login-brand-panel { background: var(--lms-primary); }
+
+.content-card,
+.metric-card,
+.chart-card,
+.settings-card,
+.settings-nav,
+.settings-save-bar,
+.member-stat-card,
+.member-panel,
+.member-auth-card,
+.catalog-search-card,
+.catalog-details-card,
+.digital-book-card,
+.digital-reader-frame,
+.staff-login-form-wrap {
+    border-color: var(--lms-border);
+    border-radius: 14px;
+    background-color: var(--lms-card-bg);
+    box-shadow: var(--lms-surface-shadow);
+}
+.public-home .catalog-book-card {
+    padding: 10px;
+    border: 1px solid var(--lms-border);
+    border-radius: 12px;
+    background: var(--lms-card-bg);
+    box-shadow: var(--lms-surface-shadow);
+}
+.public-home .catalog-book-card:hover {
+    border-color: #BFDBFE;
+    box-shadow: 0 8px 20px rgba(30, 58, 138, 0.08);
+}
+.content-card-heading h2,
+.settings-card-heading h2,
+.metric-card strong,
+.member-panel-heading h2,
+.catalog-details-copy h1,
+.digital-reader-heading h1 {
+    color: var(--lms-text-heading);
+}
+
+.data-table thead th,
+.member-table thead th,
+.table-light th {
+    background-color: var(--lms-hover-bg);
+    border-color: var(--lms-border);
+    color: var(--lms-text-secondary);
+}
+.data-table tbody tr:hover td,
+.member-table tbody tr:hover td { background-color: var(--lms-hover-bg); }
+.data-table tbody td,
+.member-table tbody td,
+table:not(.table-dark) tbody td { color: var(--lms-text-primary); }
+.status-success,
+.status-returned,
+.catalog-digital-status,
+.member-stat-green { color: var(--lms-success); }
+.status-success,
+.status-returned { background-color: var(--lms-success-bg); }
+.status-warning,
+.member-stat-amber { color: var(--lms-warning); }
+.status-danger,
+.status-overdue { color: var(--lms-danger); }
+.status-danger,
+.status-overdue { background-color: var(--lms-danger-bg); }
+.metric-icon.blue,
+.category-tag,
+.digital-category,
+.digital-reader-progress-fill { color: var(--lms-accent); }
+.status-info,
+.status-borrowed { color: var(--lms-info); }
+.status-info,
+.status-borrowed,
+.category-tag,
+.digital-category { background-color: var(--lms-hover-bg); }
+.digital-reader-progress-fill { background-color: var(--lms-accent); }
+
+.public-home .home-hero-copy h1,
+.public-home .home-section-heading h2,
+.member-welcome h1 { color: var(--lms-text-heading); }
+.public-home .home-hero-copy > p,
+.public-home .home-section-heading > p,
+.member-welcome p,
+.catalog-heading p,
+.catalog-description,
+.detail-description,
+.home-book-info p { color: var(--lms-text-body); }
+.catalog-details-authors,
+.catalog-book-copy > p,
+.catalog-category,
+.home-book-info small,
+.book-cell small,
+.detail-grid dt,
+.metric-label,
+.metric-card small,
+.member-brand small,
+.member-reading-copy span,
+.member-reading-copy small,
+.digital-reader-meta,
+.digital-reader-isbn,
+.text-secondary,
+.text-muted,
+.text-body-secondary,
+.form-text { color: var(--lms-text-secondary) !important; }
+.form-label,
+.form-check-label,
+label { color: var(--lms-text-primary); }
+.home-nav-links .nav-link,
+.home-nav-links .nav-link.active,
+.member-navigation a,
+.member-navigation a.active,
+.table-primary-link,
+.catalog-book-copy h2 a,
+.catalog-read-link,
+.catalog-back-link,
+.catalog-member-prompt a,
+.digital-back-link { color: var(--lms-link); }
+.home-nav-links .nav-link:hover,
+.home-nav-links .nav-link:focus-visible,
+.home-nav-links .nav-link.active:hover,
+.member-navigation a:hover,
+.member-navigation a:focus-visible,
+.member-navigation a.active:hover,
+.table-primary-link:hover,
+.catalog-book-copy h2 a:hover,
+.catalog-read-link:hover,
+.catalog-back-link:hover,
+.catalog-member-prompt a:hover,
+.digital-back-link:hover { color: var(--lms-link-hover); }
+.public-home .catalog-book-copy h2,
+.public-home .catalog-book-copy h2 a,
+.catalog-details-copy h1,
+.book-cell a { color: var(--lms-text-heading); }
+body h1,
+body h2,
+body h3,
+body h4,
+body h5,
+body h6 { color: var(--lms-text-heading); }
+body:not(.public-home):not(.member-portal-body) p,
+body:not(.public-home):not(.member-portal-body) li { color: var(--lms-text-body); }
+a:not(.btn) { color: var(--lms-link); }
+a:not(.btn):hover { color: var(--lms-link-hover); }
+.public-home .catalog-search-card,
+.public-home .catalog-details-card,
+.public-home .catalog-search-row,
+.public-home .catalog-category-select,
+.public-home .catalog-book-facts div,
+.public-home .catalog-member-prompt {
+    border-color: var(--lms-border);
+    background-color: var(--lms-card-bg);
+}
+.public-home .catalog-pill:hover,
+.public-home .catalog-read-link,
+.public-home .catalog-back-link,
+.public-home .catalog-member-prompt a,
+.public-home .catalog-book-copy h2 a:hover,
+.public-home .catalog-pagination a:hover { color: var(--lms-link-hover); }
+.public-home .catalog-pill.is-active {
+    border-color: var(--lms-primary);
+    background: var(--lms-primary);
+    color: #FFFFFF;
+}
+
+.digital-back-link,
+.digital-category,
+.digital-reader-toolbar .btn:hover:not(:disabled),
+.digital-reader-toolbar .btn.is-active,
+.digital-reader-progress-pill,
+.digital-reader-status {
+    border-color: rgba(59, 130, 246, 0.24);
+    background-color: var(--lms-hover-bg);
+    color: var(--lms-info);
+}
+.digital-reader-progress-pill { color: var(--lms-info); }
+.digital-reader-status { border-color: var(--lms-border); }
+
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --lms-primary: #3B82F6;
+    --lms-primary-hover: #60A5FA;
+    --lms-accent: #60A5FA;
+    --lms-hover-bg: rgba(59, 130, 246, 0.16);
+    --lms-page-bg: #0B1220;
+    --lms-card-bg: #111C2E;
+    --lms-table-bg: #111C2E;
+    --lms-sidebar-bg: #070D18;
+    --lms-secondary-bg: #172438;
+    --lms-input-bg: #0F1A2B;
+    --lms-border: #29384D;
+    --lms-text-primary: #E2E8F0;
+    --lms-text-heading: #F1F5F9;
+    --lms-text-body: #CBD5E1;
+    --lms-text-secondary: #94A3B8;
+    --lms-text-placeholder: #64748B;
+    --lms-link: #60A5FA;
+    --lms-link-hover: #93C5FD;
+    --lms-success: #4ADE80;
+    --lms-warning: #FBBF24;
+    --lms-danger: #F87171;
+    --lms-info: #60A5FA;
+    --lms-surface-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+    --bs-body-bg: var(--lms-page-bg);
+    --bs-body-color: var(--lms-text-primary);
+    --bs-primary: var(--lms-primary);
+    --bs-link-color: var(--lms-link);
+    --bs-link-hover-color: var(--lms-link-hover);
+    --bs-border-color: var(--lms-border);
+    --bs-secondary-bg: var(--lms-secondary-bg);
+    --bs-tertiary-bg: var(--lms-secondary-bg);
+    --ink-secondary: var(--lms-text-body);
+    --lms-ink-secondary: var(--lms-text-body);
+    --ink: var(--lms-text-primary);
+    --lms-ink: var(--lms-text-primary);
+    --lms-muted: var(--lms-text-secondary);
+    --lms-subtle: var(--lms-text-placeholder);
+    --navy: var(--lms-text-heading);
+    --navy-mid: #111827;
+    --navy-soft: #1E293B;
+    --blue: var(--lms-link);
+    --blue-hover: var(--lms-link-hover);
+    --blue-light: var(--lms-hover-bg);
+    --mp-navy: var(--lms-text-heading);
+    --mp-navy-soft: #1E293B;
+    --mp-blue: var(--lms-link);
+    --mp-blue-hover: var(--lms-link-hover);
+    --mp-blue-light: var(--lms-hover-bg);
+}
+html[data-theme="dark"] body.public-home,
+html[data-theme="dark"] .kr-library {
+    --kr-stone: var(--lms-secondary-bg);
+    --kr-ivory: var(--lms-page-bg);
+    --kr-paper: var(--lms-card-bg);
+    --kr-ink: var(--lms-text-heading);
+    --kr-ink-soft: var(--lms-text-body);
+    --kr-muted: var(--lms-text-secondary);
+    --kr-subtle: #64748B;
+    --kr-rule: var(--lms-border);
+}
+html[data-theme="dark"] .public-home .home-editorial-banner,
+html[data-theme="dark"] .public-home .home-footer,
+html[data-theme="dark"] .member-footer { background: #070D18; }
+html[data-theme="dark"] body.public-home,
+html[data-theme="dark"] .member-portal-body,
+html[data-theme="dark"] .staff-login-body,
+html[data-theme="dark"] .staff-login-form-panel { background-color: var(--lms-page-bg); }
+
+@media (prefers-reduced-transparency: reduce) {
+    .home-navbar, .member-topbar { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}

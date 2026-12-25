@@ -31,7 +31,6 @@ public class BooksApiController : ControllerBase
         var books = _dbContext.Books.AsNoTracking()
             .Include(book => book.Category)
             .Include(book => book.Authors).ThenInclude(link => link.Author)
-            .Include(book => book.Copies)
             .AsQueryable();
 
         if (categoryId.HasValue)
@@ -59,7 +58,22 @@ public class BooksApiController : ControllerBase
 
         var total = await books.CountAsync(cancellationToken);
         var rows = await books.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync(cancellationToken);
-        var data = rows.Select(ToDto).ToList();
+        var bookIds = rows.Select(book => book.Id).ToArray();
+        var copyCounts = await _dbContext.BookCopies.AsNoTracking()
+            .Where(copy => bookIds.Contains(copy.BookId))
+            .GroupBy(copy => copy.BookId)
+            .Select(group => new
+            {
+                BookId = group.Key,
+                Total = group.Count(),
+                Available = group.Count(copy => copy.Status == CopyStatus.Available)
+            })
+            .ToDictionaryAsync(counts => counts.BookId, cancellationToken);
+        var data = rows.Select(book =>
+        {
+            var counts = copyCounts.GetValueOrDefault(book.Id);
+            return ToDto(book, counts?.Total ?? 0, counts?.Available ?? 0);
+        }).ToList();
         return Ok(new PagedApiResponse<BookDto>(true, data,
             new PageMetadata(page, pageSize, total, (int)Math.Ceiling(total / (double)pageSize))));
     }
@@ -67,10 +81,10 @@ public class BooksApiController : ControllerBase
     [HttpGet("{id:int}")]
     public async Task<ActionResult<ApiResponse<BookDto>>> GetById(int id, CancellationToken cancellationToken)
     {
-        var book = await LoadBook(id, cancellationToken);
+        var book = await LoadBookDto(id, cancellationToken);
         return book is null
             ? NotFound(new ApiResponse<BookDto>(false, null, "Book not found."))
-            : Ok(new ApiResponse<BookDto>(true, ToDto(book)));
+            : Ok(new ApiResponse<BookDto>(true, book));
     }
 
     [HttpPost]
@@ -100,8 +114,8 @@ public class BooksApiController : ControllerBase
         };
         _dbContext.Books.Add(book);
         await _dbContext.SaveChangesAsync(cancellationToken);
-        var created = await LoadBook(book.Id, cancellationToken);
-        return CreatedAtAction(nameof(GetById), new { id = book.Id }, new ApiResponse<BookDto>(true, ToDto(created!)));
+        var created = await LoadBookDto(book.Id, cancellationToken);
+        return CreatedAtAction(nameof(GetById), new { id = book.Id }, new ApiResponse<BookDto>(true, created!));
     }
 
     [HttpPut("{id:int}")]
@@ -135,22 +149,23 @@ public class BooksApiController : ControllerBase
         book.Authors = input.AuthorIds.Distinct().Select(authorId => new BookAuthor { BookId = id, AuthorId = authorId }).ToList();
         await _dbContext.BookAuthors.AddRangeAsync(book.Authors, cancellationToken);
         await _dbContext.SaveChangesAsync(cancellationToken);
-        var updated = await LoadBook(id, cancellationToken);
-        return Ok(new ApiResponse<BookDto>(true, ToDto(updated!)));
+        var updated = await LoadBookDto(id, cancellationToken);
+        return Ok(new ApiResponse<BookDto>(true, updated!));
     }
 
     [HttpDelete("{id:int}")]
     [Authorize(Roles = "Admin,Librarian")]
     public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
     {
-        var book = await _dbContext.Books.Include(item => item.Copies).Include(item => item.Authors)
+        var book = await _dbContext.Books.Include(item => item.Authors)
             .SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
         if (book is null)
         {
             return NotFound(new ApiResponse<object>(false, null, "Book not found."));
         }
 
-        if (book.Copies.Count != 0 || await _dbContext.Reservations.AnyAsync(item => item.BookId == id, cancellationToken))
+        if (await _dbContext.BookCopies.AnyAsync(copy => copy.BookId == id, cancellationToken) ||
+            await _dbContext.Reservations.AnyAsync(item => item.BookId == id, cancellationToken))
         {
             return Conflict(new ApiResponse<object>(false, null, "Books with copies or reservation history cannot be deleted."));
         }
@@ -161,17 +176,35 @@ public class BooksApiController : ControllerBase
         return NoContent();
     }
 
-    private Task<Book?> LoadBook(int id, CancellationToken cancellationToken) => _dbContext.Books.AsNoTracking()
-        .Include(item => item.Category)
-        .Include(item => item.Authors).ThenInclude(link => link.Author)
-        .Include(item => item.Copies)
-        .SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
+    private async Task<BookDto?> LoadBookDto(int id, CancellationToken cancellationToken)
+    {
+        var book = await _dbContext.Books.AsNoTracking()
+            .Include(item => item.Category)
+            .Include(item => item.Authors).ThenInclude(link => link.Author)
+            .SingleOrDefaultAsync(item => item.Id == id, cancellationToken);
+        if (book is null)
+        {
+            return null;
+        }
+
+        var copyCounts = await _dbContext.BookCopies.AsNoTracking()
+            .Where(copy => copy.BookId == id)
+            .GroupBy(copy => copy.BookId)
+            .Select(group => new
+            {
+                Total = group.Count(),
+                Available = group.Count(copy => copy.Status == CopyStatus.Available)
+            })
+            .SingleOrDefaultAsync(cancellationToken);
+
+        return ToDto(book, copyCounts?.Total ?? 0, copyCounts?.Available ?? 0);
+    }
 
     private async Task<bool> AuthorsExist(IReadOnlyCollection<int> authorIds, CancellationToken cancellationToken) =>
         authorIds.Count == 0 || await _dbContext.Authors.CountAsync(author => authorIds.Distinct().Contains(author.Id), cancellationToken) == authorIds.Distinct().Count();
 
-    private static BookDto ToDto(Book book) => new(
+    private static BookDto ToDto(Book book, int totalCopies, int availableCopies) => new(
         book.Id, book.Isbn, book.Title, book.Description, book.Publisher, book.PublicationYear, book.CoverImagePath,
         book.CategoryId, book.Category.Name, book.Authors.Select(link => link.Author.FullName).OrderBy(name => name).ToArray(),
-        book.Copies.Count, book.Copies.Count(copy => copy.Status == CopyStatus.Available));
+        totalCopies, availableCopies);
 }
